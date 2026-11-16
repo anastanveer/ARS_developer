@@ -10,10 +10,8 @@
             '/portfolio',
             '/seo-hub',
             '/contact',
-            '/blog/custom-software-development-pricing-uk-what-businesses-should-budget-for-in-2026',
-            '/blog/subscription-software-development-uk-how-saas-products-are-planned-priced-and-built',
-            '/blog/custom-crm-development-cost-uk-what-affects-budget-and-timeline',
-            '/blog/saas-mvp-development-uk-what-to-build-first-and-what-to-delay',
+            '/blog/custom-software-vs-off-the-shelf-uk-cost-reality-check',
+            '/blog/custom-crm-development-uk-features-cost-roi',
         ],
         'faq_items' => [
             [
@@ -222,10 +220,8 @@
                                 <div class="seo-topical-links">
                                     <p class="seo-topical-links__title">Related Software Development Guides and UK Resources</p>
                                     <ul>
-                                        <li><a href="/blog/custom-software-development-pricing-uk-what-businesses-should-budget-for-in-2026">Custom Software Pricing UK — What Businesses Should Budget in 2026</a></li>
-                                        <li><a href="/blog/custom-crm-development-cost-uk-what-affects-budget-and-timeline">Custom CRM Development Cost UK — Budget and Timeline Guide</a></li>
-                                        <li><a href="/blog/saas-mvp-development-uk-what-to-build-first-and-what-to-delay">SaaS MVP Development UK — What to Build First</a></li>
-                                        <li><a href="/blog/subscription-software-development-uk-how-saas-products-are-planned-priced-and-built">Subscription Software UK — How SaaS Products Are Planned and Built</a></li>
+                                        <li><a href="/blog/custom-software-vs-off-the-shelf-uk-cost-reality-check">Custom Software vs Off-the-Shelf: A UK Cost Reality Check</a></li>
+                                        <li><a href="/blog/custom-crm-development-uk-features-cost-roi">Custom CRM Development UK: Features, Cost and ROI</a></li>
                                         <li><a href="/app-development">Web App and Portal Development UK</a></li>
                                         <li><a href="/sectors/b2b">B2B Software and CRM Development UK</a></li>
                                         <li><a href="/portfolio">Software Development Portfolio — UK Project Examples</a></li>

@@ -13,7 +13,7 @@
             '/blog/uk-seo-growth-system-2026-aeo-geo-eeat-guide',
             '/blog/google-search-console-insights-uk-how-to-find-easy-seo-wins-faster',
             '/blog/answer-engine-optimization-uk-how-service-businesses-structure-content-for-ai-search',
-            '/blog/seo-company-stoke-on-trent-for-small-businesses-what-actually-drives-enquiries',
+            '/blog/local-seo-staffordshire-guide-2026',
         ],
         'faq_items' => [
             [
@@ -530,7 +530,7 @@
                                         <li><a href="/uk-growth-hub">UK SEO Growth System 2026 — AEO, GEO and EEAT Full Playbook</a></li>
                                         <li><a href="/blog/answer-engine-optimization-uk-how-service-businesses-structure-content-for-ai-search">How UK Businesses Structure Content for AI Search (AEO Guide)</a></li>
                                         <li><a href="/blog/google-search-console-insights-uk-how-to-find-easy-seo-wins-faster">Find Easy SEO Wins Faster Using Search Console Data</a></li>
-                                        <li><a href="/blog/seo-company-stoke-on-trent-for-small-businesses-what-actually-drives-enquiries">What Actually Drives SEO Enquiries for UK Small Businesses</a></li>
+                                        <li><a href="/blog/local-seo-staffordshire-guide-2026">Local SEO in Staffordshire: A Practical Guide</a></li>
                                         <li><a href="/sectors/healthcare">Healthcare Website SEO — Clinics and Private Practices UK</a></li>
                                         <li><a href="/sectors/law-firms">Law Firm SEO — Solicitors and Legal Services UK</a></li>
                                         <li><a href="/sectors/ecommerce">Ecommerce SEO — Shopify and WooCommerce UK</a></li>

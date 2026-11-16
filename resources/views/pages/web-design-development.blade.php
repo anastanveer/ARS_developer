@@ -10,10 +10,9 @@
             '/portfolio',
             '/seo-hub',
             '/contact',
-            '/blog/how-uk-service-businesses-generate-more-leads-with-conversion-focused-websites',
-            '/blog/website-development-company-stoke-on-trent-what-businesses-should-expect',
-            '/blog/technical-seo-checklist-for-uk-websites-before-launch',
             '/blog/landing-page-cro-for-uk-campaigns-7-fixes-that-increase-enquiries',
+            '/blog/how-to-choose-software-development-agency-uk-12-questions',
+            '/blog/technical-seo-checklist-for-uk-websites-before-launch',
         ],
         'faq_items' => [
             [
@@ -407,10 +406,9 @@
                                 <div class="seo-topical-links">
                                     <p class="seo-topical-links__title">Related Web Development Guides and UK Resources</p>
                                     <ul>
-                                        <li><a href="/blog/how-uk-service-businesses-generate-more-leads-with-conversion-focused-websites">How UK Service Businesses Generate More Leads With Better Websites</a></li>
+                                        <li><a href="/blog/landing-page-cro-for-uk-campaigns-7-fixes-that-increase-enquiries">Landing Page CRO for UK Campaigns: 7 Fixes</a></li>
                                         <li><a href="/blog/technical-seo-checklist-for-uk-websites-before-launch">Technical SEO Checklist for UK Websites Before Launch</a></li>
-                                        <li><a href="/blog/landing-page-cro-for-uk-campaigns-7-fixes-that-increase-enquiries">7 Landing Page Fixes That Increase UK Enquiries</a></li>
-                                        <li><a href="/blog/website-development-company-stoke-on-trent-what-businesses-should-expect">What UK Businesses Should Expect From a Web Development Company</a></li>
+                                        <li><a href="/blog/how-to-choose-software-development-agency-uk-12-questions">How to Choose a Software Development Agency in the UK: 12 Questions</a></li>
                                         <li><a href="/search-engine-optimization">SEO Services — Rank Your New Website in UK Search</a></li>
                                         <li><a href="/portfolio">Web Development Portfolio — UK Project Examples</a></li>
                                         <li><a href="/sectors/ecommerce">Ecommerce Website Development UK — Shopify and WooCommerce</a></li>

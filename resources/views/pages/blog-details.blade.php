@@ -2,6 +2,7 @@
     $page_title = $post->title;
     $readMinutes = max(2, (int) ceil(str_word_count(strip_tags((string) $post->content)) / 220));
     $liveBlogSlugs = \App\Models\BlogPost::query()->live()->pluck('slug')->flip();
+    $retiredBlogSlugs = require database_path('content/blog-retired.php');
     $inlineBlogGalleryMap = [
         'hire-a-laravel-developer-in-the-uk-freelancer-agency-or-in-house' => [
             ['src' => 'assets/images/blog/inline/laravel-team-uk.svg', 'alt' => 'Laravel hiring options for UK business teams', 'caption' => 'Delivery models for UK Laravel projects'],
@@ -985,8 +986,6 @@
                         <img src="{{ $heroImage }}" alt="{{ $post->featured_image_alt ?: $post->title }}">
                     </div>
                     <div class="blog-details__content">
-                        <h2 class="seo-hidden-heading">Blog post overview and metadata</h2>
-                        <h3 class="seo-hidden-heading">Author, publish date, read time, and category</h3>
                         <ul class="blog-details__meta list-unstyled">
                             <li>
                                 <div class="content">
@@ -1018,15 +1017,13 @@
 
                         <h2 class="blog-details__title-1">{{ $post->title }}</h2>
 
-                        <div class="blog-details__eeat">
-                            <p>
-                                <strong>Reviewed by:</strong> {{ $post->author_name ?: 'ARS Developer Editorial Team' }} |
-                                <strong>Updated:</strong> {{ optional($post->updated_at)->format('d M Y') }} |
-                                <strong>UK Focus:</strong> Buyer-intent SEO, web delivery, and measurable conversion growth.
-                            </p>
-                        </div>
+                        @if($post->updated_at && $post->published_at && $post->updated_at->gt($post->published_at->copy()->addDay()))
+                            <div class="blog-details__eeat">
+                                <p><strong>Last updated:</strong> {{ $post->updated_at->format('d M Y') }}</p>
+                            </div>
+                        @endif
 
-                        @if(!empty($post->excerpt))
+                        @if(!empty($post->excerpt) && !str_contains(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $post->content))), trim(preg_replace('/\s+/', ' ', (string) $post->excerpt))))
                             <div class="blog-details__insight">
                                 <h3>Quick Summary</h3>
                                 <p>{{ $post->excerpt }}</p>
@@ -1044,15 +1041,6 @@
                             </div>
                         @endif
 
-                        <div class="blog-details__trust-box">
-                            <h3>Why This Article Is Trustworthy</h3>
-                            <ul class="blog-details__trust-list">
-                                <li>Reviewed by the ARS Developer editorial team for UK business relevance.</li>
-                                <li>Structured around buyer-intent SEO, technical delivery, and measurable conversion outcomes.</li>
-                                <li>Connected to related service pages, pricing guidance, and supporting articles for stronger topic depth.</li>
-                            </ul>
-                        </div>
-
                         @php
                             $contentHasHtml = $post->content && $post->content !== strip_tags($post->content);
                             $renderedContent = (string) $post->content;
@@ -1064,9 +1052,15 @@
                                     return '<h2' . ($matches[1] ?? '') . ' id="' . e($id) . '">' . ($matches[2] ?? '') . '</h2>';
                                 }, $renderedContent) ?? $renderedContent;
 
-                                $renderedContent = preg_replace_callback('/<a([^>]*?)href="\/blog\/([^"#?]+)"([^>]*)>(.*?)<\/a>/is', static function ($matches) use ($liveBlogSlugs) {
+                                $renderedContent = preg_replace_callback('/<a([^>]*?)href="\/blog\/([^"#?]+)"([^>]*)>(.*?)<\/a>/is', static function ($matches) use ($liveBlogSlugs, $retiredBlogSlugs) {
                                     $slug = trim((string) ($matches[2] ?? ''));
                                     $label = $matches[4] ?? '';
+
+                                    // A link to a withdrawn post goes straight to its replacement
+                                    // instead of through a redirect.
+                                    if (isset($retiredBlogSlugs[$slug], $liveBlogSlugs[$retiredBlogSlugs[$slug]])) {
+                                        return '<a' . ($matches[1] ?? '') . 'href="/blog/' . e($retiredBlogSlugs[$slug]) . '"' . ($matches[3] ?? '') . '>' . $label . '</a>';
+                                    }
 
                                     if ($slug !== '' && isset($liveBlogSlugs[$slug])) {
                                         return $matches[0];
@@ -1095,8 +1089,7 @@
                         </div>
 
                         <div class="blog-details__cluster-links">
-                            <h3>Next Step Resources</h3>
-                            <p style="margin:0 0 14px; color:#4f6386;">Move from research into action with the most relevant service, proof, pricing, and project planning pages for this topic.</p>
+                            <h3>Related pages</h3>
                             <div class="blog-details__cluster-links-list">
                                 @php
                                     $resourceLinks = !empty($clusterLinks) && is_array($clusterLinks)
@@ -1130,12 +1123,6 @@
                                 <div>
                                     <p class="blog-details__author-role">{{ $authorProfile['role'] }}</p>
                                     <p class="blog-details__author-summary">{{ $authorProfile['summary'] }}</p>
-                                    <p class="blog-details__author-summary">ARS Developer Ltd supports UK businesses with websites, software systems, CRM workflows, SEO implementation, and conversion-focused growth support. Our content is written to help decision-makers compare options clearly and move toward practical next steps with more confidence.</p>
-                                    <ul class="blog-details__author-points">
-                                        @foreach($authorProfile['points'] as $point)
-                                            <li>{{ $point }}</li>
-                                        @endforeach
-                                    </ul>
                                 </div>
                             </div>
                         </section>
@@ -1255,7 +1242,7 @@
             </div>
 
             <div class="col-xl-4 col-lg-5">
-                <div class="sidebar">
+                <aside class="sidebar" aria-label="More articles">
                     <div class="sidebar__single sidebar__search">
                         <form method="get" action="{{ route('blog.index') }}" class="sidebar__search-form blog-search-ui">
                             <input type="search" name="q" placeholder="Search UK SEO, CRM, Web topics..." aria-label="Search blog articles">
@@ -1264,7 +1251,7 @@
                     </div>
 
                     <div class="sidebar__single sidebar__post">
-                        <h3 class="sidebar__title">Browse by Topic</h3>
+                        <h3 class="sidebar__title">More on this topic</h3>
                         <ul class="sidebar__post-list list-unstyled">
                             @forelse($topicGroups as $group)
                                 <li>
@@ -1272,7 +1259,7 @@
                                         <div class="sidebar__topic-group-head">
                                             <h4 class="sidebar__topic-group-title">{{ $group['category'] }}</h4>
                                             @if(!empty($group['is_current']))
-                                                <span class="sidebar__topic-group-badge">Current Cluster</span>
+                                                
                                             @endif
                                         </div>
                                         <ul class="sidebar__topic-posts list-unstyled">
@@ -1316,29 +1303,7 @@
                         </div>
                     @endif
 
-                    @if(!empty($clusterLinks))
-                        <div class="sidebar__single sidebar__guide">
-                            <div class="sidebar__guide-head">
-                                <span class="sidebar__guide-kicker"><i class="fa fa-compass"></i> Topical Path</span>
-                                <h3 class="sidebar__title">Cluster Guide</h3>
-                                <p class="sidebar__guide-text">Use these linked pages to move from article research into services, proof, and project planning.</p>
-                            </div>
-                            <ul class="sidebar__guide-list list-unstyled">
-                                @foreach($clusterLinks as $index => $link)
-                                    <li>
-                                        <a href="{{ url($link['url']) }}">
-                                            <span class="sidebar__guide-link-label">
-                                                <span class="sidebar__guide-link-index">{{ $index + 1 }}</span>
-                                                <span class="sidebar__guide-link-text">{{ $link['label'] }}</span>
-                                            </span>
-                                            <span class="sidebar__guide-link-icon"><i class="fa fa-arrow-right"></i></span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                </div>
+                </aside>
             </div>
         </div>
     </div>

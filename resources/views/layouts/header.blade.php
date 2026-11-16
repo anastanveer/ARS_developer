@@ -1325,7 +1325,7 @@
         $clusterLinks = [
             $siteRootUrl . '/uk-growth-hub',
             $siteRootUrl . '/blog/uk-seo-growth-system-2026-aeo-geo-eeat-guide',
-            $siteRootUrl . '/blog/how-uk-service-businesses-generate-more-leads-with-conversion-focused-websites',
+            $siteRootUrl . '/blog/landing-page-cro-for-uk-campaigns-7-fixes-that-increase-enquiries',
             $siteRootUrl . '/blog/technical-seo-checklist-for-uk-websites-before-launch',
             $siteRootUrl . '/blog/landing-page-cro-for-uk-campaigns-7-fixes-that-increase-enquiries',
         ];

@@ -129,6 +129,15 @@ jobs:
             "cd $APP_DIR && /usr/local/bin/php artisan blog:add-depth" \
             || echo "::warning::blog:add-depth failed — run it manually"
 
+          # blog:retire unpublishes the thin posts listed in
+          # database/content/blog-retired.php; the controller 301s their URLs to the
+          # longer post that replaces each one. Runs last so the replacements already
+          # carry their added depth. It only clears is_published and skips posts
+          # already unpublished, so it is a no-op after the first run.
+          $SSH_OPTS "$SSH_USER@$SSH_HOST" \
+            "cd $APP_DIR && /usr/local/bin/php artisan blog:retire" \
+            || echo "::warning::blog:retire failed — run it manually"
+
           rm -f ~/.ssh/deploy_key
 
       # A deploy that uploads nothing still exits zero, so prove the site answers.

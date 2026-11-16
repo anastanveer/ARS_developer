@@ -80,6 +80,13 @@ class BlogPageController extends Controller
                 return redirect('/blog/' . $retopic[$slug]['slug'], 301);
             }
 
+            // Thin posts withdrawn in favour of a longer one on the same ground.
+            $retired = require database_path('content/blog-retired.php');
+
+            if (isset($retired[$slug])) {
+                return redirect('/blog/' . $retired[$slug], 301);
+            }
+
             abort(404);
         }
 
@@ -110,6 +117,9 @@ class BlogPageController extends Controller
                 ];
             })
             ->sortByDesc(static fn (array $group) => $group['is_current'])
+            // One group only. Listing four posts from every category put ~800 words of
+            // identical link text on each article, more than most articles ran to.
+            ->take(1)
             ->values();
 
         $relatedPosts = $this->buildStrategicRelatedPosts($post);
