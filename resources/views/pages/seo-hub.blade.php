@@ -157,7 +157,7 @@
                 <li>Entity-consistent schema for Organization, LocalBusiness, Article, and FAQ.</li>
                 <li>Buyer-intent internal links from insights to pricing, service, and contact pages.</li>
                 <li>Entity-aligned service pages built for Google search, AI overviews, and answer engines.</li>
-                <li>CWV-safe delivery: optimized images, stable layout dimensions, and reduced JS blocking.</li>
+                <li>CWV-safe delivery: optimised images, stable layout dimensions, and reduced JS blocking.</li>
             </ul>
 
             <div class="seo-hub__links">

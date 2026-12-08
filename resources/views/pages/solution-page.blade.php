@@ -6,9 +6,12 @@
     $solutionUrl = url('/' . $solution['slug']);
     $seoOverride = [
         'title' => $solution['title'],
+        'title_exact' => true,
         'description' => $solution['description'],
         'keywords' => $solution['keywords'],
         'related_links' => array_merge(['/services', '/pricing', '/contact'], array_column($solution['related'], 0)),
+        'faq_schema_visible' => true,
+        'page_service_id' => $solutionUrl . '#service',
         'faq_items' => array_map(
             static fn (array $faq) => ['question' => $faq[0], 'answer' => $faq[1]],
             $solution['faqs']

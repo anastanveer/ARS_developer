@@ -58,6 +58,7 @@
             '/blog/google-search-console-insights-uk-how-to-find-easy-seo-wins-faster',
             '/blog/local-seo-staffordshire-guide-2026',
         ],
+        'faq_schema_visible' => true,
         'faq_items' => $seoFaqs,
     ];
 @endphp
@@ -354,7 +355,7 @@
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Site migrations without losing rankings</p>
+                                            <p>Site migrations with redirect planning and post-launch monitoring</p>
                                         </li>
                                     </ul>
                                 </div>

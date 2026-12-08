@@ -167,6 +167,7 @@ class BlogPageController extends Controller
             'twitter_description' => $post->twitter_description ?: $metaDescription,
             'twitter_image' => $post->twitter_image ?: ($post->featured_image ? url('/' . ltrim($post->featured_image, '/')) : null),
             'article' => $this->buildArticleSchema($post, $postCanonical),
+            'faq_schema_visible' => true,
             'faq_items' => $faqItems,
             'related_links' => [
                 '/uk-growth-hub',

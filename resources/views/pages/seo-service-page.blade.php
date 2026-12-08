@@ -7,6 +7,7 @@
     $slug        = $page['slug'] ?? request()->segment(1);
     $pageUrl     = $ukBase . '/' . $slug;
     $navLabel    = $page['nav_label'] ?? $page['title'];
+    $seoOverride['page_service_id'] = $pageUrl . '#service';
     $aggRating   = $seoOverride['aggregate_rating'] ?? null;  // ['rating' => 4.9, 'count' => 12]
     $cityWikiMap = [
         'London'              => 'https://www.wikidata.org/wiki/Q84',
@@ -592,23 +593,11 @@
 </section>
 @endif
 
-{{-- ── BreadcrumbList ───────────────────────────────────────── --}}
-<script type="application/ld+json">
-{!! json_encode([
-    '@context'        => 'https://schema.org',
-    '@type'           => 'BreadcrumbList',
-    '@id'             => $pageUrl . '#breadcrumb',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home',     'item' => $ukBase . '/'],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => $ukBase . '/services'],
-        ['@type' => 'ListItem', 'position' => 3, 'name' => $navLabel,  'item' => $pageUrl],
-    ],
-], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-</script>
 
 {{-- ── Service schema (with optional AggregateRating + city LocalBusiness) ── --}}
 <script type="application/ld+json">
-{!! json_encode(array_filter([
+@php
+    $pageSchemaJson = json_encode(array_filter([
     '@context'    => 'https://schema.org',
     '@type'       => 'Service',
     '@id'         => $pageUrl . '#service',
@@ -649,13 +638,16 @@
         'latitude'  => $geo['lat'],
         'longitude' => $geo['lng'],
     ],
-]), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+@endphp
+{!! $pageSchemaJson !!}
 </script>
 
 {{-- ── City-specific LocalBusiness (city pages only) ─────────── --}}
 @if ($isCityPage)
 <script type="application/ld+json">
-{!! json_encode(array_filter([
+@php
+    $pageSchemaJson = json_encode(array_filter([
     '@context'    => 'https://schema.org',
     '@type'       => ['LocalBusiness', 'ProfessionalService'],
     '@id'         => $pageUrl . '#localbusiness-city',
@@ -696,13 +688,16 @@
         'worstRating' => '1',
     ] : null,
     'parentOrganization' => ['@id' => $ukBase . '#organization'],
-]), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+@endphp
+{!! $pageSchemaJson !!}
 </script>
 @endif
 
 {{-- ── HowTo schema ─────────────────────────────────────────── --}}
 <script type="application/ld+json">
-{!! json_encode([
+@php
+    $pageSchemaJson = json_encode([
     '@context'  => 'https://schema.org',
     '@type'     => 'HowTo',
     '@id'       => $pageUrl . '#howto',
@@ -716,13 +711,16 @@
         'text'     => $s['text'],
         'url'      => $pageUrl . '#step-' . ($i + 1),
     ], $howToSteps, array_keys($howToSteps)),
-], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+@endphp
+{!! $pageSchemaJson !!}
 </script>
 
 {{-- ── FAQPage schema ───────────────────────────────────────── --}}
 @if (!empty($page['faqs']))
 <script type="application/ld+json">
-{!! json_encode([
+@php
+    $pageSchemaJson = json_encode([
     '@context'   => 'https://schema.org',
     '@type'      => 'FAQPage',
     '@id'        => $pageUrl . '#faq',
@@ -731,28 +729,12 @@
         'name'           => $f['q'],
         'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
     ], $page['faqs']),
-], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+@endphp
+{!! $pageSchemaJson !!}
 </script>
 @endif
 
-{{-- ── Speakable (AEO — AI Overview + Google Assistant citation) ── --}}
-<script type="application/ld+json">
-{!! json_encode([
-    '@context'      => 'https://schema.org',
-    '@type'         => 'WebPage',
-    '@id'           => $pageUrl . '#webpage',
-    'speakable'     => [
-        '@type'     => 'SpeakableSpecification',
-        'cssSelector' => ['.svc-hero__title', '.svc-hero__desc'],
-    ],
-    'significantLink' => array_map(
-        static fn (array $r) => $ukBase . '/' . ltrim($r['href'], '/'),
-        $page['related'] ?? []
-    ),
-    'breadcrumb'    => ['@id' => $pageUrl . '#breadcrumb'],
-    'mainEntity'    => ['@id' => $pageUrl . '#service'],
-], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-</script>
 
 <script>
 document.querySelectorAll('.svc-faq__q').forEach(function (btn) {

@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Resolve retired articles directly, including scheme/host variants.
+    RewriteRule ^blog/custom-erp-development-uk/?$ https://arsdeveloper.co.uk/erp-software-development [R=301,L]
+    RewriteRule ^blog/api-development-services-uk/?$ https://arsdeveloper.co.uk/system-integration-services [R=301,L]
+
     # Canonicalize legacy .php URLs in one hop (host + clean path)
     RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.php(?:[\s?]|$) [NC]
     RewriteCond %1 !^index$ [NC]

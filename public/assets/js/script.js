@@ -1208,7 +1208,7 @@
     });
   }
 
-  if ($(".contact-form-validated").length) {
+  if ($.fn.validate && $(".contact-form-validated").length) {
     $(".contact-form-validated").each(function () {
       let self = $(this);
       self.validate({
@@ -1233,7 +1233,7 @@
     });
   }
 
-  if ($(".newsletter-form-validated").length) {
+  if ($.fn.validate && $(".newsletter-form-validated").length) {
     $(".newsletter-form-validated").each(function () {
       let self = $(this);
       self.validate({
@@ -1560,7 +1560,7 @@
     showStep(1);
   }
 
-  if ($(".meeting-form-validated").length) {
+  if ($.fn.validate && $(".meeting-form-validated").length) {
     $(".meeting-form-validated").each(function () {
       var form = this;
       if (String(form.getAttribute('data-multistep')) === 'true') {
@@ -2707,7 +2707,9 @@
 
 
 
-  $('select:not(.ignore)').niceSelect();
+  if ($.fn.niceSelect) {
+    $('select:not(.ignore)').niceSelect();
+  }
 
   // Lead forms tabs
   if ($(".lead-forms-tabs__btn").length && $(".lead-forms-section").length) {

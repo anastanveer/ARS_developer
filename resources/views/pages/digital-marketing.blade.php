@@ -71,7 +71,7 @@
                                     <p style="color:#3a5270;margin-bottom:14px;line-height:1.75;">Running paid campaigns without the right foundations is the single most common way UK businesses waste their marketing budget. The same problems show up consistently:</p>
                                     <ul style="padding:0;list-style:none;margin:0;">
                                         <li style="padding:11px 0 11px 22px;position:relative;border-bottom:1px solid #f5e8e8;color:#3a5270;line-height:1.75;"><span style="position:absolute;left:0;color:#e03737;font-weight:700;">→</span><strong>Traffic without conversion infrastructure:</strong> Sending paid traffic to a homepage or a generic service page wastes up to 80% of budget. UK campaigns that convert use dedicated landing pages with specific offers, clear trust signals, and a single call to action matched to the ad intent.</li>
-                                        <li style="padding:11px 0 11px 22px;position:relative;border-bottom:1px solid #f5e8e8;color:#3a5270;line-height:1.75;"><span style="position:absolute;left:0;color:#e03737;font-weight:700;">→</span><strong>Vanity metrics instead of commercial KPIs:</strong> Impressions, reach, and clicks are easy to report but hard to connect to revenue. Without cost-per-lead (CPL) and revenue-per-lead tracking set up from campaign launch, optimization decisions are guesswork rather than data-driven.</li>
+                                        <li style="padding:11px 0 11px 22px;position:relative;border-bottom:1px solid #f5e8e8;color:#3a5270;line-height:1.75;"><span style="position:absolute;left:0;color:#e03737;font-weight:700;">→</span><strong>Vanity metrics instead of commercial KPIs:</strong> Impressions, reach, and clicks are easy to report but hard to connect to revenue. Without cost-per-lead (CPL) and revenue-per-lead tracking set up from campaign launch, optimisation decisions are guesswork rather than data-driven.</li>
                                         <li style="padding:11px 0 11px 22px;position:relative;border-bottom:1px solid #f5e8e8;color:#3a5270;line-height:1.75;"><span style="position:absolute;left:0;color:#e03737;font-weight:700;">→</span><strong>SEO and paid campaigns running independently:</strong> When organic search and paid advertising target different keywords, different audiences, and different messages, both perform below potential. Aligning both channels against the same high-value commercial queries significantly improves overall return.</li>
                                         <li style="padding:11px 0 11px 22px;position:relative;color:#3a5270;line-height:1.75;"><span style="position:absolute;left:0;color:#e03737;font-weight:700;">→</span><strong>No AI search visibility strategy:</strong> In 2026, a significant share of UK business queries are answered by AI tools (Google AI Overviews, ChatGPT, Perplexity) before the user clicks anything. Businesses without <a href="/search-engine-optimization" style="color:#1d6bf3;">AEO-optimised content</a> are invisible in this growing discovery channel.</li>
                                     </ul>
@@ -96,7 +96,7 @@
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Landing page conversion optimization</p>
+                                            <p>Landing page conversion optimisation</p>
                                         </li>
                                         <li>
                                             <div class="icon">
@@ -265,7 +265,7 @@
                                                     <div class="icon">
                                                         <span class="icon-check"></span>
                                                     </div>
-                                                    <p>Daily bid and budget optimization to protect ad spend</p>
+                                                    <p>Daily bid and budget optimisation to protect ad spend</p>
                                                 </li>
                                                 <li>
                                                     <div class="icon">
@@ -352,7 +352,7 @@
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
                                                 alt="">
                                         </div>
-                                        <p><a href="/search-engine-optimization">Search Engine Optimization</a></p>
+                                        <p><a href="/search-engine-optimization">Search Engine Optimisation</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">

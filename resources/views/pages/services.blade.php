@@ -244,7 +244,7 @@
                                 <ul class="services-details__points-list list-unstyled">
                                     <li><div class="icon"><span class="icon-check"></span></div><p>SEO technical foundation, metadata structure, and page speed</p></li>
                                     <li><div class="icon"><span class="icon-check"></span></div><p>Brand identity, graphics, and visual consistency across channels</p></li>
-                                    <li><div class="icon"><span class="icon-check"></span></div><p>Post-launch support, optimization, and growth-focused reporting</p></li>
+                                    <li><div class="icon"><span class="icon-check"></span></div><p>Post-launch support, optimisation, and growth-focused reporting</p></li>
                                 </ul>
                             </div>
                         </div>
@@ -381,7 +381,7 @@
                                             <div class="why-choose-three__content">
                                                 <h3 class="why-choose-three__content-title">Tailored Strategic Solutions
                                                 </h3>
-                                                <p class="why-choose-three__content-text">Customized plans that align
+                                                <p class="why-choose-three__content-text">Customised plans that align
                                                     with your business goals.</p>
                                             </div>
                                         </div>
@@ -531,7 +531,7 @@
                                     <div class="accrodion-content">
                                         <div class="inner">
                                             <p>Yes. We implement Shopify or WooCommerce stores, product structure,
-                                                checkout optimization, payment/shipping configuration, and tracking events
+                                                checkout optimisation, payment/shipping configuration, and tracking events
                                                 for growth campaigns.</p>
                                         </div><!-- /.inner -->
                                     </div>
@@ -543,7 +543,7 @@
                                     <div class="accrodion-content">
                                         <div class="inner">
                                             <p>Yes. We implement technical SEO foundations, on-page structure, metadata
-                                                support, speed optimization, and indexability checks during build and
+                                                support, speed optimisation, and indexability checks during build and
                                                 launch phases.</p>
                                         </div><!-- /.inner -->
                                     </div>
@@ -646,7 +646,7 @@
                                             </div>
                                             <ul class="list-unstyled pricing-two__feature-list">
                                                 <li><div class="icon"><span class="fas fa-check"></span></div><div class="text"><p>Up to 45 support hours monthly</p></div></li>
-                                                <li><div class="icon"><span class="fas fa-check"></span></div><div class="text"><p>Checkout and conversion optimization</p></div></li>
+                                                <li><div class="icon"><span class="fas fa-check"></span></div><div class="text"><p>Checkout and conversion optimisation</p></div></li>
                                                 <li><div class="icon"><span class="fas fa-check"></span></div><div class="text"><p>Store speed + technical SEO support</p></div></li>
                                             </ul>
                                             <div class="pricing-two__btn-box">

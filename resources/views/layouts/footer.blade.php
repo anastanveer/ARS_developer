@@ -321,7 +321,7 @@
         $isMeetingManageFooterPath = in_array($footerPath, ['/meeting-manage', '/meeting-manage.php'], true);
         $needsSwiperScript = $isHomeFooterPath;
         $needsPopupScript = $isAboutFooterPath || $isGalleryFooterPath;
-        $needsValidationScript = $isHomeFooterPath || $isContactFooterPath || $isClientReviewFooterPath || $isMeetingManageFooterPath;
+        $needsValidationScript = $footerPath === '/services' || $isHomeFooterPath || $isContactFooterPath || $isClientReviewFooterPath || $isMeetingManageFooterPath;
         $needsNiceSelectScript = $isHomeFooterPath || $isContactFooterPath || $isClientPortalFooterPath || $isClientReviewFooterPath || $isMeetingManageFooterPath;
     @endphp
     @if($needsSwiperScript)

@@ -36,6 +36,29 @@ class RetopicBlogPosts extends Command
         $backup = [];
 
         foreach ($map as $oldSlug => $new) {
+            // Repair only a canonical that still names this post's known old URL.
+            // Leave deliberate external or other custom canonical URLs untouched.
+            $rewritten = BlogPost::query()->where('slug', $new['slug'])->first();
+            if ($rewritten && $this->hasColumn($rewritten, 'canonical_url')) {
+                $canonical = (string) $rewritten->canonical_url;
+                $canonicalHost = strtolower((string) parse_url($canonical, PHP_URL_HOST));
+                $canonicalPath = rtrim((string) parse_url($canonical, PHP_URL_PATH), '/');
+                if (in_array($canonicalHost, ['', 'arsdeveloper.co.uk', 'www.arsdeveloper.co.uk'], true)
+                    && $canonicalPath === '/blog/' . $oldSlug) {
+                    $this->line(($dryRun ? '  Would clear stale canonical: ' : '  Cleared stale canonical: ') . $new['slug']);
+                    if (!$dryRun) {
+                        $backup[$new['slug']] = ['canonical_url' => $canonical];
+                        $canonicalBackup = 'blog-canonical-backup-' . $rewritten->id . '-' . now()->format('Y-m-d-His-u') . '.json';
+                        if (!Storage::disk('local')->put($canonicalBackup, json_encode($backup[$new['slug']], JSON_THROW_ON_ERROR))) {
+                            $this->error('Could not back up the stale canonical; no repair applied.');
+                            return self::FAILURE;
+                        }
+                        $rewritten->canonical_url = null;
+                        $rewritten->save();
+                    }
+                }
+            }
+
             $post = BlogPost::query()->where('slug', $oldSlug)->first();
 
             if (!$post) {
@@ -67,6 +90,7 @@ class RetopicBlogPosts extends Command
                 'title' => $post->title,
                 'content' => $post->content,
                 'excerpt' => $post->excerpt,
+                'canonical_url' => $post->canonical_url,
             ];
 
             $post->slug = $new['slug'];
@@ -75,6 +99,7 @@ class RetopicBlogPosts extends Command
             $post->content = $content;
             $post->meta_title = $new['meta_title'];
             $post->meta_description = $new['meta_description'];
+            $post->canonical_url = null;
 
             foreach (['og_title' => 'meta_title', 'twitter_title' => 'meta_title'] as $field => $source) {
                 if ($this->hasColumn($post, $field)) {

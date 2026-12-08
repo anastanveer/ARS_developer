@@ -823,7 +823,7 @@
                 'type' => 'Web Development',
             ],
             'search-engine-optimization' => [
-                'name' => 'Technical SEO and Search Growth Services UK',
+                'name' => 'Search Engine Optimisation Services UK',
                 'description' => 'Technical SEO, entity optimization, and buyer-intent content implementation for UK visibility and qualified enquiries.',
                 'path' => '/search-engine-optimization',
                 'type' => 'SEO Services',
@@ -1105,7 +1105,7 @@
                 // author, datePublished and image. Typing this node Article too gave
                 // Google two competing Article entities, one of which carried none of
                 // the required properties. The page node is a WebPage.
-                '@type' => strtolower((string) $seoType) === 'article' ? 'WebPage' : $seoType,
+                '@type' => in_array($seoType, ['AboutPage', 'ContactPage', 'CollectionPage', 'ProfilePage'], true) ? $seoType : 'WebPage',
                 '@id' => $canonicalUrl . '#webpage',
                 'url' => $canonicalUrl,
                 'name' => $seoTitle,
@@ -1408,7 +1408,10 @@
             'cssSelector' => ['.svc-hero__title', '.svc-hero__desc', 'h1', '.sector-hero__title', '.sector-hero__summary'],
         ];
 
-        $activeServiceKeys = $servicePageMap[$currentPathKey] ?? [];
+        $activeServiceKeys = !empty($seo['page_service_id']) ? [] : ($servicePageMap[$currentPathKey] ?? []);
+        if (!empty($seo['page_service_id'])) {
+            $schemaGraph[4]['mainEntity'] = ['@id' => $seo['page_service_id']];
+        }
         if (!empty($activeServiceKeys)) {
             $serviceNodes = [];
             foreach ($activeServiceKeys as $serviceKey) {
@@ -1588,7 +1591,9 @@
             $schemaGraph[4]['breadcrumb'] = ['@id' => $breadcrumbId];
         }
 
-        $faqItems = $seo['faq_items'] ?? [];
+        // Emit FAQ data only when the template renders this exact data source.
+        // Legacy static FAQ copy must be reconciled before opting in.
+        $faqItems = !empty($seo['faq_schema_visible']) ? ($seo['faq_items'] ?? []) : [];
         $isIndexableForFaqSchema = !str_contains(strtolower((string) $resolvedRobots), 'noindex');
         if ($isIndexableForFaqSchema && is_array($faqItems) && count($faqItems) > 0) {
             $faqEntities = [];

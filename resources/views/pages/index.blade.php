@@ -519,12 +519,12 @@
                         <span class="section-title-two__tagline">Performance Benchmarks</span>
                     </div>
                     <h2 class="section-title-two__title title-animation">Typical outcomes from structured delivery and
-                        <span>ongoing optimization</span></h2>
+                        <span>ongoing optimisation</span></h2>
                 </div>
                 <div class="results-strip__inner">
                     <div class="results-strip__item">
                         <h3>38 to 90+</h3>
-                        <p>Core Web Vitals and speed scores after technical optimization.</p>
+                        <p>Core Web Vitals and speed scores after technical optimisation.</p>
                     </div>
                     <div class="results-strip__item">
                         <h3>Conversion Uplift</h3>
@@ -1062,7 +1062,7 @@
                                     </div>
                                     <div class="accrodion-content">
                                         <div class="inner">
-                                            <p>Yes. We optimize crawl structure, speed, indexation and template quality for better UK search visibility.</p>
+                                            <p>Yes. We optimise crawl structure, speed, indexation and template quality for better UK search visibility.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1118,7 +1118,7 @@
                                     <div class="accrodion-title">
                                         <h4>Can you improve cart and checkout conversion?</h4>
                                     </div>
-                                    <div class="accrodion-content"><div class="inner"><p>Yes. We optimize checkout journey, trust blocks and friction points to improve completion rates.</p></div></div>
+                                    <div class="accrodion-content"><div class="inner"><p>Yes. We optimise checkout journey, trust blocks and friction points to improve completion rates.</p></div></div>
                                 </div>
                                 <div class="accrodion">
                                     <div class="accrodion-title">

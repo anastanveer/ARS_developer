@@ -138,6 +138,15 @@ jobs:
             "cd $APP_DIR && /usr/local/bin/php artisan blog:retire" \
             || echo "::warning::blog:retire failed — run it manually"
 
+          # Text-only UK copy cleanup; the command backs up original fields first.
+          $SSH_OPTS "$SSH_USER@$SSH_HOST" \
+            "cd $APP_DIR && /usr/local/bin/php artisan blog:normalise-uk-copy" \
+            || echo "::warning::blog:normalise-uk-copy failed — run it manually"
+
+          # Inspect only the three audited hosts; never print credentials or keys.
+          $SSH_OPTS "$SSH_USER@$SSH_HOST" "python3 -" < deploy/inspect_redirect_hosts.py \
+            || echo "::warning::Audited host metadata could not be inspected"
+
           rm -f ~/.ssh/deploy_key
 
       # A deploy that uploads nothing still exits zero, so prove the site answers.

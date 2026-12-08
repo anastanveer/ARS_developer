@@ -167,9 +167,13 @@ class ForcePrimaryDomain
             unset($cleanedQuery[$param]);
         }
 
-        // Keep only meaningful crawlable pagination for blog archives.
+        // Search/category filters remain usable but are noindex; pagination stays crawlable.
         if ($request->is('blog')) {
             $allowed = [];
+            $search = trim((string) ($cleanedQuery['q'] ?? ''));
+            if ($search !== '') {
+                $allowed['q'] = $search;
+            }
             $page = (int) ($cleanedQuery['page'] ?? 1);
             if ($page > 1) {
                 // Keep the query value stable so pagination URLs do not loop on string/int redirects.
