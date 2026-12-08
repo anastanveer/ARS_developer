@@ -212,6 +212,8 @@
                 </div>
             </div>
         </section>
+
+        @include('pages.partials.solutions-grid')
         <!--Services One End -->
 
         <section class="services-details" id="full-service-delivery">
@@ -254,6 +256,10 @@
                                 <span></span>
                                 <ul class="services-details__more-services-list list-unstyled">
                                     <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/software-development">Software Development</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/ai-automation-uk">AI &amp; Workflow Automation</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/custom-crm-development">Custom CRM Development</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/erp-software-development">ERP &amp; Business Systems</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/system-integration-services">System Integrations &amp; APIs</a></p></li>
                                     <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/web-design-development">Web App Development</a></p></li>
                                     <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/app-development">Mobile App Development</a></p></li>
                                     <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/design-and-branding">UX/UI Design</a></p></li>

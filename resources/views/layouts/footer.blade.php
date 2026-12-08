@@ -94,6 +94,10 @@
                                         <ul
                                             class="footer-widget-two__quick-links-list footer-widget-two__services-list list-unstyled">
                                             <li><a href="/software-development">Software Development</a></li>
+                                            <li><a href="/ai-automation-uk">AI &amp; Workflow Automation</a></li>
+                                            <li><a href="/custom-crm-development">Custom CRM Development</a></li>
+                                            <li><a href="/erp-software-development">ERP &amp; Business Systems</a></li>
+                                            <li><a href="/system-integration-services">System Integrations</a></li>
                                             <li><a href="/web-design-development">Web App Development</a></li>
                                             <li><a href="/app-development">Mobile App Development</a></li>
                                             <li><a href="/design-and-branding">UX/UI Design</a></li>

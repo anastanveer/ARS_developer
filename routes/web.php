@@ -72,6 +72,19 @@ Route::view('/web-design-development', 'pages.web-design-development');
 Route::view('/search-engine-optimization', 'pages.search-engine-optimization');
 Route::view('/design-and-branding', 'pages.design-and-branding');
 Route::view('/app-development', 'pages.app-development');
+
+// Automation, CRM, ERP, integration, invoicing, Shopify app and WhatsApp pages.
+// Copy lives in database/content/solution-pages.php. Registered here, above the
+// catch-all /{slug} route, so they are served as indexable pages of their own.
+$solutionPages = require database_path('content/solution-pages.php');
+foreach (array_keys($solutionPages) as $solutionSlug) {
+    Route::get('/' . $solutionSlug, function () use ($solutionPages, $solutionSlug) {
+        return view('pages.solution-page', [
+            'solution' => $solutionPages[$solutionSlug] + ['slug' => $solutionSlug],
+            'allSolutions' => $solutionPages,
+        ]);
+    });
+}
 Route::get('/sectors/{sector}', function (string $sector) {
     $sectors = [
         'healthcare' => [

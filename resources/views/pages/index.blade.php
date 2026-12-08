@@ -389,6 +389,8 @@
         </section>
         <!--Why Choose Two End -->
 
+        @include('pages.partials.solutions-grid')
+
         <!--Counter One Start -->
         <section class="counter-one counter-one--enhanced">
             <div class="counter-one__shape-1 float-bob-x"
