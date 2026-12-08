@@ -143,9 +143,9 @@ jobs:
             "cd $APP_DIR && /usr/local/bin/php artisan blog:normalise-uk-copy" \
             || echo "::warning::blog:normalise-uk-copy failed — run it manually"
 
-          # Inspect only the three audited hosts; never print credentials or keys.
-          $SSH_OPTS "$SSH_USER@$SSH_HOST" "python3 -" < deploy/inspect_redirect_hosts.py \
-            || echo "::warning::Audited host metadata could not be inspected"
+          # Verified cPanel document root: maintain only the .com alias article redirects.
+          $SSH_OPTS "$SSH_USER@$SSH_HOST" "python3 -" < deploy/sync_alias_redirects.py \
+            || { echo "::error::Alias redirect sync failed"; exit 1; }
 
           rm -f ~/.ssh/deploy_key
 
