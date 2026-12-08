@@ -610,6 +610,12 @@ class BlogPageController extends Controller
             'how-to-print-packing-slips-shopify-free-app' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
             'free-shopify-order-tracking-app-branded' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
             'shopify-bulk-order-fulfillment-free-app' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
+            'ai-search-optimisation-uk-businesses-2026' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
+            'ai-search-trust-signals-uk-businesses-2026' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
+            'technical-seo-checklist-for-uk-websites-before-launch' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
+            'uk-seo-growth-system-2026-aeo-geo-eeat-guide' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
+            'google-search-console-insights-uk-how-to-find-easy-seo-wins-faster' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
+            'local-seo-staffordshire-guide-2026' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
         ];
 
         if (isset($servicePageBySlug[$post->slug])) {

@@ -1,34 +1,64 @@
 @php
     $servicePageImage = \App\Support\ServicePageImages::get('search-engine-optimization');
-    $page_title = 'Search Engine Optimization';
+    $page_title = 'Search Engine Optimisation Services';
+    $seoFaqs = [
+        [
+            'question' => 'What are search engine optimisation services?',
+            'answer' => 'Search engine optimisation services are the ongoing technical, content and authority work that helps a website appear higher in Google, and in AI answers, for the searches its customers make. A typical SEO service covers a technical SEO audit, on-page optimisation, local SEO, keyword and content planning, internal linking, structured data and monthly reporting.',
+        ],
+        [
+            'question' => 'What is included in your SEO service?',
+            'answer' => 'Our SEO service includes a full technical audit, Search Console analysis, keyword and search intent mapping, rewritten titles, descriptions and headings, page speed and Core Web Vitals fixes, structured data, internal linking, local SEO, AI search optimisation and a monthly report. We implement the changes ourselves, not just list them.',
+        ],
+        [
+            'question' => 'What are technical SEO services?',
+            'answer' => 'Technical SEO services fix the parts of a website that decide whether search engines can crawl, render, index and trust it. That means crawl errors, redirects, canonical tags, XML sitemaps, robots rules, duplicate URLs, JavaScript rendering, page speed, Core Web Vitals, mobile usability, HTTPS and structured data.',
+        ],
+        [
+            'question' => 'How long do SEO services take to work?',
+            'answer' => 'Technical fixes and title changes on pages that already earn impressions can show movement within a few weeks of Google recrawling them. Competitive service keywords usually need three to six months of steady work, and a new website takes longer. Nobody can promise a position, because Google controls the ranking.',
+        ],
+        [
+            'question' => 'How much do search engine optimisation services cost in the UK?',
+            'answer' => 'The cost depends on the size of the website, how competitive the keywords are, and how much technical and content work is needed. We scope the work after a free audit, so the quote reflects the real job and not a fixed package. Monthly support options are listed on our pricing page.',
+        ],
+        [
+            'question' => 'What is the difference between SEO, AEO and GEO?',
+            'answer' => 'SEO earns rankings in the classic Google results. Answer engine optimisation (AEO) structures a page so Google AI Overviews and featured snippets can lift a direct answer from it. Generative engine optimisation (GEO) builds the brand mentions, consistent facts and structured data that make ChatGPT, Gemini, Perplexity and Copilot name a business in their answers. All three rest on the same foundation: crawlable pages that answer real questions clearly.',
+        ],
+        [
+            'question' => 'Which AI visibility service suits a UK small business?',
+            'answer' => 'Choose one that fixes the basics before it sells AI extras: crawlable pages, clear answers to buyer questions, accurate structured data, the same business name, address and service description everywhere online, and reviews or mentions on sites AI assistants read. For most small businesses that is good SEO written answer-first, plus regular checks of how ChatGPT, Gemini, Perplexity and Google AI Overviews describe the business.',
+        ],
+        [
+            'question' => 'Do you guarantee first-page rankings?',
+            'answer' => 'No. No agency can honestly guarantee a Google position. What we commit to is the work: a prioritised plan, the fixes implemented on your site, and a monthly report showing what changed in impressions, clicks, positions and enquiries.',
+        ],
+        [
+            'question' => 'Can you implement the SEO fixes on our website yourselves?',
+            'answer' => 'Yes. We are a software development agency, so the team that audits your site also changes the code: templates, redirects, structured data, page speed and Core Web Vitals. We work on Laravel, WordPress, Shopify and Next.js websites.',
+        ],
+        [
+            'question' => 'Do you offer local SEO as well as national SEO?',
+            'answer' => 'Yes. Local SEO covers your Google Business Profile, location pages, consistent name, address and phone details, and reviews. National SEO covers service pages and supporting guides for UK-wide searches. Most service businesses need both, planned together so the pages do not compete with each other.',
+        ],
+    ];
     $seoOverride = [
-        'title' => 'Search Engine Optimisation Services UK | Technical SEO & AI Search',
-        'description' => 'Search engine optimisation services for UK businesses. Technical SEO, local SEO, AI search visibility & content strategy. Ranked results, more enquiries. Free SEO audit.',
-        'keywords' => 'search engine optimisation services uk, search engine optimisation uk, seo services uk, technical seo services uk, local seo services uk, seo company uk, ai seo services uk, answer engine optimisation uk, seo agency uk, google rankings uk',
+        'title' => 'Search Engine Optimisation Services UK',
+        'description' => 'Search engine optimisation services for UK businesses: technical SEO, local SEO and AI search visibility, implemented by developers. Free SEO audit.',
+        'keywords' => 'search engine optimisation services, search engine optimisation services uk, seo optimisation services, search optimisation services, technical seo services, advanced seo services, ai search engine optimisation services, local seo services uk, search engine optimisation uk, aeo services uk',
         'related_links' => [
             '/pricing',
             '/contact',
-            '/seo-hub',
             '/uk-growth-hub',
+            '/web-design-development',
             '/blog/uk-seo-growth-system-2026-aeo-geo-eeat-guide',
+            '/blog/technical-seo-checklist-for-uk-websites-before-launch',
+            '/blog/ai-search-optimisation-uk-businesses-2026',
             '/blog/google-search-console-insights-uk-how-to-find-easy-seo-wins-faster',
-            '/blog/answer-engine-optimization-uk-how-service-businesses-structure-content-for-ai-search',
             '/blog/local-seo-staffordshire-guide-2026',
         ],
-        'faq_items' => [
-            [
-                'question' => 'What is usually the fastest SEO or AI search improvement for a UK service website?',
-                'answer' => 'The fastest wins usually come from fixing page intent, metadata, internal links, and technical blockers on URLs that are already earning impressions.',
-            ],
-            [
-                'question' => 'Do you improve local and national SEO together?',
-                'answer' => 'Yes. We align local-commercial pages, service clusters, and broader topic authority so rankings support real enquiry growth.',
-            ],
-            [
-                'question' => 'Does Search Console data shape the SEO roadmap?',
-                'answer' => 'Yes. We prioritise pages and keywords already showing visibility so updates are driven by real query demand rather than guesswork.',
-            ],
-        ],
+        'faq_items' => $seoFaqs,
     ];
 @endphp
 @include('layouts.header')
@@ -199,6 +229,18 @@
         .seo-topical-links ul { grid-template-columns: 1fr; }
         .seo-audit-cta { padding: 24px 18px; }
     }
+    /* --- Scope table and visible FAQ --- */
+    .seo-scope { margin: 28px 0; overflow-x: auto; }
+    .seo-scope table { width: 100%; min-width: 560px; border-collapse: collapse; background: #fff; border: 1px solid #d0e4fb; border-radius: 14px; overflow: hidden; }
+    .seo-scope th { background: #0f2749; color: #fff; text-align: left; padding: 13px 16px; font-size: 15px; font-weight: 700; }
+    .seo-scope td { padding: 14px 16px; border-top: 1px solid #e4eefb; color: #3a5270; line-height: 1.65; vertical-align: top; font-size: 15px; }
+    .seo-scope td:first-child { color: #0f2749; font-weight: 700; width: 26%; }
+    .seo-plain-list { margin: 0 0 22px; padding-left: 20px; color: #3a5270; line-height: 1.8; }
+    .seo-plain-list li { margin-bottom: 6px; }
+    .seo-faq { margin: 34px 0; }
+    .seo-faq__item { padding: 18px 0; border-bottom: 1px solid #e4eefb; }
+    .seo-faq__item h3 { font-size: 19px; color: #0f2749; margin: 0 0 8px; }
+    .seo-faq__item p { margin: 0; color: #3a5270; line-height: 1.75; }
 </style>
 
 
@@ -212,13 +254,13 @@
             </div>
             <div class="container">
                 <div class="page-header__inner">
-                    <h1>SEO Services for UK Businesses — <span>More Enquiries, Not Just Traffic</span></h1><div class="thm-breadcrumb__inner">
+                    <h1>Search Engine Optimisation Services UK — <span>Technical SEO, Local SEO and AI Search</span></h1><div class="thm-breadcrumb__inner">
                         <ul class="thm-breadcrumb list-unstyled">
                             <li><i class="icon-home"></i><a href="/">Home</a></li>
                             <li><span></span></li>
                             <li><a href="/services">Services</a></li>
                             <li><span></span></li>
-                            <li>Search Engine Optimization</li>
+                            <li>Search Engine Optimisation</li>
                         </ul>
                     </div>
                 </div>
@@ -229,50 +271,70 @@
         <!--Services Details Start-->
         <section class="services-details">
             <div class="container">
-                <h2 class="seo-hidden-heading">UK search engine optimization service overview</h2>
                 <div class="row">
                     <div class="col-xl-8 col-lg-7">
                         <div class="services-details__left">
                             <div class="services-details__img">
-                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}">
+                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="Search engine optimisation services for UK businesses">
                             </div>
                             <div class="services-details__content">
-                                <h3 class="services-details__title-1">UK-Based SEO and AI Search Services for Businesses That Need More Qualified Organic Leads</h3>
+                                <h2 class="services-details__title-1">Search Engine Optimisation Services for UK Businesses</h2>
                                 <div class="services-details__shape-1"></div>
-                                <p class="services-details__text-1">Our SEO service is built for UK businesses that want stronger rankings, better click-through rates, more qualified enquiries, and stronger AI search visibility. We audit technical foundations, improve site structure, and align content with real keyword demand to increase visibility in competitive search results while supporting trusted, scalable growth.</p>
-                                <!-- PROBLEM BLOCK: AEO passage-indexable, featured snippet target -->
+                                <p class="services-details__text-1">Search engine optimisation services are the technical, content and authority work that helps a website appear higher in Google, and in AI answers, for the searches its customers make. Our SEO service covers the full job for UK businesses: a technical SEO audit, on-page optimisation, local SEO, content planning, structured data and AI search visibility, with a monthly report that shows what changed.</p>
+                                <p class="services-details__text-1">We are a software development agency, so we do not hand you a list of problems and leave. The same team that finds the issue changes the code: templates, redirects, page speed, structured data and internal links, on Laravel, WordPress, Shopify and Next.js websites.</p>
+
+                                <h2 class="services-details__title-2">What Our SEO Services Include</h2>
+                                <p class="services-details__text-2">Every engagement starts with an audit and a prioritised plan. The work then falls into seven areas, done in order of commercial impact.</p>
+                                <div class="seo-scope">
+                                    <table>
+                                        <thead>
+                                            <tr><th>SEO service</th><th>What we do</th><th>What it fixes</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Technical SEO</td><td>Crawl and index audit, redirects, canonical tags, XML sitemaps, robots rules, JavaScript rendering, HTTPS.</td><td>Pages that Google cannot find, render or trust.</td></tr>
+                                            <tr><td>Page speed and Core Web Vitals</td><td>Image, script and server changes made in the code, measured on real mobile data.</td><td>Slow pages that lose visitors and rank below faster competitors.</td></tr>
+                                            <tr><td>On-page optimisation</td><td>Titles, meta descriptions, headings and copy rewritten around what buyers actually search.</td><td>Pages that earn impressions but few clicks.</td></tr>
+                                            <tr><td>Keyword and content strategy</td><td>Search Console analysis, keyword clusters, competitor gap review, a content plan for service pages and guides.</td><td>Missing pages for searches you should rank for.</td></tr>
+                                            <tr><td>Local SEO</td><td>Google Business Profile, location pages, consistent name, address and phone details, review process.</td><td>Low visibility in map results and "near me" searches.</td></tr>
+                                            <tr><td>AI search optimisation (AEO and GEO)</td><td>Answer-first content, FAQ and organisation schema, consistent brand facts across the web.</td><td>Being left out of Google AI Overviews, ChatGPT, Gemini and Perplexity answers.</td></tr>
+                                            <tr><td>Reporting</td><td>Monthly report on impressions, clicks, positions and enquiries, with the next month's priorities.</td><td>SEO spend with no clear record of what was done.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- PROBLEM BLOCK -->
                                 <div class="seo-problem-block">
-                                    <h3 class="seo-problem-block__title">Why Most UK Service Websites Earn Impressions But Not Enquiries</h3>
-                                    <p class="seo-problem-block__lead">Most UK service businesses see Google impressions rising in Search Console but qualified enquiries staying flat. The gap between visibility and revenue usually comes from three specific, fixable problems:</p>
+                                    <h2 class="seo-problem-block__title">Why a Website Earns Impressions But Not Enquiries</h2>
+                                    <p class="seo-problem-block__lead">Many UK service businesses see impressions rising in Search Console while enquiries stay flat. The gap usually comes from four fixable problems:</p>
                                     <ul class="seo-problem-block__list">
-                                        <li><strong>Intent mismatch:</strong> Service pages target keywords, not the real questions buyers type. Google and AI engines (Perplexity, ChatGPT, Gemini, AI Overviews) now prioritise pages that directly answer buyer questions — not pages that repeat the service name across headings.</li>
-                                        <li><strong>Technical blockers:</strong> Crawl errors, poor Core Web Vitals, weak canonicalization, and orphaned service pages quietly prevent Google from understanding your site structure. These rarely show error messages but consistently suppress rankings on your most commercial URLs.</li>
-                                        <li><strong>Thin authority signals:</strong> Google's 2026 quality standards use EEAT — Experience, Expertise, Authoritativeness, Trustworthiness — to compare competing pages. Without proof signals (specific project outcomes, credentials, entity coverage), service pages rank below agencies that demonstrate real delivery evidence.</li>
-                                        <li><strong>Poor internal linking:</strong> When your most valuable service pages are not linked contextually from relevant content, Google crawls them infrequently and assigns lower importance — even when the content quality is strong.</li>
+                                        <li><strong>Intent mismatch:</strong> The page targets a keyword but does not answer the question the buyer typed. Google and AI assistants favour pages that answer the question directly, not pages that repeat the service name in every heading.</li>
+                                        <li><strong>Technical blockers:</strong> Crawl errors, slow pages, weak canonical tags and orphaned service pages stop Google understanding the site. They rarely show an error message, but they hold back the most commercial URLs.</li>
+                                        <li><strong>Thin proof:</strong> Google's quality guidelines look for experience, expertise, authoritativeness and trust (E-E-A-T). A service page with no evidence of real delivery ranks below one that shows how the work is done and who does it.</li>
+                                        <li><strong>Poor internal linking:</strong> When the most valuable service pages are not linked from related content, Google crawls them less often and treats them as less important, even when the content is strong.</li>
                                     </ul>
                                 </div>
 
-                                <h3 class="services-details__title-2">Our SEO Delivery Framework for UK Ranking Growth</h3>
-                                <p class="services-details__text-2">We combine technical SEO, on-page optimisation, Search Console analysis, answer engine optimisation, AI search entity alignment, and content planning into a clear monthly workflow. Every action is prioritised by business impact so UK businesses see measurable progress in rankings, clicks, AI search visibility, and qualified enquiries.</p>
+                                <h2 class="services-details__title-2">Technical SEO Services, Implemented by Developers</h2>
+                                <p class="services-details__text-2">Technical SEO is where most audits stall, because the fixes need a developer. We make the changes ourselves and test them before they go live.</p>
                                 <div class="services-details__points-box">
                                     <ul class="services-details__points-list list-unstyled">
                                         <li>
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Technical SEO audit and issue prioritization</p>
+                                            <p>Full crawl and indexation audit</p>
                                         </li>
                                         <li>
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Core Web Vitals and page speed optimization</p>
+                                            <p>Core Web Vitals and page speed fixes</p>
                                         </li>
                                         <li>
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Search intent mapping for service keywords</p>
+                                            <p>Redirects, canonicals and duplicate URLs</p>
                                         </li>
                                     </ul>
                                     <ul class="services-details__points-list list-unstyled">
@@ -280,19 +342,19 @@
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>On-page SEO with optimized headings and metadata</p>
+                                            <p>Structured data and rich result checks</p>
                                         </li>
                                         <li>
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Internal linking and crawl-depth improvements</p>
+                                            <p>XML sitemaps and Search Console clean-up</p>
                                         </li>
                                         <li>
                                             <div class="icon">
                                                 <span class="icon-check"></span>
                                             </div>
-                                            <p>Monthly reporting with traffic and ranking movement</p>
+                                            <p>Site migrations without losing rankings</p>
                                         </li>
                                     </ul>
                                 </div>
@@ -319,7 +381,7 @@
                                                 <div class="services-details__single-icon">
                                                     <img src="assets/images/icon/services-details-icon-3.png" alt="">
                                                 </div>
-                                                <p>Search Console<br> Optimization</p>
+                                                <p>Search Console<br> Optimisation</p>
                                             </div>
                                         </div>
                                         <div class="col-xl-3 col-lg-6 col-md-6">
@@ -332,222 +394,109 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="services-details__progress-box">
-                                    <div class="row">
-                                        <div class="col-xl-6 col-lg-6">
-                                            <div class="services-details__progress-left">
-                                                <h3 class="services-details__progress-left-title">SEO Performance Indicators That Support Commercial Growth</h3>
-                                                <p class="services-details__progress-left-text">Our audits focus on the
-                                                    highest-impact fixes first, then move into sustained content,
-                                                    entity authority, and internal linking improvement. This approach helps reduce ranking volatility and
-                                                    supports long-term search visibility for UK-based businesses.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-xl-6 col-lg-6">
-                                            <div class="services-details__progress-right">
-                                                <ul class="services-details__progress-list list-unstyled">
-                                                    <li>
-                                                        <div class="progress-levels">
-                                                            <!--Skill Box-->
-                                                            <div class="progress-box">
-                                                                <div class="inner count-box">
-                                                                    <div class="text">Technical Fix Completion</div>
-                                                                    <div class="bar">
-                                                                        <div class="bar-innner">
-                                                                            <div class="skill-percent">
-                                                                                <span class="count-text"
-                                                                                    data-speed="3000"
-                                                                                    data-stop="96">0</span>
-                                                                                <span class="percent">%</span>
-                                                                            </div>
-                                                                            <div class="bar-fill" data-percent="96">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="progress-levels">
-                                                            <!--Skill Box-->
-                                                            <div class="progress-box">
-                                                                <div class="inner count-box">
-                                                                    <div class="text">Crawl Efficiency Gain</div>
-                                                                    <div class="bar">
-                                                                        <div class="bar-innner">
-                                                                            <div class="skill-percent">
-                                                                                <span class="count-text"
-                                                                                    data-speed="3000"
-                                                                                    data-stop="84">0</span>
-                                                                                <span class="percent">%</span>
-                                                                            </div>
-                                                                            <div class="bar-fill" data-percent="84">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="progress-levels">
-                                                            <!--Skill Box-->
-                                                            <div class="progress-box">
-                                                                <div class="inner count-box">
-                                                                    <div class="text">Ranking and AEO Coverage</div>
-                                                                    <div class="bar">
-                                                                        <div class="bar-innner">
-                                                                            <div class="skill-percent">
-                                                                                <span class="count-text"
-                                                                                    data-speed="3000"
-                                                                                    data-stop="88">0</span>
-                                                                                <span class="percent">%</span>
-                                                                            </div>
-                                                                            <div class="bar-fill" data-percent="88">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- AEO / GEO BLOCK: AI search optimization, entity-rich, passage-rankable -->
+
+                                <!-- AEO / GEO BLOCK -->
                                 <div class="seo-aeo-block">
-                                    <h3 class="seo-aeo-block__title">What AI Search Engines Check in 2026 (AEO and GEO)</h3>
-                                    <p style="color:#3a5270;line-height:1.75;margin-bottom:14px;">Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) are the two disciplines that now sit alongside traditional Google SEO. AEO structures content so Google AI Overviews, Bing Copilot, and AI answer engines cite your website as the authoritative source. GEO ensures that when ChatGPT, Perplexity, Claude, or Gemini answer UK business queries, your agency appears as a credible referenced source.</p>
+                                    <h2 class="seo-aeo-block__title">AI Search Optimisation: Getting Named by ChatGPT, Gemini and Google AI Overviews</h2>
+                                    <p style="color:#3a5270;line-height:1.75;margin-bottom:14px;">AI search optimisation is the work that gets a business cited in AI-generated answers. It has two parts. Answer engine optimisation (AEO) structures a page so Google AI Overviews and featured snippets can lift a direct answer from it. Generative engine optimisation (GEO) builds the mentions and consistent facts that make ChatGPT, Gemini, Perplexity and Copilot name your business when someone asks who to use.</p>
                                     <div class="seo-aeo-block__grid">
                                         <div class="seo-aeo-block__item">
-                                            <strong>AEO — Answer Engine Optimization</strong>
-                                            <p>Structure content with direct answer paragraphs, FAQ schema, and entity-rich headings so Google AI Overviews extract and cite your pages as the definitive answer for UK service queries.</p>
+                                            <strong>AEO: answer engine optimisation</strong>
+                                            <p>Direct answer paragraphs, question headings, comparison tables and FAQ schema, so an AI summary can quote your page instead of a competitor's.</p>
                                         </div>
                                         <div class="seo-aeo-block__item">
-                                            <strong>GEO — Generative Engine Optimization</strong>
-                                            <p>Build brand entity signals, authoritative citations, and consistent structured data so LLMs (ChatGPT, Gemini, Perplexity) recognise and reference ARSDeveloper as a trusted UK software and SEO agency.</p>
+                                            <strong>GEO: generative engine optimisation</strong>
+                                            <p>The same business name, services and location on your site, your Google Business Profile, directories and review sites, so assistants describe you correctly.</p>
                                         </div>
                                         <div class="seo-aeo-block__item">
-                                            <strong>EEAT Authority Signals</strong>
-                                            <p>Experience and Expertise signals — specific delivery outcomes, industry credentials, team expertise, and verifiable proof — that elevate page quality scores above generic competitor content.</p>
+                                            <strong>AI visibility check</strong>
+                                            <p>We ask the main AI assistants your buyers' questions, record whether and how your business is mentioned, and turn the gaps into a prioritised plan.</p>
                                         </div>
                                         <div class="seo-aeo-block__item">
-                                            <strong>Topical Authority Clusters</strong>
-                                            <p>Pillar pages connected to supporting blog posts, sector pages, and internal resources so Google understands your agency holds genuine depth of knowledge across your service areas.</p>
+                                            <strong>Topical authority</strong>
+                                            <p>Service pages supported by guides that answer the follow-up questions, linked together so search engines can see depth on the subject.</p>
                                         </div>
                                     </div>
-                                    <p style="margin:14px 0 0;color:#4a6585;font-size:14px;">We implement AEO and GEO alongside traditional technical SEO so your visibility expands across both classic search and AI-assisted discovery. Read the full guide on our <a href="/uk-growth-hub" style="color:#1d6bf3;">UK SEO Growth Hub</a>.</p>
+                                    <p style="margin:14px 0 0;color:#4a6585;font-size:14px;">This work sits on top of technical SEO, not in place of it: a page an AI crawler cannot read will not be cited. More detail is in our guide to <a href="/blog/ai-search-optimisation-uk-businesses-2026" style="color:#1d6bf3;">AI search optimisation for UK businesses</a>.</p>
                                 </div>
 
-                                <!-- PROCESS BLOCK: Numbered steps = featured snippet target -->
+                                <!-- PROCESS BLOCK -->
                                 <div class="seo-process-block">
-                                    <h3 class="seo-process-block__title">How We Improve UK SEO Rankings — 6-Step Delivery Process</h3>
+                                    <h2 class="seo-process-block__title">How Our SEO Service Works: 6 Steps</h2>
                                     <ol>
-                                        <li><strong>Technical Audit:</strong> Full crawl to identify indexation blockers, Core Web Vitals failures, canonical errors, duplicate content issues, and internal link gaps that silently limit rankings.</li>
-                                        <li><strong>Search Console Analysis:</strong> Identify pages already earning impressions but not converting to clicks — these have the highest quick-win potential and get prioritised first.</li>
-                                        <li><strong>Buyer Intent Mapping:</strong> Map every service page to the real questions UK buyers type into Google, AI search tools, and voice assistants — not just keyword volume data.</li>
-                                        <li><strong>On-Page and AEO Upgrades:</strong> Rewrite titles, meta descriptions, headings, and body content to match search intent, answer-first structure, and AI citation patterns. Add FAQ schema, structured data, and entity coverage.</li>
-                                        <li><strong>Internal Linking and Authority Architecture:</strong> Connect service pages, blog posts, sector pages, and the <a href="/uk-growth-hub">UK Growth Hub</a> with contextual anchors so topical authority builds across the whole site.</li>
-                                        <li><strong>Monthly Reporting and Iteration:</strong> Track ranking movement, click-through rate improvement, and qualified enquiry growth. Every month produces a prioritised action plan based on real Search Console movement.</li>
+                                        <li><strong>Technical audit:</strong> A full crawl to find indexation blockers, Core Web Vitals failures, canonical errors, duplicate content and internal link gaps.</li>
+                                        <li><strong>Search Console analysis:</strong> We find the pages already earning impressions but few clicks. These are the quickest wins, so they go first.</li>
+                                        <li><strong>Search intent mapping:</strong> Each service page is matched to the questions UK buyers type into Google and AI assistants, not only to keyword volume.</li>
+                                        <li><strong>On-page and AEO upgrades:</strong> Titles, descriptions, headings and copy are rewritten answer-first, with FAQ schema and structured data added.</li>
+                                        <li><strong>Internal linking:</strong> Service pages, guides and sector pages are connected with descriptive links so authority reaches the pages that bring enquiries.</li>
+                                        <li><strong>Monthly report and next plan:</strong> You see what changed in impressions, clicks, positions and enquiries, and what we will do next month.</li>
                                     </ol>
                                 </div>
 
-                                <h3 class="services-details__title-3">Why Our SEO Strategy Works</h3>
-                                <p class="services-details__text-3">We treat SEO as a business growth system, not only a
-                                    rankings exercise. Technical foundations, content architecture, and conversion intent
-                                    are handled together, so traffic quality improves with volume.</p>
-                                <div class="services-details__points-and-img">
-                                    <div class="row">
-                                        <div class="col-xl-6">
-                                            <ul class="services-details__points-1 list-unstyled">
-                                                <li>
-                                                    <div class="icon">
-                                                        <span class="icon-check"></span>
-                                                    </div>
-                                                    <p>Keyword strategy tailored to your service profitability</p>
-                                                </li>
-                                                <li>
-                                                    <div class="icon">
-                                                        <span class="icon-check"></span>
-                                                    </div>
-                                                    <p>Clear priority roadmap with transparent monthly updates</p>
-                                                </li>
-                                                <li>
-                                                    <div class="icon">
-                                                        <span class="icon-check"></span>
-                                                    </div>
-                                                    <p>On-page updates built around user intent and SERP behavior</p>
-                                                </li>
-                                                <li>
-                                                    <div class="icon">
-                                                        <span class="icon-check"></span>
-                                                    </div>
-                                                    <p>Practical recommendations your team can implement quickly</p>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-xl-6">
-                                            <div class="services-details__points-img">
-                                                <img src="assets/images/services/services-details-points-img-1.jpg"
-                                                    alt="">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="services-details__text-4">Our SEO service supports local SEO, national
-                                    visibility, and international keyword targeting. Whether you are targeting UK, USA,
-                                    Germany, Canada, India, or Pakistan segments, we build content and technical paths
-                                    that match each market.</p>
+                                <h2 class="services-details__title-3">Local SEO and National SEO, Planned Together</h2>
+                                <p class="services-details__text-3">Local SEO puts a business in front of people searching nearby: Google Business Profile, location pages, consistent contact details and reviews. National SEO targets UK-wide searches with service pages and supporting guides. Most service businesses need both, and they need to be planned together so a location page and a service page do not compete for the same search.</p>
+                                <ul class="seo-plain-list">
+                                    <li>Keyword priorities set by which services are most profitable for you</li>
+                                    <li>One clear page for each search intent, so pages do not cannibalise each other</li>
+                                    <li>Recommendations written so your own team can follow them</li>
+                                    <li>No lock-in: the audit, the plan and every change stay with you</li>
+                                </ul>
+
                                 <div class="service-trust-panel">
-                                    <h3 class="services-details__title-2" style="margin-bottom:8px;">What UK Businesses Value Most in SEO Delivery</h3>
-                                    <p class="services-details__text-2" style="margin-bottom:0;">We focus on pages and fixes that improve commercial visibility first, so SEO work stays tied to enquiries and not just reporting noise.</p>
+                                    <h2 class="services-details__title-2" style="margin-bottom:8px;">How We Keep SEO Tied to Enquiries</h2>
+                                    <p class="services-details__text-2" style="margin-bottom:0;">We start with the pages and fixes that affect commercial visibility, so the work stays tied to enquiries and not to reporting noise.</p>
                                     <div class="service-trust-panel__grid">
                                         <div class="service-trust-panel__item">
-                                            <h4>Search Console Led</h4>
-                                            <p>We prioritise opportunities already showing impressions and movement.</p>
+                                            <h4>Search Console led</h4>
+                                            <p>Priorities come from real query data on your own site, not guesswork.</p>
                                         </div>
                                         <div class="service-trust-panel__item">
-                                            <h4>Commercial Intent Focus</h4>
-                                            <p>Service pages, metadata, and internal links are aligned to lead generation goals.</p>
+                                            <h4>Commercial intent first</h4>
+                                            <p>Service pages, titles and internal links are aligned to lead generation.</p>
                                         </div>
                                         <div class="service-trust-panel__item">
-                                            <h4>Technical Stability</h4>
-                                            <p>Canonical, schema, crawl, and performance hygiene stay part of the strategy.</p>
+                                            <h4>Technical stability</h4>
+                                            <p>Canonicals, schema, crawl health and speed are checked every month.</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="services-details__img-two">
-                                    <img src="assets/images/services/services-details-img-2.jpg" alt="">
+
+                                <!-- VISIBLE FAQ: same items as the FAQPage schema -->
+                                <div class="seo-faq">
+                                    <h2 class="services-details__title-2">Search Engine Optimisation Services: Common Questions</h2>
+@foreach ($seoFaqs as $seoFaq)
+                                    <div class="seo-faq__item">
+                                        <h3>{{ $seoFaq['question'] }}</h3>
+                                        <p>{{ $seoFaq['answer'] }}</p>
+                                    </div>
+@endforeach
                                 </div>
 
-                                <!-- TOPICAL CLUSTER LINKS: Contextual internal links for authority signals -->
+                                <!-- TOPICAL CLUSTER LINKS -->
                                 <div class="seo-topical-links">
-                                    <p class="seo-topical-links__title">Related SEO Guides and UK Growth Resources</p>
+                                    <p class="seo-topical-links__title">Related SEO Guides and Services</p>
                                     <ul>
-                                        <li><a href="/uk-growth-hub">UK SEO Growth System 2026 — AEO, GEO and EEAT Full Playbook</a></li>
-                                        <li><a href="/blog/answer-engine-optimization-uk-how-service-businesses-structure-content-for-ai-search">How UK Businesses Structure Content for AI Search (AEO Guide)</a></li>
+                                        <li><a href="/blog/technical-seo-checklist-for-uk-websites-before-launch">Technical SEO Checklist for UK Websites Before Launch</a></li>
+                                        <li><a href="/blog/ai-search-optimisation-uk-businesses-2026">AI Search Optimisation for UK Businesses</a></li>
                                         <li><a href="/blog/google-search-console-insights-uk-how-to-find-easy-seo-wins-faster">Find Easy SEO Wins Faster Using Search Console Data</a></li>
                                         <li><a href="/blog/local-seo-staffordshire-guide-2026">Local SEO in Staffordshire: A Practical Guide</a></li>
-                                        <li><a href="/sectors/healthcare">Healthcare Website SEO — Clinics and Private Practices UK</a></li>
-                                        <li><a href="/sectors/law-firms">Law Firm SEO — Solicitors and Legal Services UK</a></li>
-                                        <li><a href="/sectors/ecommerce">Ecommerce SEO — Shopify and WooCommerce UK</a></li>
-                                        <li><a href="/pricing">SEO Service Pricing — UK Packages and Delivery Tiers</a></li>
+                                        <li><a href="/uk-growth-hub">UK SEO Growth System: AEO, GEO and E-E-A-T Playbook</a></li>
+                                        <li><a href="/sectors/law-firms">SEO for Law Firms and Solicitors</a></li>
+                                        <li><a href="/sectors/ecommerce">Ecommerce SEO for Shopify and WooCommerce</a></li>
+                                        <li><a href="/pricing">Pricing and Monthly Support Options</a></li>
                                     </ul>
                                 </div>
 
-                                <!-- FREE AUDIT CTA: High-conversion, specific offer -->
+                                <!-- FREE AUDIT CTA -->
                                 <div class="seo-audit-cta">
-                                    <span class="seo-audit-cta__eyebrow">Free Website Audit — No Obligation</span>
+                                    <span class="seo-audit-cta__eyebrow">Free SEO Audit — No Obligation</span>
                                     <h3>Get a Prioritised SEO Action Plan for Your UK Website</h3>
-                                    <p>Send your website URL and top 3 services. We will analyse your technical foundations, Search Console data, keyword positions, content gaps, and AI search visibility — then return a prioritised action plan covering what to fix first, what to improve, and what will move rankings fastest.</p>
+                                    <p>Send your website address and your three main services. We review the technical foundations, keyword positions, content gaps and AI search visibility, then send back a prioritised plan: what to fix first, what to improve, and what is likely to move rankings soonest.</p>
                                     <ul class="seo-audit-cta__list">
                                         <li>Technical SEO audit</li>
                                         <li>Search Console gap analysis</li>
                                         <li>Content intent review</li>
-                                        <li>90-day priority roadmap</li>
+                                        <li>AI visibility check</li>
                                     </ul>
                                     <a href="/contact" class="seo-audit-cta__btn">Request Your Free SEO Audit</a>
                                     <span class="seo-audit-cta__note">Delivered within 2–3 business days. No sales calls required.</span>
@@ -580,7 +529,7 @@
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
                                                 alt="">
                                         </div>
-                                        <p><a href="/search-engine-optimization">Search Engine Optimization</a></p>
+                                        <p><a href="/search-engine-optimization">Search Engine Optimisation</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
@@ -628,7 +577,7 @@
                     <div class="cta-one__inner-content">
                         <div class="cta-one__shape-bg"
                             style="background-image: url(assets/images/shapes/cta-one-shape-bg.png);"></div>
-                        <h3 class="cta-one__title">Start your journey with our <br> exceptional services.</h3>
+                        <h3 class="cta-one__title">Start your journey with our <br> search engine optimisation services.</h3>
                         <div class="cta-one__btn">
                             <a href="/contact">Book an SEO Strategy Call <span class=" icon-right-arrow-1"></span></a>
                         </div>
