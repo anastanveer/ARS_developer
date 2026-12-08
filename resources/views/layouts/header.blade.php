@@ -459,6 +459,10 @@
         if (mb_strlen($seoTitle) < $titleMinLength) {
             $seoTitle = $trimToWordLength($seoTitle . ' - UK Software Agency', $titleMaxLength);
         }
+        // Blog posts pass a complete title of 45-60 characters; it is used as written.
+        if (!empty($seo['title_exact']) && mb_strlen($seoTitleBase) <= $titleMaxLength) {
+            $seoTitle = $seoTitleBase;
+        }
 
         $seoDescriptionBase = $normalizeText((string) ($seo['description'] ?? $defaultSeo['description']));
         if (mb_strlen($seoDescriptionBase) < $descriptionMinLength) {

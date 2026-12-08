@@ -148,10 +148,10 @@ return [
     'erp-software-development' => [
         'summary' => 'Stock, purchasing, sales, invoicing, VAT and reporting in one database, delivered in phases.',
         'nav' => 'ERP & Business Systems',
-        'title' => 'Bespoke ERP Software Development UK',
-        'description' => 'Bespoke ERP software for UK SMEs. Stock, purchasing, sales, invoicing, VAT and reporting in one system, built in phases around your operation.',
-        'keywords' => 'erp software development uk, bespoke erp system uk, custom erp for small business uk, inventory management software uk, erp developers uk',
-        'h1' => 'Bespoke ERP Software Development',
+        'title' => 'Custom ERP Software Development UK',
+        'description' => 'Custom ERP development for UK SMEs. Bespoke ERP software for stock, purchasing, sales, invoicing, VAT and reporting in one system, built in phases.',
+        'keywords' => 'custom erp development, erp software development uk, custom erp software, bespoke erp development, bespoke erp software uk, erp developers uk, custom erp system',
+        'h1' => 'Custom ERP Software Development',
         'h1_tail' => 'for UK Businesses Running on Spreadsheets and Workarounds',
         'heading' => 'One System for Stock, Orders, Money and the People Who Handle Them',
         'problems_title' => 'Signs the Spreadsheets Have Stopped Coping',
@@ -163,7 +163,7 @@ return [
             ['Off-the-shelf ERP does not fit', 'The packaged system handles a standard distributor well, but your business sells by weight, rents equipment or delivers from its own vehicles, and every workaround costs staff time.'],
         ],
         'intro' => [
-            'We build bespoke ERP and operations systems for UK small and mid-sized businesses. An ERP is simply one database for the things your business runs on: products and stock, customers and suppliers, orders, deliveries, invoices, payments and the reports that come out of them.',
+            'We are ERP developers building custom ERP software for UK small and mid-sized businesses: bespoke ERP and operations systems shaped around how you already work. An ERP is simply one database for the things your business runs on: products and stock, customers and suppliers, orders, deliveries, invoices, payments and the reports that come out of them.',
             'We do not try to deliver all of it at once. The system is built in phases, starting with the area that hurts most, and each phase is used in the real operation before the next begins. Where a good accounting package already does a job well, we integrate with it instead of rebuilding it.',
         ],
         'items_title' => 'Modules We Build',
@@ -197,6 +197,8 @@ return [
             'Every change in the system is recorded with who made it and when. Roles decide who can see cost prices, void an invoice or approve a stock adjustment. Financial periods can be locked once they are closed.',
         ],
         'faqs' => [
+            ['What is custom ERP development?', 'Custom ERP development means building the system around your operation instead of changing your operation to fit a packaged product. You own the software, pay no per-user licence, and add modules as the business needs them.'],
+            ['What should we do before replacing a legacy ERP or its integrations?', 'List every system the old ERP exchanges data with, what passes each way and how often, and who relies on each report. Then export a clean copy of products, customers, suppliers and open balances. We do this mapping with you in discovery, and run old and new side by side before anything is switched off.'],
             ['Is a bespoke ERP worth it for a small business?', 'It is worth it when your operation has requirements packaged software handles badly, or when licence fees and workarounds cost more each year than a system built around you. If a standard product fits, we will say so.'],
             ['How long does ERP development take?', 'A first phase, such as stock or sales and invoicing, is typically ten to sixteen weeks. A full system across stock, purchasing, sales and accounts is delivered in phases over several months.'],
             ['Can it connect to Xero, Sage or QuickBooks?', 'Yes. Most clients keep their accounting package for statutory accounts and VAT returns, and we post invoices and payments to it automatically.'],

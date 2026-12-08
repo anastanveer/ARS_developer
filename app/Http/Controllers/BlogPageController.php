@@ -80,6 +80,13 @@ class BlogPageController extends Controller
                 return redirect('/blog/' . $retopic[$slug]['slug'], 301);
             }
 
+            // Withdrawn posts whose subject now has its own service page.
+            $retiredToPage = require database_path('content/blog-retired-pages.php');
+
+            if (isset($retiredToPage[$slug])) {
+                return redirect($retiredToPage[$slug], 301);
+            }
+
             // Thin posts withdrawn in favour of a longer one on the same ground.
             $retired = require database_path('content/blog-retired.php');
 
@@ -132,12 +139,18 @@ class BlogPageController extends Controller
             155,
             ''
         );
-        $metaTitle = $this->normalizeSeoTitle($post->meta_title ?: $post->title);
+        // A stored title of up to 60 characters is shown whole, without the brand
+        // suffix. Trimming it to 44 to make room for the brand cut titles mid-phrase
+        // ("Website Maintenance Cost UK 2026: Honest | ARSDeveloper UK").
+        $fullMetaTitle = trim((string) preg_replace('/\s*\|\s*ARS ?Developer.*$/i', '', trim((string) preg_replace('/\s+/', ' ', strip_tags((string) ($post->meta_title ?: $post->title))))));
+        $titleShownWhole = mb_strlen($fullMetaTitle) > 44 && mb_strlen($fullMetaTitle) <= 60;
+        $metaTitle = $titleShownWhole ? $fullMetaTitle : $this->normalizeSeoTitle($fullMetaTitle);
         $faqItems = $this->extractFaqItems((string) $post->content);
         $postCanonical = $post->canonical_url ?: ($canonicalBase . '/blog/' . $post->slug);
 
         $seoOverride = [
             'title' => $metaTitle,
+            'title_exact' => $titleShownWhole,
             'description' => $metaDescription,
             'keywords' => $post->meta_keywords ?: 'uk software blog, web development insights, seo tips',
             'type' => 'Article',
@@ -580,6 +593,28 @@ class BlogPageController extends Controller
         ];
 
         $links = $clusterByCategory[$category] ?? $fallback;
+
+        // Posts on a subject that has its own service page link to it first.
+        $servicePageBySlug = [
+            'business-process-automation-uk-ai-saves-money' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
+            'manual-processes-uk-smes-automate-first' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
+            'ai-receptionist-lead-triage-uk-service-businesses' => ['label' => 'WhatsApp Business Automation', 'url' => '/whatsapp-business-automation'],
+            'quoting-invoicing-automation-uk-trades' => ['label' => 'Quoting and Invoicing Automation Software', 'url' => '/invoicing-automation-software'],
+            'making-tax-digital-ai-bookkeeping-software-uk-2026' => ['label' => 'Invoicing Automation Software', 'url' => '/invoicing-automation-software'],
+            'uk-payment-providers-stripe-gocardless-paypal-direct-debit' => ['label' => 'System Integration Services', 'url' => '/system-integration-services'],
+            'custom-crm-development-uk-features-cost-roi' => ['label' => 'Custom CRM Development', 'url' => '/custom-crm-development'],
+            'customer-portal-development-uk-service-firms-cost' => ['label' => 'Custom CRM Development', 'url' => '/custom-crm-development'],
+            'custom-software-vs-off-the-shelf-uk-cost-reality-check' => ['label' => 'Custom ERP Software Development', 'url' => '/erp-software-development'],
+            'replace-saas-tools-custom-laravel-system' => ['label' => 'Custom ERP Software Development', 'url' => '/erp-software-development'],
+            'best-free-shopify-apps-small-stores-2026' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
+            'how-to-print-packing-slips-shopify-free-app' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
+            'free-shopify-order-tracking-app-branded' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
+            'shopify-bulk-order-fulfillment-free-app' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
+        ];
+
+        if (isset($servicePageBySlug[$post->slug])) {
+            array_unshift($links, $servicePageBySlug[$post->slug]);
+        }
 
         return collect($links)
             ->filter(static fn (array $link) => !empty($link['label']) && !empty($link['url']))
