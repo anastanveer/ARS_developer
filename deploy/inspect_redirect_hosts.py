@@ -5,7 +5,7 @@ from pathlib import Path
 
 domains = {"arsdeveloper.com", "arsdeveloper.co.uk", "anastanveer.com"}
 command = ["/usr/local/cpanel/bin/uapi", "--output=json", "DomainInfo", "domains_data"]
-result = subprocess.run(command, capture_output=True, text=True, timeout=45)
+result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=45)
 if result.returncode:
     raise SystemExit("SEO_DOMAIN_INSPECTION: cPanel metadata unavailable")
 payload = json.loads(result.stdout)
