@@ -153,6 +153,11 @@
 @foreach ($solution['intro'] as $paragraph)
                                 <p class="services-details__text-1">{{ $paragraph }}</p>
 @endforeach
+@if ($solution['slug'] === 'erp-software-development')
+                                <div class="services-details__contact-btn-box">
+                                    <a href="/contact" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Discuss Your ERP Project</a>
+                                </div>
+@endif
 
                                 <div class="seo-problem-block">
                                     <h3 class="seo-problem-block__title">{{ $solution['problems_title'] }}</h3>

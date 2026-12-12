@@ -148,9 +148,9 @@ return [
     'erp-software-development' => [
         'summary' => 'Stock, purchasing, sales, invoicing, VAT and reporting in one database, delivered in phases.',
         'nav' => 'ERP & Business Systems',
-        'title' => 'Custom ERP Software Development UK | Business Systems',
-        'description' => 'Custom ERP development for UK SMEs. Bespoke ERP software for stock, purchasing, sales, invoicing, VAT and reporting in one system, built in phases.',
-        'keywords' => 'custom erp development, erp software development uk, custom erp software, bespoke erp development, bespoke erp software uk, erp developers uk, custom erp system',
+        'title' => 'Custom ERP Development UK | Bespoke Business Systems',
+        'description' => 'Custom ERP development for UK SMEs: stock, orders, invoicing and reporting. Review real systems, plan a phased rollout and request a scoped proposal.',
+        'keywords' => 'custom erp development, bespoke erp software uk, erp software developers uk, erp software development uk, custom erp software',
         'h1' => 'Custom ERP Software Development',
         'h1_tail' => 'for UK Business Operations',
         'heading' => 'One System for Stock, Orders, Money and the People Who Handle Them',
@@ -163,8 +163,8 @@ return [
             ['Off-the-shelf ERP does not fit', 'The packaged system handles a standard distributor well, but your business sells by weight, rents equipment or delivers from its own vehicles, and every workaround costs staff time.'],
         ],
         'intro' => [
-            'We are ERP developers building custom ERP software for UK small and mid-sized businesses: bespoke ERP and operations systems shaped around how you already work. An ERP is simply one database for the things your business runs on: products and stock, customers and suppliers, orders, deliveries, invoices, payments and the reports that come out of them.',
-            'We do not try to deliver all of it at once. The system is built in phases, starting with the area that hurts most, and each phase is used in the real operation before the next begins. Where a good accounting package already does a job well, we integrate with it instead of rebuilding it.',
+            'Custom ERP development connects the stock, orders, purchasing, invoices and reports your UK business relies on. We build bespoke business systems around an agreed workflow, user roles and source records, starting with the part of the operation that needs attention first.',
+            'Review the ERP examples below, then share your current tools, the failing handover and one representative order or report. We assess whether configuration, integration or custom development fits, and scope a first phase with migration checks and a controlled rollout.',
         ],
         'items_title' => 'Modules We Build',
         'items' => [
@@ -193,11 +193,13 @@ return [
         'fit' => 'Wholesalers and distributors, manufacturers and assemblers, trade suppliers, vehicle and equipment workshops, logistics firms and multi-branch service businesses. It suits operations with something unusual about them that packaged ERP handles badly, and owners who want to stop paying per-user licences for modules they do not use.',
         'detail_title' => 'Working With Your Accountant, Not Around Them',
         'detail' => [
-            'Many clients keep Xero, Sage or QuickBooks for statutory accounts and VAT submission, and use the bespoke system for operations. Invoices, payments and journals are passed across by integration so nothing is keyed twice, and your accountant keeps the tools they know.',
+            'A packaged ERP may be the right choice when its workflows fit the business. An integration may be enough when the existing tools work but do not share records. Bespoke development is an option when a specific operational requirement cannot be handled cleanly by either. The review compares those approaches before recommending a build.',
+            'If you keep Xero, Sage or QuickBooks for statutory accounts and VAT submission, the scope can separate operational workflows from the accounting system. We review API access, data mapping, reconciliation and provider restrictions with the responsible team before agreeing an integration.',
             'Every change in the system is recorded with who made it and when. Roles decide who can see cost prices, void an invoice or approve a stock adjustment. Financial periods can be locked once they are closed.',
         ],
         'faqs' => [
-            ['What is custom ERP development?', 'Custom ERP development means building the system around your operation instead of changing your operation to fit a packaged product. You own the software, pay no per-user licence, and add modules as the business needs them.'],
+            ['What is custom ERP development?', 'Custom ERP development builds software around agreed business workflows rather than relying entirely on a packaged product. The proposal defines source ownership, hosting, support and any third-party licence or integration charges. Modules can be delivered in phases.'],
+            ['How do we request a custom ERP development quote?', 'Share your current systems, the workflow to improve, intended users, representative records, integrations and migration requirements. Discovery identifies the first phase, dependencies, acceptance checks and handover. A written proposal separates development from recurring hosting, support and provider charges.'],
             ['What should we do before replacing a legacy ERP or its integrations?', 'List every system the old ERP exchanges data with, what passes each way and how often, and who relies on each report. Then export a clean copy of products, customers, suppliers and open balances. We do this mapping with you in discovery, and run old and new side by side before anything is switched off.'],
             ['Is a bespoke ERP worth it for a small business?', 'It is worth it when your operation has requirements packaged software handles badly, or when licence fees and workarounds cost more each year than a system built around you. If a standard product fits, we will say so.'],
             ['How long does ERP development take?', 'A first phase, such as stock or sales and invoicing, is typically ten to sixteen weeks. A full system across stock, purchasing, sales and accounts is delivered in phases over several months.'],
@@ -206,6 +208,8 @@ return [
             ['What happens to our existing data?', 'Products, customers, suppliers, open orders and opening balances are imported from your spreadsheets or old system, and checked with you before go-live.'],
         ],
         'related' => [
+            ['/portfolio', 'Review ERP and Business System Work'],
+            ['/system-integration-services', 'Accounting and Operational Integrations'],
             ['/blog/custom-software-vs-off-the-shelf-uk-cost-reality-check', 'Custom Software vs Off-the-Shelf: A UK Cost Reality Check'],
             ['/blog/replace-saas-tools-custom-laravel-system', 'When to Replace SaaS Tools with One Custom System'],
             ['/software-development', 'Bespoke Software Development UK'],

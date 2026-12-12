@@ -45,8 +45,8 @@
     ];
     $seoOverride = [
         'title' => 'Search Engine Optimisation Services UK',
-        'description' => 'Search engine optimisation services for UK businesses: technical SEO, local SEO and AI search visibility, implemented by developers. Free SEO audit.',
-        'keywords' => 'search engine optimisation services, search engine optimisation services uk, seo optimisation services, search optimisation services, technical seo services, advanced seo services, ai search engine optimisation services, local seo services uk, search engine optimisation uk, aeo services uk',
+        'description' => 'Search engine optimisation services for UK businesses. Technical SEO audits, on-page fixes and local SEO implemented by developers. Request a website review.',
+        'keywords' => 'search engine optimisation services, search engine optimisation services uk, technical seo services, local seo services uk',
         'related_links' => [
             '/pricing',
             '/contact',
@@ -255,7 +255,7 @@
             </div>
             <div class="container">
                 <div class="page-header__inner">
-                    <h1>Search Engine Optimisation Services UK — <span>Technical SEO, Local SEO and AI Search</span></h1><div class="thm-breadcrumb__inner">
+                    <h1>Search Engine Optimisation Services UK — <span>Technical Fixes and Local Search</span></h1><div class="thm-breadcrumb__inner">
                         <ul class="thm-breadcrumb list-unstyled">
                             <li><i class="icon-home"></i><a href="/">Home</a></li>
                             <li><span></span></li>
@@ -281,8 +281,11 @@
                             <div class="services-details__content">
                                 <h2 class="services-details__title-1">Search Engine Optimisation Services for UK Businesses</h2>
                                 <div class="services-details__shape-1"></div>
-                                <p class="services-details__text-1">Search engine optimisation services are the technical, content and authority work that helps a website appear higher in Google, and in AI answers, for the searches its customers make. Our SEO service covers the full job for UK businesses: a technical SEO audit, on-page optimisation, local SEO, content planning, structured data and AI search visibility, with a monthly report that shows what changed.</p>
-                                <p class="services-details__text-1">We are a software development agency, so we do not hand you a list of problems and leave. The same team that finds the issue changes the code: templates, redirects, page speed, structured data and internal links, on Laravel, WordPress, Shopify and Next.js websites.</p>
+                                <p class="services-details__text-1">Need search engine optimisation services for a UK business website? We review the pages your customers need, the searches already showing your site and the technical issues that limit discovery. The work can cover a focused technical SEO audit, on-page improvements or local search, with implementation and release checks agreed in the scope.</p>
+                                <p class="services-details__text-1">Our developers work on Laravel, WordPress, Shopify and Next.js websites. Send your URL, target customers and the enquiry journey that matters. We prioritise useful existing pages and specific fixes, then report on the changes, search visibility, clicks and recorded enquiries.</p>
+                                <div class="services-details__contact-btn-box">
+                                    <a href="/contact" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Request an SEO Review</a>
+                                </div>
 
                                 <h2 class="services-details__title-2">What Our SEO Services Include</h2>
                                 <p class="services-details__text-2">Every engagement starts with an audit and a prioritised plan. The work then falls into seven areas, done in order of commercial impact.</p>

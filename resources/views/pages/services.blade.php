@@ -80,6 +80,12 @@
                     <p class="services-details__text-1" style="max-width: 860px; margin: 18px auto 0;">
                         Explore the full service stack behind stronger enquiries, clearer delivery, and measurable growth. We combine website development, software systems, CRM workflows, SEO foundations, and post-launch support so UK teams can move faster with one accountable partner.
                     </p>
+                    <nav aria-label="Choose a business system or website project" class="services-details__text-1">
+                        Start with <a href="/erp-software-development">custom ERP development</a>,
+                        <a href="/system-integration-services">system integrations</a>,
+                        <a href="/web-design-development">website development</a> or
+                        <a href="/search-engine-optimization">search engine optimisation services</a>.
+                    </nav>
                 </div>
                 <div class="row">
                     <!--Services One Single Start -->
