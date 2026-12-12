@@ -1,3 +1,8 @@
+## 2026-12-12 — Correct split-host asset versioning
+
+- Production verification caught missing public-path files in the application half of split hosting. Version new delivery assets, modified script and stylesheet with a release constant, avoiding a runtime stat of unsynchronised application-public files and refreshing browser caches. No hosting, data or security changes.
+- Validation: in-memory view tests and mocked loader/measurement regressions pass; deployment and HTTP response checks repeated. Rollback with the focused health release.
+
 ## 2026-12-12 — Deliver protected forms and chat on demand; fix accessibility
 
 - Share one reCAPTCHA API request across forms, loading near the form or on focus. Keep tokens inside their own forms, support narrow screens, and provide retry on failure. Server validation, CSRF, request latches and affirmative-success measurement remain unchanged; pending/failed verification cannot submit.

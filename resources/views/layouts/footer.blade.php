@@ -355,7 +355,7 @@
 
 
     <!-- template js -->
-    <script defer src="{{ asset('assets/js/script.js') }}?v={{ filemtime(public_path('assets/js/script.js')) }}"></script>
+    <script defer src="{{ asset('assets/js/script.js') }}?v=health-20261212-2"></script>
     <script>
         (function () {
             var form = document.getElementById('search-popup-form');
@@ -596,7 +596,7 @@
         });
     </script>
     @include('partials.chat-widget')
-    <script defer src="{{ asset('assets/js/chat-loader.js') }}?v={{ filemtime(public_path('assets/js/chat-loader.js')) }}" data-chat-src="{{ asset('assets/js/chat-widget.js') }}?v={{ filemtime(public_path('assets/js/chat-widget.js')) }}"></script>
+    <script defer src="{{ asset('assets/js/chat-loader.js') }}?v=health-20261212-2" data-chat-src="{{ asset('assets/js/chat-widget.js') }}?v={{ filemtime(public_path('assets/js/chat-widget.js')) }}"></script>
 </body>
 
 </html>

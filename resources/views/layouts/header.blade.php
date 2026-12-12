@@ -8,7 +8,7 @@
             window.arsRecaptchaEnabled = true;
             window.arsRecaptchaSiteKey = @json(config('recaptcha.site_key'));
         </script>
-        <script defer src="{{ asset('assets/js/recaptcha-loader.js') }}?v={{ filemtime(public_path('assets/js/recaptcha-loader.js')) }}"></script>
+        <script defer src="{{ asset('assets/js/recaptcha-loader.js') }}?v=health-20261212-2"></script>
         <style>
             .ars-recaptcha-box {
                 margin-top: 18px;
@@ -1988,7 +1988,7 @@
     <!-- Same existing typefaces, served locally without a remote CSS round trip. -->
     <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/fonts/dm-sans/dm-sans-ca72d2bcea8f.woff2') }}" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/fonts/koulen/koulen-13539e8d14c8.woff2') }}" crossorigin>
-    <link rel="stylesheet" href="{{ asset('assets/css/local-fonts.css') }}?v={{ filemtime(public_path('assets/css/local-fonts.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/local-fonts.css') }}?v=health-20261212-2">
 
 
     @php
@@ -1996,7 +1996,7 @@
         // preload and the stylesheet differ by even a query string the browser treats
         // them as two resources and downloads bundle.css twice (~127 KB brotli each),
         // and the preload buys nothing.
-        $bundleCss = asset('assets/css/bundle.css') . '?v=' . filemtime(public_path('assets/css/bundle.css'));
+        $bundleCss = asset('assets/css/bundle.css') . '?v=health-20261212-2';
     @endphp
     <link rel="preload" href="{{ $bundleCss }}" as="style">
     @if($isHomePath)
