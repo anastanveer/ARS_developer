@@ -10,6 +10,12 @@
         var debugMode = @json($ga4DebugMode);
         var flashEvent = @json($ga4FlashEvent);
 
+        if (!['arsdeveloper.co.uk', 'www.arsdeveloper.co.uk', 'arsdeveloper.com', 'www.arsdeveloper.com'].includes(window.location.hostname)
+            || new URLSearchParams(window.location.search).has('analytics_qa')) {
+            window.arsTrackGa4Event = function () {};
+            return;
+        }
+
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function () {
             window.dataLayer.push(arguments);
@@ -72,6 +78,35 @@
             }
 
             var payload = cleanParams(params || {});
+            if (['generate_lead', 'schedule_meeting', 'sign_up', 'whatsapp_click'].includes(eventName)) {
+                var pagePath = '/';
+                try {
+                    var canonical = document.querySelector('link[rel="canonical"]');
+                    var page = new URL(canonical ? canonical.href : window.location.href);
+                    if (['arsdeveloper.co.uk', 'www.arsdeveloper.co.uk', 'arsdeveloper.com', 'www.arsdeveloper.com'].includes(page.hostname)
+                        && !/^\/(admin|invoice|client-portal|meeting|review)(?:[\/-]|$)/.test(page.pathname)) {
+                        pagePath = page.pathname;
+                    }
+                } catch (e) {
+                    // Use the public root if page context is unavailable.
+                }
+                var formTypes = ['contact', 'audit', 'quote', 'estimate', 'pricing_order', 'meeting', 'newsletter'];
+                var formNames = ['contact_page', 'free_audit', 'meeting_scheduler', 'contact', 'audit', 'quote', 'estimate', 'pricing_order', 'meeting', 'newsletter'];
+                payload = {
+                    send_to: measurementId,
+                    measurement_version: '2026_12_12',
+                    page_path: pagePath,
+                    page_location: 'https://arsdeveloper.co.uk' + pagePath,
+                    page_referrer: ''
+                };
+                if (eventName === 'whatsapp_click') {
+                    payload.contact_method = 'whatsapp';
+                } else {
+                    payload.form_type = formTypes.includes(params && params.form_type) ? params.form_type : 'contact';
+                    payload.form_name = formNames.includes(params && params.form_name) ? params.form_name : 'website_form';
+                    payload.method = 'website_form';
+                }
+            }
             if (debugMode) {
                 payload.debug_mode = true;
             }
@@ -90,6 +125,26 @@
         };
 
         if (!window.__arsGa4ListenersBound) {
+            var lastWhatsAppActivation = new WeakMap();
+            function trackWhatsAppActivation(event) {
+                if ((event.type === 'click' && event.button !== 0) || (event.type === 'auxclick' && event.button !== 1)
+                    || !(event.target instanceof Element)) return;
+                var link = event.target.closest('a[href]');
+                if (!link) return;
+                try {
+                    var destination = new URL(link.href);
+                    if (destination.protocol !== 'https:' || !['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(destination.hostname)) return;
+                    var now = Date.now();
+                    var previous = lastWhatsAppActivation.get(link);
+                    if (previous !== undefined && now - previous < 1500) return;
+                    window.arsTrackGa4Event('whatsapp_click', {});
+                    lastWhatsAppActivation.set(link, now);
+                } catch (e) {
+                    // Tracking never interrupts navigation.
+                }
+            }
+            document.addEventListener('click', trackWhatsAppActivation, true);
+            document.addEventListener('auxclick', trackWhatsAppActivation, true);
             document.addEventListener('click', function (event) {
                 var trigger = event.target.closest('[data-ga4-event], button[type="submit"], a.thm-btn, a.btn, .sticky-quick-actions__item, .support-link, .quick-link, .meeting-scheduler__btn');
                 if (!trigger || trigger.getAttribute('data-ga4-ignore') === 'true') {

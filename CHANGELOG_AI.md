@@ -1,5 +1,16 @@
 # AI change log
 
+## 2026-12-12 — Buyer evidence and reliable enquiry measurement
+
+- ERP-only first-release checkpoints explain records, acceptance, migration and handover, with existing portfolio and comparison-guide links. Replace generic SEO trust-card copy with practical audit, change-log and comparable-report deliverables. No new client or result claim.
+- Existing successful-form handlers require affirmative JSON success, reject repeat processing of one response and latch in-flight requests. Completion allows retry after failure. Keep the current endpoint, validation, CSRF, reCAPTCHA, server-side mail/storage and checkout classification.
+- Existing GA4 partial routes successful-form/WhatsApp events to the current measurement ID using fixed labels and sanitised public page context. Custom enquiry events exclude free text, quote values and private URL tokens. Add separate intentional WhatsApp-click measurement with double-click suppression; it is not a confirmed message or qualified lead.
+- Local hosts and analytics_qa sessions skip measurement initialisation in this template. Other automatic/generic events and account-level privacy settings are outside this scoped custom-event contract. No key-event/account setting changed; ARS account admin verification remains unavailable in the connected Opus account.
+- Files: resources/views/pages/solution-page.blade.php (ERP-only checkpoints); resources/views/pages/search-engine-optimization.blade.php (specific deliverables); resources/views/partials/ga4-tracking.blade.php (custom measurement contract); public/assets/js/script.js (existing handler guards); tests/measurement.cjs (offline real-function regressions); docs/enquiry-measurement.txt (definitions and limits).
+- Risk: high for shared form/measurement integrity, mitigated with offline failure/retry/duplicate/checkout tests. Security: no new recipients, identity payloads, routes, auth or permissions. Performance/scalability: existing handlers and lightweight weak collections, no new package, network service or DB query. Maintainability: current event names and producer retained. Production: no migrations, live data edits, .env or deployment-rule changes.
+- Validation: 22 offline JS regression checks, 32 non-payment PHP tests/1,681 assertions, isolated route snapshots/16 assertions, neighbouring-page metadata/schema/copy and 24-URL sitemap preservation, six phone/tablet/desktop content checks pass. Existing PaymentFlowTest failures are outside the release; no production payment, email, message or analytics test performed.
+- Rollback: revert this focused task commit and deploy through the unchanged workflow, which syncs source/assets and clears caches. No database restore required.
+
 ## 2026-12-12 — Focus commercial ERP and SEO service journeys
 
 - Refine only the ERP entry in database/content/solution-pages.php around custom ERP/bespoke business systems, staged discovery, quote inputs and real existing work. Preserve the retired ERP article redirect.

@@ -1155,10 +1155,15 @@
     return true;
   }
 
+  var submittingForms = new WeakSet();
+  var acknowledgedResponses = new WeakSet();
+
   function submitAjaxForm(form) {
-    if (!validateRecaptcha(form)) {
+    if (submittingForms.has(form) || !validateRecaptcha(form)) {
       return false;
     }
+    submittingForms.add(form);
+    var conversionContext = buildConversionContext(form);
 
     $.ajax({
       url: $(form).attr("action"),
@@ -1169,7 +1174,13 @@
         "Accept": "application/json"
       },
       success: function (response) {
-        var conversionContext = buildConversionContext(form);
+        if (!response || response.success !== true) {
+          showSubmissionPopup("error", "Not Sent", "The server did not confirm this request. Please try again.");
+          resetRecaptcha(form);
+          return;
+        }
+        if (acknowledgedResponses.has(response)) return;
+        acknowledgedResponses.add(response);
         var hasCheckoutRedirect = !!(response && response.redirect_url && String(response.redirect_url).indexOf('checkout.stripe.com') !== -1);
         if (conversionContext.directOrder || hasCheckoutRedirect) {
           trackGa4Event('begin_checkout', conversionContext.params);
@@ -1204,6 +1215,9 @@
         }
         showSubmissionPopup("error", "Not Sent", message);
         resetRecaptcha(form);
+      },
+      complete: function () {
+        submittingForms.delete(form);
       }
     });
   }
@@ -1482,6 +1496,7 @@
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (submittingForms.has(form)) return;
       if (!validateStep(1)) {
         showStep(1);
         return;
@@ -1502,6 +1517,7 @@
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span class="icon-right"></span> Booking...';
       }
+      submittingForms.add(form);
 
       $.ajax({
         url: $(form).attr('action'),
@@ -1512,6 +1528,18 @@
           'Accept': 'application/json'
         },
         success: function (response) {
+          if (!response || response.success !== true) {
+            setResult('error', 'The server did not confirm this booking. Please try again.');
+            showSubmissionPopup('error', 'Booking Failed', 'The server did not confirm this booking. Please try again.');
+            resetRecaptcha(form);
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = submitLabel;
+            }
+            return;
+          }
+          if (acknowledgedResponses.has(response)) return;
+          acknowledgedResponses.add(response);
           var conversionParams = cleanEventParams({
             form_type: 'meeting',
             project_type: readFormValue(form, 'project_type'),
@@ -1553,6 +1581,9 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = submitLabel;
           }
+        },
+        complete: function () {
+          submittingForms.delete(form);
         }
       });
     });

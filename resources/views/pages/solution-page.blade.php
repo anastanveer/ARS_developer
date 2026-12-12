@@ -183,6 +183,18 @@
 @endforeach
                                 </div>
 
+@if ($solution['slug'] === 'erp-software-development')
+                                <div class="seo-process-block">
+                                    <h3 class="seo-process-block__title">Agree the First Release Before Comparing Quotes</h3>
+                                    <ol>
+                                        <li><strong>One complete workflow:</strong> Name its users, source records, approvals and exceptions.</li>
+                                        <li><strong>Acceptance checks:</strong> Agree reconciled opening balances, role permissions, duplicate-import handling and visible failed updates.</li>
+                                        <li><strong>A controlled handover:</strong> Include migration sign-off, restore instructions, account ownership and support responsibilities.</li>
+                                    </ol>
+                                    <p>These are scope checkpoints to agree for your project. Review our <a href="/portfolio">existing project work</a> and the <a href="/blog/custom-software-vs-off-the-shelf-uk-cost-reality-check">custom versus off-the-shelf guide</a> before choosing a delivery approach.</p>
+                                </div>
+@endif
+
                                 <div class="solution-proof">
                                     <h3 class="services-details__title-2">{{ $solution['proof_title'] }}</h3>
 @foreach ($solution['proof'] as $paragraph)

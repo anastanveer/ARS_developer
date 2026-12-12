@@ -1,0 +1,22 @@
+ENQUIRY MEASUREMENT — 12 December 2026
+
+generate_lead means the existing public form endpoint returned an affirmative JSON success response. It does not prove that an enquiry is qualified, a sale was made, or every email reached its inbox. Review stored enquiries privately to classify qualified opportunities.
+
+whatsapp_click means an intentional activation of an HTTPS link on wa.me, api.whatsapp.com or web.whatsapp.com. It is not proof of a sent message. Primary and middle-click activation are supported. Repeat activation of the same link inside 1.5 seconds is collapsed; later deliberate activation counts again. Generic button_click may coexist as a diagnostic event: never add it to successful-enquiry totals.
+
+schedule_meeting and sign_up retain their separate meanings. Existing begin_checkout/payment event handling and measurement ID G-S9CN4PVV3B remain. A quoted project price is not assigned as the value of a successful enquiry. No existing account key-event or Ads setting is changed by this release.
+
+Custom successful-form and WhatsApp events are explicitly routed to GA4 and send only fixed form labels, measurement version, and a public canonical page without query/fragment. They exclude form contents, project description/subject, budget, meeting details, identifiers, destination URLs and private portal/invoice tokens. This is a scoped custom-event contract, not a claim that all existing automatic or generic events in the stream have been audited for privacy.
+
+Local hosts and an explicit analytics_qa query parameter do not initialise measurement through this template. Local browser QA additionally blocks all external connections. Offline tests replace the network and transport with in-memory fakes. Do not submit fake production enquiries to prove tracking works.
+
+The contact/newsletter/common form handler and multistep booking handler reject non-affirmative success responses for measurement/UI success. An in-flight request is latched; completion releases it so failed requests can be retried. A repeated callback for the same response object cannot count twice. Existing validation, CSRF, recaptcha, endpoint, server mail/storage and checkout business logic are retained.
+
+Validation: node tests/measurement.cjs; PHP public-page tests with DB_DATABASE=:memory:, array mail and Http::preventStrayRequests; public HTTP GET verification. Unit transport checks prove what the website attempts to send, not GA4 account processing or an actual client conversation.
+
+Account verification on 12 December: the connected Opus account exposes only Anas property 406288178 and its G-3DEZL0WXWD stream. Its generate_lead, whatsapp_click, cv_download and packslip_app_store_click key events were read back as ONCE_PER_EVENT. ARS account-side key events, filters, redaction and generated-event rules were not available through that connection and are not claimed verified. Earlier authenticated browser exports remain the ARS traffic baseline. No account connection or verification setting was changed.
+
+Compare equal-length periods using the correct hostname, country and service landing page. Separate successful forms from contact intent, exclude QA/debug traffic, and record owner-classified qualified enquiry totals without exporting personal correspondence. A change to key-event settings can change engagement metrics and does not backfill historical counts.
+
+Google event definitions: https://developers.google.com/analytics/devguides/collection/ga4/reference/events
+Google tag routing: https://developers.google.com/tag-platform/gtagjs/routing

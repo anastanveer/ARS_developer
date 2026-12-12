@@ -451,18 +451,19 @@
                                     <p class="services-details__text-2" style="margin-bottom:0;">We start with the pages and fixes that affect commercial visibility, so the work stays tied to enquiries and not to reporting noise.</p>
                                     <div class="service-trust-panel__grid">
                                         <div class="service-trust-panel__item">
-                                            <h4>Search Console led</h4>
-                                            <p>Priorities come from real query data on your own site, not guesswork.</p>
+                                            <h4>A prioritised audit</h4>
+                                            <p>A query-to-page map, crawl findings and a backlog ordered by customer relevance, impact and effort.</p>
                                         </div>
                                         <div class="service-trust-panel__item">
-                                            <h4>Commercial intent first</h4>
-                                            <p>Service pages, titles and internal links are aligned to lead generation.</p>
+                                            <h4>Inspectable changes</h4>
+                                            <p>A record of the pages, titles, links and technical fixes changed, with release checks and the reason for each.</p>
                                         </div>
                                         <div class="service-trust-panel__item">
-                                            <h4>Technical stability</h4>
-                                            <p>Canonicals, schema, crawl health and speed are checked every month.</p>
+                                            <h4>Comparable reporting</h4>
+                                            <p>Clicks, impressions and page/query trends over equal periods. Successful forms stay separate from contact clicks and test events.</p>
                                         </div>
                                     </div>
+                                    <p class="services-details__text-2">For delivery evidence, <a href="/portfolio">review our existing web and software projects</a>. That portfolio shows implementation work; it is not a claim of a particular SEO ranking or traffic result.</p>
                                 </div>
 
                                 <!-- VISIBLE FAQ: same items as the FAQPage schema -->
