@@ -1996,7 +1996,7 @@
         // preload and the stylesheet differ by even a query string the browser treats
         // them as two resources and downloads bundle.css twice (~127 KB brotli each),
         // and the preload buys nothing.
-        $bundleCss = asset('assets/css/bundle.css') . '?v=health-20261212-2';
+        $bundleCss = asset('assets/css/bundle.css') . '?v=health-20261212-3';
     @endphp
     <link rel="preload" href="{{ $bundleCss }}" as="style">
     @if($isHomePath)

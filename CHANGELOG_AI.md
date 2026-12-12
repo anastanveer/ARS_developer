@@ -1,3 +1,7 @@
+## 2026-12-12 — Keep animated greeting text readable throughout its entrance
+
+- Live Lighthouse caught the chat greeting during its opacity fade, which temporarily reduced text contrast. Toggle its visibility at full text opacity while retaining the same transform entrance, greeting and robot motion. Update served bundle and source module together; bump bundle version for split hosting. No chat API or behavior change.
+
 ## 2026-12-12 — Correct split-host asset versioning
 
 - Production verification caught missing public-path files in the application half of split hosting. Version new delivery assets, modified script and stylesheet with a release constant, avoiding a runtime stat of unsynchronised application-public files and refreshing browser caches. No hosting, data or security changes.

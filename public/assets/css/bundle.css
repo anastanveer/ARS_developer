@@ -46198,9 +46198,9 @@ Product Details
 .ars-chat-robot-wrap{position:relative;display:inline-flex;align-items:center}
 .ars-chat-pulse{position:absolute;inset:0;border-radius:999px;background:rgba(29,147,255,.38);pointer-events:none;animation:bot-pulse 2.6s ease-out infinite}
 .ars-chat-pulse--2{animation-delay:1.3s}
-.ars-chat-bubble{position:absolute;right:calc(100% + 14px);bottom:50%;transform:translateY(50%) translateX(6px) scale(.85);background:#fff;color:#0f1e35;font-size:13px;font-weight:700;font-family:Arial,sans-serif;white-space:nowrap;padding:9px 16px;border-radius:22px 22px 4px 22px;box-shadow:0 6px 24px rgba(0,0,0,.16);pointer-events:none;opacity:0;transition:opacity .3s,transform .3s}
+.ars-chat-bubble{position:absolute;right:calc(100% + 14px);bottom:50%;transform:translateY(50%) translateX(6px) scale(.85);background:#fff;color:#0f1e35;font-size:13px;font-weight:700;font-family:Arial,sans-serif;white-space:nowrap;padding:9px 16px;border-radius:22px 22px 4px 22px;box-shadow:0 6px 24px rgba(0,0,0,.16);pointer-events:none;visibility:hidden;transition:transform .3s}
 .ars-chat-bubble::after{content:'';position:absolute;right:-8px;bottom:3px;border:8px solid transparent;border-left-color:#fff;border-right-width:0}
-.ars-chat-bubble.ars-bubble-vis{opacity:1;transform:translateY(50%) translateX(0) scale(1)}
+.ars-chat-bubble.ars-bubble-vis{visibility:visible;transform:translateY(50%) translateX(0) scale(1)}
 .ars-chat-pulse{display:none}
 .ars-chat-robot-btn{animation:bot-walkin .9s cubic-bezier(.34,1.56,.64,1) both;cursor:pointer;position:relative;z-index:1;overflow:visible;min-height:auto;padding:8px;background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important}
 .ars-bot{width:50px;display:flex;flex-direction:column;align-items:center;position:relative;flex-shrink:0;transform:perspective(220px) rotateY(-12deg);filter:drop-shadow(0 0 5px rgba(0,0,0,.6)) drop-shadow(0 10px 20px rgba(0,0,0,.35))}

@@ -81,11 +81,11 @@
     font-family:Arial,sans-serif; white-space:nowrap;
     padding:9px 16px; border-radius:22px 22px 4px 22px;
     box-shadow:0 6px 24px rgba(0,0,0,.16);
-    pointer-events:none; opacity:0;
-    transition:opacity .3s, transform .3s;
+    pointer-events:none; visibility:hidden;
+    transition:transform .3s;
 }
 .ars-chat-bubble::after { content:''; position:absolute; right:-8px; bottom:3px; border:8px solid transparent; border-left-color:#fff; border-right-width:0; }
-.ars-chat-bubble.ars-bubble-vis { opacity:1; transform:translateY(50%) translateX(0) scale(1); }
+.ars-chat-bubble.ars-bubble-vis { visibility:visible; transform:translateY(50%) translateX(0) scale(1); }
 
 /* Pulse rings — hidden */
 .ars-chat-pulse { display:none; }
