@@ -67,9 +67,9 @@
 
         <section class="main-slider hero-text-slider">
             <div class="main-slider__shape-bg-2"
-                style="background-image: url(assets/images/shapes/main-slider-shape-bg-2.png);"></div>
+                style="background-image: url(assets/images/shapes/main-slider-shape-bg-2.png); background-image: image-set(url(assets/images/shapes/main-slider-shape-bg-2-lossless.webp) type('image/webp'), url(assets/images/shapes/main-slider-shape-bg-2.png) type('image/png'));"></div>
             <div class="main-slider__shape-bg"
-                style="background-image: url(assets/images/shapes/main-slider-shape-bg.png);"></div>
+                style="background-image: url(assets/images/shapes/main-slider-shape-bg.png); background-image: image-set(url(assets/images/shapes/main-slider-shape-bg-lossless.webp) type('image/webp'), url(assets/images/shapes/main-slider-shape-bg.png) type('image/png'));"></div>
             <div class="main-slider__shape-bg-3 img-bounce"
                 style="background-image: url(assets/images/shapes/main-slider-shape-bg-3.png);"></div>
             <div class="main-slider__shape-1 zoominout">
@@ -113,10 +113,12 @@
                                 .hero-text-slider__stats{margin-top:12px}
                                 /* soft entrance */
                                 @keyframes heroRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+                                @keyframes heroTitleRise{from{transform:translateY(8px)}to{transform:none}}
                                 .hero-text-slider__eyebrow{animation:heroRise .5s ease both}
-                                .hero-text-slider__title-box .main-slider__title{animation:heroRise .6s .06s ease both}
+                                .hero-text-slider__title-box .main-slider__title{animation:heroTitleRise .6s .06s ease both}
                                 .hero-text-slider__title-box .hero-text-slider__proof,.hero-text-slider__title-box .main-slider__text{animation:heroRise .6s .14s ease both}
                                 .main-slider__btn.hero-text-slider__cta{animation:heroRise .6s .22s ease both}
+                                @media(prefers-reduced-motion:reduce){.hero-text-slider__eyebrow,.hero-text-slider__title-box .main-slider__title,.hero-text-slider__title-box .hero-text-slider__proof,.hero-text-slider__title-box .main-slider__text,.main-slider__btn.hero-text-slider__cta{animation:none!important}}
                                 @media(max-width:900px){
                                   .hero-text-slider__title-box .main-slider__title{font-size:clamp(24px,6.2vw,40px)!important}
                                   .main-slider__btn.hero-text-slider__cta{flex-direction:column!important;align-items:center}
@@ -484,7 +486,7 @@
                             </div>
                             <div>
                                 <p style="margin:0;font-size:12px;font-weight:700;color:#166534;font-family:Arial,sans-serif;">Risk-Free Start</p>
-                                <p style="margin:0;font-size:11px;color:#16a34a;font-family:Arial,sans-serif;">No payment until you approve</p>
+                                <p style="margin:0;font-size:11px;color:#137b39;font-family:Arial,sans-serif;">No payment until you approve</p>
                             </div>
                         </div>
                     </div>
@@ -657,7 +659,7 @@
                         </div>
                     </div>
                     <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-                        <a href="/portfolio" style="display:inline-flex;align-items:center;gap:8px;background:#1d93ff;color:#fff;text-decoration:none;padding:10px 22px;border-radius:9px;font-size:13px;font-weight:700;font-family:Arial,sans-serif;box-shadow:0 4px 16px rgba(29,147,255,.3);">
+                        <a href="/portfolio" style="display:inline-flex;align-items:center;gap:8px;background:#0873ca;color:#fff;text-decoration:none;padding:10px 22px;border-radius:9px;font-size:13px;font-weight:700;font-family:Arial,sans-serif;box-shadow:0 4px 16px rgba(29,147,255,.3);">
                             <i class="fas fa-briefcase" style="font-size:12px;"></i> View Our Work
                         </a>
                     </div>
@@ -782,7 +784,7 @@
                             <p style="font-size:15px;color:#94a3b8;margin:0 0 20px;font-family:Arial,sans-serif;line-height:1.6;">30-minute call. Direct with the founder. No commitment — just clear direction for your project.</p>
                             <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
                                 @foreach(['No signup','UK hours','Instant confirmation'] as $pt)
-                                <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#64748b;font-family:Arial,sans-serif;">
+                                <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#a9b8ce;font-family:Arial,sans-serif;">
                                     <i class="fas fa-check-circle" style="color:#22c55e;font-size:11px;" aria-hidden="true"></i> {{ $pt }}
                                 </span>
                                 @endforeach
@@ -792,7 +794,7 @@
                             <a href="{{ route('book.call') }}" class="thm-btn" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1d93ff,#1d4ed8);padding:16px 32px;border-radius:50px;font-size:15px;font-weight:700;white-space:nowrap;">
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i> Book a Free Call
                             </a>
-                            <p style="margin:10px 0 0;font-size:12px;color:#475569;font-family:Arial,sans-serif;">Opens the booking calendar</p>
+                            <p style="margin:10px 0 0;font-size:12px;color:#a9b8ce;font-family:Arial,sans-serif;">Opens the booking calendar</p>
                         </div>
                     </div>
                 </div>
@@ -860,7 +862,7 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="audit-lead__input">
-                                                <select name="project_type">
+                                                <select name="project_type" class="ignore" aria-label="Main Goal">
                                                     <option value="">Main Goal</option>
                                                     <option value="More Leads">More Leads</option>
                                                     <option value="More Sales">More Sales</option>
@@ -872,7 +874,7 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="audit-lead__input">
-                                                <select name="budget_range">
+                                                <select name="budget_range" class="ignore" aria-label="Project Budget (Optional)">
                                                     <option value="">Project Budget (Optional)</option>
                                                     <option value="Below GBP 2,000">Below GBP 2,000</option>
                                                     <option value="GBP 2,000 - GBP 5,000">GBP 2,000 - GBP 5,000</option>
@@ -951,7 +953,7 @@
                                 <div class="blog-two__img">
                                     <img src="{{ $image }}" alt="{{ $post->featured_image_alt ?: $post->title }}" loading="lazy">
                                     <div class="blog-two__plus">
-                                        <a href="{{ route('blog.show', $post->slug) }}"><span class="icon-plus"></span></a>
+                                        <a href="{{ route('blog.show', $post->slug) }}" aria-label="Read {{ $post->title }}"><span class="icon-plus" aria-hidden="true"></span></a>
                                     </div>
                                 </div>
                                 <div class="blog-two__content">
@@ -1194,7 +1196,7 @@
                         </div>
                         <p style="margin:0 0 6px;font-size:16px;font-weight:700;color:#0f1e35;font-family:Arial,sans-serif;">Free Growth Audit</p>
                         <p style="margin:0 0 18px;font-size:13px;color:#64748b;font-family:Arial,sans-serif;line-height:1.5;">Get a free SEO, UX, and conversion action plan in 24 hours</p>
-                        <a href="#free-audit" style="display:inline-block;background:#eef5ff;color:#1d93ff;text-decoration:none;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;font-family:Arial,sans-serif;">Request Audit →</a>
+                        <a href="#free-audit" style="display:inline-block;background:#eef5ff;color:#0b6bb7;text-decoration:none;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;font-family:Arial,sans-serif;">Request Audit →</a>
                     </div>
                     <div style="background:linear-gradient(135deg,#173153,#1a3d6e);border:2px solid #1d93ff;border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 8px 32px rgba(29,147,255,.2);">
                         <div style="width:52px;height:52px;background:rgba(255,255,255,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
@@ -1202,7 +1204,7 @@
                         </div>
                         <p style="margin:0 0 6px;font-size:16px;font-weight:700;color:#fff;font-family:Arial,sans-serif;">Request Invoice</p>
                         <p style="margin:0 0 18px;font-size:13px;color:#93c5fd;font-family:Arial,sans-serif;line-height:1.5;">Choose a package and get your formal invoice within 1 business day</p>
-                        <a href="/pricing#pricing-start-flow" style="display:inline-block;background:#1d93ff;color:#fff;text-decoration:none;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;font-family:Arial,sans-serif;box-shadow:0 4px 14px rgba(29,147,255,.4);">Choose Package →</a>
+                        <a href="/pricing#pricing-start-flow" style="display:inline-block;background:#0873ca;color:#fff;text-decoration:none;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;font-family:Arial,sans-serif;box-shadow:0 4px 14px rgba(29,147,255,.4);">Choose Package →</a>
                         <p style="margin:8px 0 0;font-size:11px;color:#7fb3e0;font-family:Arial,sans-serif;">★ Most popular</p>
                     </div>
                     <div style="background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:28px 24px;text-align:center;transition:border-color .2s;"

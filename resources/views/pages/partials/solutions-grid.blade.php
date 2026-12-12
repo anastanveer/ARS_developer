@@ -12,7 +12,8 @@
     .solutions-grid__card h3 a { color: var(--finris-black, #102A4D); }
     .solutions-grid__card h3 a:hover { color: var(--finris-base, #1182D8); }
     .solutions-grid__card p { flex: 1; margin: 0 0 16px; color: var(--finris-gray, #5D6B81); }
-    .solutions-grid__more { font-weight: 600; color: var(--finris-base, #1182D8); }
+    .solutions-grid__more { font-weight: 600; color: #0b6bb7; }
+    .solutions-grid__more:hover, .solutions-grid__more:focus { color: #084e86; }
     .solutions-grid .row > div { margin-bottom: 30px; }
     @media (max-width: 767px) { .solutions-grid { padding: 60px 0 30px; } }
 </style>
@@ -35,7 +36,7 @@
                 <div class="solutions-grid__card">
                     <h3><a href="/{{ $gridSlug }}">{{ $gridItem['nav'] }}</a></h3>
                     <p>{{ $gridItem['summary'] }}</p>
-                    <a class="solutions-grid__more" href="/{{ $gridSlug }}" aria-label="{{ $gridItem['nav'] }}: read more">Read more &rarr;</a>
+                    <a class="solutions-grid__more" href="/{{ $gridSlug }}" aria-label="Read more: {{ $gridItem['nav'] }}">Read more &rarr;</a>
                 </div>
             </div>
 @endforeach

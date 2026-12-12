@@ -1,3 +1,13 @@
+## 2026-12-12 — Deliver protected forms and chat on demand; fix accessibility
+
+- Share one reCAPTCHA API request across forms, loading near the form or on focus. Keep tokens inside their own forms, support narrow screens, and provide retry on failure. Server validation, CSRF, request latches and affirmative-success measurement remain unchanged; pending/failed verification cannot submit.
+- Load the unchanged chat engine on its own launcher intent. First click opens once; a failed download exposes contact/retry. Keep normal GA4 and AdSense startup; begin supplementary ContentSquare/Clarity replay on interaction.
+- Self-host the exact existing Google font families with OFL notices. Add lossless WebP alternatives with original PNG fallback; decoded pixels remain identical. Make the hero H1 immediately visible while retaining its transform entrance and reduced-motion support.
+- Name icon controls, booking date/time fields and the contact map, align visible link labels, improve small-text/button contrast, retain the correct image aspect ratio and use the already-styled native audit selects for keyboard access.
+- Validation: 35 non-payment PHP tests / 1717 assertions, 19 mocked delivery regressions and 22 measurement regressions pass. Protected-page comparison preserves metadata, schemas, visible copy, links and form payloads; backend/configuration/routes/redirects/payment code untouched. Isolated browser QA covers mobile/desktop, chat first activation, menu and failed/accepted mock verification. No real enquiry or production test analytics sent.
+- Risk: medium, shared delivery scheduling. Existing two PaymentFlowTest failures are outside this change. Passive visitors no longer start supplementary session replay until interaction; regular GA4 stays immediate.
+- Rollback: revert this focused task commit and deploy through the unchanged workflow. Existing originals remain available. Upstream HTTP-www redirect consolidation is tracked separately with hosting support.
+
 # AI change log
 
 ## 2026-12-12 — Buyer evidence and reliable enquiry measurement

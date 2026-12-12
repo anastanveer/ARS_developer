@@ -127,12 +127,12 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="meeting-scheduler__input">
-                                            <input type="date" name="meeting_date" min="{{ now()->toDateString() }}" required>
+                                            <input type="date" aria-label="Meeting date" name="meeting_date" min="{{ now()->toDateString() }}" required>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="meeting-scheduler__input">
-                                            <select name="meeting_slot" required>
+                                            <select name="meeting_slot" aria-label="Meeting time slot" required>
                                                 <option value="">Select Time Slot</option>
                                                 @foreach($meetingSlots as $slot)
                                                     <option value="{{ $slot }}">{{ $slot }}</option>

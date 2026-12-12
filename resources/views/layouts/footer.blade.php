@@ -1,7 +1,7 @@
         </main>
         <footer class="site-footer-two">
             <div class="site-footer-two__shape-bg"
-                style="background-image: url({{ asset('assets/images/shapes/site-footer-two-shape-bg.png') }});"></div>
+                style="background-image: url({{ asset('assets/images/shapes/site-footer-two-shape-bg.png') }}); background-image: image-set(url({{ asset('assets/images/shapes/site-footer-two-shape-bg-lossless.webp') }}) type('image/webp'), url({{ asset('assets/images/shapes/site-footer-two-shape-bg.png') }}) type('image/png'));"></div>
             <div class="site-footer-two__shape-1 zoominout"></div>
             <div class="site-footer-two__shape-2 zoominout"></div>
             <div class="site-footer-two__top">
@@ -48,9 +48,9 @@
                                         <div class="site-footer-two__social-box">
                                             <p class="site-footer-two__social-title">{{ __('ui.follow_us') }}</p>
                                             <div class="site-footer-two__social">
-                                                <a href="https://www.facebook.com/arsdeveloperuk" target="_blank" rel="noopener"><i class="icon-facebook"></i></a>
-                                                <a href="https://linkedin.com/company/arsdeveloperuk" target="_blank" rel="noopener"><i class="icon-linkedin"></i></a>
-                                                <a href="https://www.instagram.com/arsdeveloperuk/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                                                <a href="https://www.facebook.com/arsdeveloperuk" aria-label="ARS Developer on Facebook" target="_blank" rel="noopener"><i class="icon-facebook"></i></a>
+                                                <a href="https://linkedin.com/company/arsdeveloperuk" aria-label="ARS Developer on LinkedIn" target="_blank" rel="noopener"><i class="icon-linkedin"></i></a>
+                                                <a href="https://www.instagram.com/arsdeveloperuk/" aria-label="ARS Developer on Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -141,7 +141,7 @@
         <div class="mobile-nav__overlay mobile-nav__toggler"></div>
         <!-- /.mobile-nav__overlay -->
         <div class="mobile-nav__content">
-            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+            <button type="button" class="mobile-nav__close mobile-nav__toggler" aria-label="Close mobile navigation" style="border:0;background:transparent;padding:0;"><i class="fa fa-times" aria-hidden="true"></i></button>
 
             <div class="logo-box">
                 <a href="/" aria-label="logo image"><img src="{{ asset('assets/images/resources/ars-logo-nav-white.png') }}" width="146"
@@ -163,9 +163,9 @@
             </ul><!-- /.mobile-nav__contact -->
             <div class="mobile-nav__top">
                 <div class="mobile-nav__social">
-                    <a href="https://www.facebook.com/arsdeveloperuk" target="_blank" rel="noopener" class="fab fa-facebook-square"></a>
-                    <a href="https://linkedin.com/company/arsdeveloperuk" target="_blank" rel="noopener" class="fab fa-linkedin"></a>
-                    <a href="https://www.instagram.com/arsdeveloperuk/" target="_blank" rel="noopener" class="fab fa-instagram"></a>
+                    <a href="https://www.facebook.com/arsdeveloperuk" aria-label="ARS Developer on Facebook" target="_blank" rel="noopener" class="fab fa-facebook-square"></a>
+                    <a href="https://linkedin.com/company/arsdeveloperuk" aria-label="ARS Developer on LinkedIn" target="_blank" rel="noopener" class="fab fa-linkedin"></a>
+                    <a href="https://www.instagram.com/arsdeveloperuk/" aria-label="ARS Developer on Instagram" target="_blank" rel="noopener" class="fab fa-instagram"></a>
                 </div><!-- /.mobile-nav__social -->
             </div><!-- /.mobile-nav__top -->
 
@@ -181,11 +181,11 @@
     <!-- Search Popup -->
     <div class="search-popup">
         <div class="color-layer"></div>
-        <button class="close-search"><span class="far fa-times fa-fw"></span></button>
+        <button class="close-search" aria-label="Close site search"><span class="far fa-times fa-fw" aria-hidden="true"></span></button>
         <form id="search-popup-form" method="get" action="{{ route('search') }}" autocomplete="off" data-ga4-submit-event="search" data-ga4-form-name="site_search">
             <div class="form-group">
-                <input type="search" name="q" value="{{ request('q') }}" placeholder="Search Here" required="">
-                <button type="submit"><i class="fas fa-search"></i></button>
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Search Here" aria-label="Search this website" required="">
+                <button type="submit" aria-label="Submit site search"><i class="fas fa-search" aria-hidden="true"></i></button>
             </div>
             <div id="search-popup-results" class="search-popup-results"></div>
         </form>
@@ -596,38 +596,7 @@
         });
     </script>
     @include('partials.chat-widget')
-    <script>
-        (function () {
-            var chatSrc = @json(asset('assets/js/chat-widget.js') . '?v=' . filemtime(public_path('assets/js/chat-widget.js')));
-            var loaded = false;
-
-            function loadChatWidget() {
-                if (loaded) {
-                    return;
-                }
-
-                loaded = true;
-                var script = document.createElement('script');
-                script.src = chatSrc;
-                script.defer = true;
-                document.body.appendChild(script);
-            }
-
-            ['pointerdown', 'keydown', 'touchstart'].forEach(function (eventName) {
-                window.addEventListener(eventName, loadChatWidget, { once: true, passive: true });
-            });
-
-            if ('requestIdleCallback' in window) {
-                window.addEventListener('load', function () {
-                    requestIdleCallback(loadChatWidget, { timeout: 5000 });
-                }, { once: true });
-            } else {
-                window.addEventListener('load', function () {
-                    setTimeout(loadChatWidget, 3200);
-                }, { once: true });
-            }
-        })();
-    </script>
+    <script defer src="{{ asset('assets/js/chat-loader.js') }}?v={{ filemtime(public_path('assets/js/chat-loader.js')) }}" data-chat-src="{{ asset('assets/js/chat-widget.js') }}?v={{ filemtime(public_path('assets/js/chat-widget.js')) }}"></script>
 </body>
 
 </html>

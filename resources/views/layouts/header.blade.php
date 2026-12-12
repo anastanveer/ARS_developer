@@ -8,7 +8,7 @@
             window.arsRecaptchaEnabled = true;
             window.arsRecaptchaSiteKey = @json(config('recaptcha.site_key'));
         </script>
-        <script src="https://www.google.com/recaptcha/api.js?render=explicit" async defer></script>
+        <script defer src="{{ asset('assets/js/recaptcha-loader.js') }}?v={{ filemtime(public_path('assets/js/recaptcha-loader.js')) }}"></script>
         <style>
             .ars-recaptcha-box {
                 margin-top: 18px;
@@ -1956,15 +1956,13 @@
                 })(window, document, "clarity", "script", "vlqqrnt61k");
             }
 
-            if ('requestIdleCallback' in window) {
-                window.addEventListener('load', function () {
-                    requestIdleCallback(loadAnalyticsVendors, { timeout: 4000 });
-                }, { once: true });
-            } else {
-                window.addEventListener('load', function () {
-                    setTimeout(loadAnalyticsVendors, 2500);
-                }, { once: true });
-            }
+            // Supplementary replay starts on real interaction; normal GA4 stays immediate.
+            ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (eventName) {
+                window.addEventListener(eventName, function () {
+                    if ('requestIdleCallback' in window) requestIdleCallback(loadAnalyticsVendors, { timeout: 4000 });
+                    else setTimeout(loadAnalyticsVendors, 0);
+                }, { once: true, passive: true });
+            });
         })();
     </script>
     <script type="application/ld+json">
@@ -1987,15 +1985,10 @@
         ], JSON_UNESCAPED_SLASHES) !!};
     </script>
 
-    <!-- fonts -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet">
+    <!-- Same existing typefaces, served locally without a remote CSS round trip. -->
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/fonts/dm-sans/dm-sans-ca72d2bcea8f.woff2') }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/fonts/koulen/koulen-13539e8d14c8.woff2') }}" crossorigin>
+    <link rel="stylesheet" href="{{ asset('assets/css/local-fonts.css') }}?v={{ filemtime(public_path('assets/css/local-fonts.css')) }}">
 
 
     @php
@@ -2506,7 +2499,7 @@
                             </div>
                         </div>
                         <div class="main-menu-two__main-menu-box">
-                            <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+                            <a href="#" class="mobile-nav__toggler" aria-label="Open mobile navigation"><i class="fa fa-bars" aria-hidden="true"></i></a>
                             <ul class="main-menu__list">
                                 <li><a href="/">{{ __('ui.home') }}</a></li>
                                 <li><a href="/about">{{ __('ui.about') }}</a></li>

@@ -450,6 +450,7 @@
 
 .why-choose-two__img img {
     width: 100%;
+    height: auto;
     animation: leftRight 4s ease-in-out infinite;
 }
 

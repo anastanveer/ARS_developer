@@ -13,6 +13,14 @@
     data-conversation-url="{{ url('/chat/conversation') }}"
     data-whatsapp-url="https://wa.me/{{ $chatPhoneDigits }}"
 >
+    <div class="site-chat__load-error" data-chat-load-error role="alert" hidden>
+        Chat could not load. <a href="/contact">Contact our team</a> or <button type="button" data-chat-load-retry>try chat again</button>.
+    </div>
+    <style>
+        .site-chat__load-error { position: fixed; right: 20px; bottom: 110px; max-width: min(320px, calc(100vw - 40px)); padding: 16px; border-radius: 12px; background: #102a4d; color: #fff; box-shadow: 0 8px 24px #102a4d33; }
+        .site-chat__load-error a, .site-chat__load-error button { color: #fff; text-decoration: underline; }
+        .site-chat__load-error button { border: 0; background: transparent; padding: 0; font: inherit; }
+    </style>
     {{-- Advanced animated robot chat button --}}
     <div class="ars-chat-robot-wrap">
         <span class="ars-chat-pulse ars-chat-pulse--1" aria-hidden="true"></span>
@@ -21,7 +29,7 @@
         {{-- Speech bubble (JS updates text) --}}
         <div class="ars-chat-bubble" id="ars-bot-bubble" aria-hidden="true">Need help? 👋</div>
 
-        <button type="button" class="site-chat__toggle ars-chat-robot-btn" data-chat-toggle aria-expanded="false" aria-controls="site-chat-panel">
+        <button type="button" class="site-chat__toggle ars-chat-robot-btn" data-chat-toggle aria-label="Open support chat" aria-expanded="false" aria-controls="site-chat-panel">
 
             {{-- Robot character (div-based for per-part CSS animation) --}}
             <div class="ars-bot" id="ars-bot-char" aria-hidden="true">

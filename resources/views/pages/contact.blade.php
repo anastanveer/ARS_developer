@@ -505,7 +505,7 @@
                 <div class="google-map-one__inner">
                     <iframe
                         src="https://www.google.com/maps?q=38+Elm+Street,+Stoke-on-Trent,+ST6+2HN,+United+Kingdom&output=embed&hl=en&gl=GB"
-                        class="google-map__one" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        title="Map showing the ARS Developer office in Stoke-on-Trent" class="google-map__one" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </section>

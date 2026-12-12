@@ -45,7 +45,7 @@
 
 <section class="testimonial-two">
     <div class="testimonial-two__shape-bg-1"
-        style="background-image: url(assets/images/shapes/testimonial-two-shape-bg-1.png);"></div>
+        style="background-image: url(assets/images/shapes/testimonial-two-shape-bg-1.png); background-image: image-set(url(assets/images/shapes/testimonial-two-shape-bg-1-lossless.webp) type('image/webp'), url(assets/images/shapes/testimonial-two-shape-bg-1.png) type('image/png'));"></div>
     <div class="testimonial-two__shape-bg-2"
         style="background-image: url(assets/images/shapes/testimonial-two-shape-bg-2.png);"></div>
     <div class="testimonial-two__shape-1">

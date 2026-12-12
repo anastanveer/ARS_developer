@@ -1095,6 +1095,10 @@
   }
 
   function renderRecaptchaWidgets() {
+    if (window.arsRecaptchaManaged) {
+      window.arsObserveRecaptchaForms();
+      return;
+    }
     if (!window.arsRecaptchaEnabled || !window.grecaptcha || !window.grecaptcha.render) {
       return;
     }
@@ -1266,7 +1270,15 @@
   }
 
   renderRecaptchaWidgets();
-  if (window.arsRecaptchaEnabled) {
+  if (window.arsRecaptchaEnabled && !window.arsRecaptchaManaged) {
+    // If the independent manager cannot start, retain the original eager API path.
+    if (!document.querySelector('script[src^="https://www.google.com/recaptcha/api.js"]')) {
+      var recaptchaFallback = document.createElement('script');
+      recaptchaFallback.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+      recaptchaFallback.async = true;
+      recaptchaFallback.defer = true;
+      document.head.appendChild(recaptchaFallback);
+    }
     var recaptchaReady = setInterval(function () {
       if (window.grecaptcha && window.grecaptcha.render) {
         clearInterval(recaptchaReady);
