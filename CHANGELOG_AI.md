@@ -1,7 +1,7 @@
 ## 2026-12-12 — Correct split-host asset versioning
 
 - Production verification caught missing public-path files in the application half of split hosting. Version new delivery assets, modified script and stylesheet with a release constant, avoiding a runtime stat of unsynchronised application-public files and refreshing browser caches. No hosting, data or security changes.
-- Validation: in-memory view tests and mocked loader/measurement regressions pass; deployment and HTTP response checks repeated. Rollback with the focused health release.
+- Validation: a dedicated split-public-folder regression and all 36 non-payment PHP tests / 1726 assertions pass, alongside mocked loader/measurement regressions. Corrected deployment and HTTP response checks pass. Rollback with the focused health release.
 
 ## 2026-12-12 — Deliver protected forms and chat on demand; fix accessibility
 
