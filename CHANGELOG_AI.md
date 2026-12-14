@@ -1,3 +1,12 @@
+## 2026-12-14 — Showcase FreightMargin as an internal logistics prototype
+
+- Add one original freight invoice reconciliation article and one detailed, indexable internal-product case, with distinct metadata, canonical URLs, factual structured data, contextual service links and separate ARS/product enquiry paths. Existing legacy portfolio indexing stays unchanged.
+- Use an original navy/emerald/paper editorial illustration with responsive WebP sizes and an intentional catalogue crop. Keep genuine synthetic-demo screen captures separate; screenshot WebP conversions preserve every decoded pixel. No customer, savings, integration, certification or ranking claim.
+- Publish only these two records through a duplicate-checked command. Back up matching originals privately before a transaction; fail without writes on ambiguous existing slugs or unavailable backup. A private release marker preserves later owner edits. No migration, broad seeder, dependency, authentication, form or hosting changes.
+- The existing split-host deployment invokes this one-time command. The substantive case joins the sitemap; the portfolio listing date follows its actual published record. No runtime filemtime dependency on unsynchronised app-public assets.
+- Validation: 44 non-payment PHP tests / 1,795 assertions; 22 mocked measurement and 19 delivery regressions; isolated preview exports; seven neighbouring pages preserve metadata, structured data, visible copy and links. Browser review at 1440, 820 and 390 CSS pixels identified and fixed case-header overlap and an oversized article mobile heading. Existing PaymentFlowTest failures are outside this release.
+- Risk: targeted publication of two content rows. Private originals are in storage/app/private/content-backups; the release receipt is in content-releases. To reverse, unpublish the two new rows (or restore their backed-up original fields if improved), then revert this focused commit and deploy. Do not restore the whole database or delete unrelated entries. Later owner edits must be reviewed before restoring content.
+
 ## 2026-12-12 — Keep animated greeting text readable throughout its entrance
 
 - Live Lighthouse caught the chat greeting during its opacity fade, which temporarily reduced text contrast. Toggle its visibility at full text opacity while retaining the same transform entrance, greeting and robot motion. Update served bundle and source module together; bump bundle version for split hosting. No chat API or behavior change.

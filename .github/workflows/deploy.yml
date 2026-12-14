@@ -147,13 +147,19 @@ jobs:
           $SSH_OPTS "$SSH_USER@$SSH_HOST" "python3 -" < deploy/sync_alias_redirects.py \
             || { echo "::error::Alias redirect sync failed"; exit 1; }
 
+          # Publish only the backed-up FreightMargin pair, once; never reseed the catalogue.
+          $SSH_OPTS "$SSH_USER@$SSH_HOST" \
+            "cd $APP_DIR && /usr/local/bin/php artisan content:publish-freightmargin"
+
           rm -f ~/.ssh/deploy_key
 
       # A deploy that uploads nothing still exits zero, so prove the site answers.
       - name: Verify the site responds
         run: |
           set -euo pipefail
-          for path in "" "blog" "privacy-policy" "contact" "portfolio"; do
+          for path in "" "blog" "privacy-policy" "contact" "portfolio" \
+            "blog/freight-invoice-reconciliation-evidence-based-review-workflow" \
+            "portfolio-details/freightmargin-ai-revenue-assurance-prototype"; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://arsdeveloper.co.uk/$path")
             echo "  /$path -> $code"
             [ "$code" = "200" ] || { echo "::error::https://arsdeveloper.co.uk/$path returned $code"; exit 1; }

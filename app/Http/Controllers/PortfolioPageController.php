@@ -79,6 +79,10 @@ class PortfolioPageController extends Controller
             return redirect('/portfolio', 302);
         }
 
+        if ($portfolio->slug === 'freightmargin-ai-revenue-assurance-prototype') {
+            return view('pages.portfolio-freightmargin', compact('portfolio', 'canonicalBase'));
+        }
+
         $ordered = (clone $baseQuery)->get(['id', 'slug']);
         $currentIndex = $ordered->search(fn ($item) => (int) $item->id === (int) $portfolio->id);
 

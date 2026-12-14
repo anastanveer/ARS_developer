@@ -1,0 +1,16 @@
+FreightMargin showcase — 14 December 2026
+
+Public sources: https://freightmargin.arsdeveloper.com/ ; /demo ; /guides ; /guides/freight-invoice-reconciliation-uae ; /guides/unbilled-freight-charges ; /guides/duplicate-freight-invoices . Product facts cross-checked with current BUILD_PROGRESS.md and uae-freight-search-guides.md in the product checkout. These references are evidence, not deployment inputs.
+
+Blog: /blog/freight-invoice-reconciliation-evidence-based-review-workflow
+Case: /portfolio-details/freightmargin-ai-revenue-assurance-prototype
+
+Internal prototype. Python reconciliation engine, FastAPI and plain HTML/CSS/JS. Public demo: synthetic documents, no uploads, pattern rules, no live AI-model calls. No customer outcomes yet. Keep agency enquiries at /contact, product enquiries at +971542435418 and info@freightmargin.arsdeveloper.com.
+
+Image provenance: editorial harbor/documents illustration generated with the session built-in image-generation tool; never presented as an application screen. Responsive widths 480/800/1280/1600, 16:9. Portfolio card is an intentional 900x600 crop. Genuine review/finding/overview/evidence captures downloaded from the product site's published static screen assets; lossless 1440x900 WebP conversions preserve decoded RGB bytes. Task output image-provenance.json and image-prompt.txt contain source URLs, sizes, comparisons and the generation prompt.
+
+Publication: php artisan content:publish-freightmargin --dry-run inspects desired content without writes. Production deployment runs the same command without --dry-run. It refuses multiple product matches or a pre-existing different product slug, rather than silently duplicating or changing an established URL. Review such a conflict before adapting the release. Before writing, save a private field backup. A transaction publishes only the matching/new blog and portfolio rows. The private content-releases receipt makes repeat deployment a no-op and preserves later admin edits.
+
+Rollback: inspect private receipt and original field backup. Unpublish newly created records or restore backed-up original values only after checking for later owner changes. Revert focused source/assets/deployment invocation and redeploy. No schema rollback is needed. Never reseed or restore the whole production database.
+
+Verification scope: in-memory SQLite and mocked storage/transports only; no real forms, messages, payments or analytics test events. All 44 non-payment tests pass; two pre-existing payment tests are excluded. 22 measurement and 19 delivery regressions pass. Seven protected neighbouring page exports preserve public metadata/schema/copy/links. Browser checks include 1440/820/390 widths, responsive hero, genuine screen figures, keyboard focus, one H1 and no horizontal overflow on checked details. Organic channel publishing is tracked separately in the task report; never use an ad-creation endpoint as an organic-post fallback.

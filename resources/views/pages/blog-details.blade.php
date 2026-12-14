@@ -59,6 +59,9 @@
 @endphp
 @include('layouts.header')
 <style>
+    @media (max-width: 767px) {
+        .fm-article-header .page-header__inner h1 { font-size: 38px; line-height: 1.16; }
+    }
     .blog-details__title-1 {
         line-height: 1.2;
         text-wrap: balance;
@@ -952,7 +955,7 @@
 
 </style>
 
-<section class="page-header">
+<section class="page-header{{ $post->slug === 'freight-invoice-reconciliation-evidence-based-review-workflow' ? ' fm-article-header' : '' }}">
     <div class="page-header__bg" style="background-image: url({{ asset('assets/images/shapes/page-header-bg-shape.png') }});"></div>
     <div class="page-header__shape-1">
         <img src="{{ asset('assets/images/shapes/page-header-shape-1.png') }}" alt="">
@@ -983,7 +986,12 @@
             <div class="col-xl-8 col-lg-7">
                 <article class="blog-details__left">
                     <div class="blog-details__img">
+                        @if($post->slug === 'freight-invoice-reconciliation-evidence-based-review-workflow')
+                        <img src="{{ $heroImage }}" srcset="{{ asset('assets/images/freightmargin/freight-evidence-hero-480.webp') }} 480w, {{ asset('assets/images/freightmargin/freight-evidence-hero-800.webp') }} 800w, {{ asset('assets/images/freightmargin/freight-evidence-hero-1280.webp') }} 1280w, {{ asset('assets/images/freightmargin/freight-evidence-hero-1600.webp') }} 1600w" sizes="(max-width:767px) calc(100vw - 40px), (max-width:1199px) 60vw, 770px" width="1600" height="900" alt="{{ $post->featured_image_alt }}" fetchpriority="high" decoding="async">
+                        <p style="font-size:13px;line-height:1.6;color:#475d68;margin:12px 0 22px;">Original editorial illustration of connected freight documents. Product screens in the linked case study are genuine synthetic-demo captures.</p>
+                        @else
                         <img src="{{ $heroImage }}" alt="{{ $post->featured_image_alt ?: $post->title }}">
+                        @endif
                     </div>
                     <div class="blog-details__content">
                         <ul class="blog-details__meta list-unstyled">

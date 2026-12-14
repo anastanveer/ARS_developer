@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
+use App\Models\Portfolio;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
@@ -98,7 +99,7 @@ class SitemapController extends Controller
             BlogPost::query()->live()->pluck('updated_at')
         );
 
-        return $staticPages->map(function (array $page) use ($latestPost) {
+        $entries = $staticPages->map(function (array $page) use ($latestPost) {
             $changed = $page['path'] === '/blog'
                 ? $latestPost
                 : ($page['changed'] ? now()->parse($page['changed']) : null);
@@ -110,6 +111,26 @@ class SitemapController extends Controller
                 'priority' => $page['priority'],
             ];
         });
+
+        // Only this substantive internal-product case joins the indexable catalogue.
+        $freightMargin = Portfolio::query()->where('slug', 'freightmargin-ai-revenue-assurance-prototype')
+            ->where('is_published', true)->first();
+        if ($freightMargin) {
+            $entries->transform(function (array $entry) use ($freightMargin) {
+                if ($entry['loc'] === url('/portfolio')) {
+                    $entry['lastmod'] = $freightMargin->updated_at;
+                }
+                return $entry;
+            });
+            $entries->push([
+                'loc' => route('portfolio.show', ['slug' => $freightMargin->slug]),
+                'lastmod' => $freightMargin->updated_at,
+                'changefreq' => 'monthly',
+                'priority' => '0.7',
+            ]);
+        }
+
+        return $entries;
     }
 
     private function blogEntries(): Collection
