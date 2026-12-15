@@ -118,7 +118,7 @@ class SitemapController extends Controller
         if ($freightMargin) {
             $entries->transform(function (array $entry) use ($freightMargin) {
                 if ($entry['loc'] === url('/portfolio')) {
-                    $entry['lastmod'] = $freightMargin->updated_at;
+                    $entry['lastmod'] = $this->latestTimestamp([$entry['lastmod'], $freightMargin->updated_at]);
                 }
                 return $entry;
             });

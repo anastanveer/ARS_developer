@@ -68,3 +68,8 @@
 - **Risk**: Content is reversible; no auth, contact delivery, tracking or payment changes. No new package.
 - **Validation**: 17 targeted PHP tests / 314 assertions, including duplicate suppression, unchanged CMS records and later owner titles. Isolated in-memory render and browser review recorded in the local audit.
 - **Limits**: Public demo records are synthetic; no live AI-model calls or uploads. No new client results or ranking guarantees claimed.
+
+### 2026-12-15 — Preserve actual portfolio template modification dates
+- **Files**: SitemapController.php; PortfolioEvidenceTest.php.
+- **Fix**: Use the latest of the portfolio template date and the published FreightMargin record update, so an older record cannot replace a newer template date. Individual case dates remain their record dates.
+- **Validation**: 18 targeted PHP tests / 319 assertions, including older-record and later-record cases. No URL or database change.
