@@ -61,3 +61,10 @@
 - Risk: shared SEO output and redirects; production text-only database changes are idempotent and backed up in storage/app. No schema/auth/payment logic changes.
 - Keyword metrics: both Ahrefs connections returned Insufficient plan; no verified CPC, volume, difficulty or reach guarantee is claimed.
 - Rollback: git revert this commit and deploy; restore any changed editorial fields from the named storage backups if required.
+
+### 2026-12-15 — Connect verified product and project evidence to buyer journeys
+- **Type**: Content and portfolio navigation.
+- **Scope**: Show PackSlip in the portfolio without CMS writes; improve only generic imported project labels while preserving admin edits; connect the software service to factual product examples and update the two changed sitemap dates.
+- **Risk**: Content is reversible; no auth, contact delivery, tracking or payment changes. No new package.
+- **Validation**: 17 targeted PHP tests / 314 assertions, including duplicate suppression, unchanged CMS records and later owner titles. Isolated in-memory render and browser review recorded in the local audit.
+- **Limits**: Public demo records are synthetic; no live AI-model calls or uploads. No new client results or ranking guarantees claimed.

@@ -8,7 +8,7 @@
     // URL that stays indexed.
     $seoOverride = array_merge(isset($seoOverride) && is_array($seoOverride) ? $seoOverride : [], [
         'title' => 'Web & Software Case Studies | ARS Developer, Stoke-on-Trent',
-        'description' => 'ARS Developer case studies across UK websites, CRM systems and ecommerce builds, with delivery notes and a live link for each project.',
+        'description' => 'Explore ARS Developer website and software work, the published PackSlip Shopify app and the FreightMargin internal prototype, with delivery notes and live links.',
         'keywords' => 'software development portfolio uk, website case studies uk, crm development case study uk, ecommerce portfolio uk',
         'related_links' => [
             '/services',
@@ -60,6 +60,30 @@
     }
 
     $flatItems = $flatItems->values();
+
+    // Improve generic imported labels while retaining titles subsequently edited in admin.
+    $projectNames = [
+        'wordpress-project-1' => 'TLC Plumbing Service Website',
+        'wordpress-project-2' => 'Cardiff Pest Control Website',
+        'wordpress-project-3' => 'A Bathhouse Wellness Website',
+        'wordpress-project-4' => 'All Paws Veterinary Website',
+        'wordpress-project-5' => 'Beaver Brook Animal Hospital Website',
+        'wordpress-project-6' => 'Colour Lounge Salon Website',
+        'wordpress-project-7' => 'Fox Marin Real Estate Website',
+        'wordpress-project-8' => 'Halcyon Health Website',
+        'wordpress-project-9' => 'Blue Ox Home Services Website',
+        'wordpress-project-10' => 'Gold Medal Service Website',
+        'wordpress-project-11' => 'Prestige Detailing Website',
+        'wordpress-project-12' => 'Bath Pest Controllers Website',
+        'shopify-project-4' => 'Skincare Store Ecommerce Website',
+        'shopify-project-5' => 'Graf Lantz Shopify Store',
+        'shopify-project-6' => 'Nerdy Nuts Shopify Store',
+        'custom-coding-project-1' => 'Once Dating Website',
+        'custom-coding-project-2' => 'Thursday Events Website',
+        'custom-coding-project-4' => 'Finotive Funding Platform Website',
+    ];
+    $hasPackSlip = collect($portfolios ?? [])->contains(fn ($item) => str_contains(strtolower((string) $item->title), 'packslip') || str_contains((string) $item->project_url, 'apps.shopify.com/packslip-dev'));
+    if (!$hasPackSlip) $tabs['shopify'] = 'Shopify';
 
     $resolveImageUrl = static function (?string $path): string {
         $fallback = asset('assets/images/project/portfolio-page-1-1.jpg');
@@ -153,11 +177,11 @@
             </div>
             <h2 class="section-title__title title-animation">Explore UK case studies, live builds, and commercially focused project delivery.</h2>
             <p class="services-details__text-1" style="max-width: 860px; margin: 18px auto 0;">
-                Review websites, CRM systems, ecommerce work, landing pages, and custom software projects delivered with practical milestones, measurable outcomes, and launch-ready support.
+                Review website delivery, ecommerce builds and custom software work. PackSlip is a published Shopify app; FreightMargin is an internal prototype with a synthetic demonstration. Each example explains its own scope.
             </p>
         </div>
 
-        @if($flatItems->isNotEmpty())
+        @if($flatItems->isNotEmpty() || !$hasPackSlip)
             <div class="portfolio-filter-tabs" role="tablist" aria-label="Portfolio categories">
                 @foreach($tabs as $tabKey => $tabLabel)
                     <button type="button"
@@ -170,6 +194,25 @@
             </div>
 
             <ul class="row list-unstyled" id="portfolio-grid">
+                @unless($hasPackSlip)
+                    <li id="portfolio-packslip-shopify-app" class="col-xl-6 col-lg-6 col-md-6 portfolio-page__item js-portfolio-item" data-portfolio-tab="shopify">
+                        <article class="portfolio-page__single">
+                            <div class="portfolio-page__single-inner">
+                                <div class="portfolio-page__content">
+                                    <p class="portfolio-page__sub-title">#Shopify | Published ARS product</p>
+                                    <h3 class="portfolio-page__title"><a href="{{ url('/shopify-app-development') }}">PackSlip: Slips &amp; Fulfillment</a></h3>
+                                    <p class="portfolio-page__summary">An embedded Shopify app for packing slips, invoices, exports and reviewed dispatch, with Free Core and optional AI Pro.</p>
+                                    <div class="portfolio-page__img"><img src="{{ asset('assets/images/packslip/dispatch-synthetic.webp') }}" alt="PackSlip dispatch interface with fictional sample orders" width="640" height="318" loading="lazy" decoding="async" style="object-fit:contain"></div>
+                                    <p class="portfolio-page__summary">Actual product screen with fictional orders. No merchant savings or adoption figures are claimed.</p>
+                                    <div class="portfolio-page__btn-box">
+                                        <a href="{{ url('/shopify-app-development') }}" class="portfolio-page__btn thm-btn portfolio-page__btn--ghost">App development and delivery</a>
+                                        <a href="https://apps.shopify.com/packslip-dev" target="_blank" rel="noopener noreferrer" class="portfolio-page__btn thm-btn">Shopify App Store</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                @endunless
                 @foreach($flatItems as $index => $entry)
                     @php
                         $item = $entry['model'];
@@ -177,6 +220,7 @@
                         $detailUrl = route('portfolio.show', ['slug' => $item->slug]);
                         $summary = trim((string) ($item->excerpt ?: 'Business-focused delivery with conversion-ready implementation and measurable outcomes.'));
                         $imageUrl = $resolveImageUrl($item->image_path ?? null);
+                        $displayTitle = preg_match('/^(WordPress|Shopify|Custom Coding) Project \d+$/', (string) $item->title) ? ($projectNames[$item->slug] ?? $item->title) : $item->title;
                     @endphp
                     <li id="portfolio-{{ $item->slug }}" class="col-xl-6 col-lg-6 col-md-6 portfolio-page__item js-portfolio-item" data-portfolio-tab="{{ $tabKey }}">
                         <div class="portfolio-page__single">
@@ -187,7 +231,7 @@
                                 </div>
                                 <div class="portfolio-page__content">
                                     <p class="portfolio-page__sub-title">#{{ $item->category ?: 'Project' }} | {{ preg_replace('/^www\./', '', (string) (parse_url((string) $item->project_url, PHP_URL_HOST) ?: ($item->client_name ?: 'project'))) }}</p>
-                                    <h3 class="portfolio-page__title"><a href="{{ $detailUrl }}">{{ $item->title }}</a></h3>
+                                    <h3 class="portfolio-page__title"><a href="{{ $detailUrl }}">{{ $displayTitle }}</a></h3>
                                     <p class="portfolio-page__summary">{{ \Illuminate\Support\Str::limit($summary, 165) }}</p>
 
                                     @if(strcasecmp((string) $item->category, 'Fiverr') === 0)
@@ -200,7 +244,7 @@
                                         </div>
                                     @else
                                         <div class="portfolio-page__img">
-                                            <img src="{{ $imageUrl }}" alt="{{ $item->title }}">
+                                            <img src="{{ $imageUrl }}" alt="{{ $displayTitle }}" loading="lazy" decoding="async">
                                         </div>
                                     @endif
 

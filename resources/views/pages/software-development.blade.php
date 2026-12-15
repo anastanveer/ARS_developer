@@ -151,6 +151,8 @@
                                     That includes custom CRM UK platforms, client portals, internal dashboards, workflow automation, and secure systems delivered under one accountable plan.
                                 </p>
 
+                                <h3 class="services-details__title-2">Explore an implementation before scoping your software</h3>
+                                <p class="services-details__text-2">For an embedded ecommerce workflow, explore <a href="{{ url('/shopify-app-development') }}">PackSlip and our Shopify app development approach</a>. For document findings with traceable source evidence, review the <a href="{{ url('/portfolio-details/freightmargin-ai-revenue-assurance-prototype') }}">FreightMargin internal prototype</a>. Its public demonstration uses synthetic documents and pattern rules, accepts no uploads and makes no live AI-model calls. These examples show implementation choices; your CRM, reporting or automation project needs its own agreed scope and acceptance checks.</p>
                                 <h3 class="services-details__title-2">What Our UK-Based Software Delivery Process Includes</h3>
                                 <p class="services-details__text-2">
                                     Every project starts with requirements mapping and delivery planning, then moves through interface design, development, QA, deployment, and post-launch support.

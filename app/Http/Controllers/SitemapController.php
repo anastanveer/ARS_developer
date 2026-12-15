@@ -59,7 +59,7 @@ class SitemapController extends Controller
             ['path' => '/', 'changed' => '2026-12-08', 'changefreq' => 'weekly', 'priority' => '1.0'],
             ['path' => '/about', 'changed' => '2026-05-14', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => '/services', 'changed' => '2026-12-12', 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['path' => '/software-development', 'changed' => '2026-06-03', 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['path' => '/software-development', 'changed' => '2026-12-15', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => '/web-design-development', 'changed' => '2026-05-13', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['path' => '/search-engine-optimization', 'changed' => '2026-12-12', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['path' => '/digital-marketing', 'changed' => '2026-05-13', 'changefreq' => 'monthly', 'priority' => '0.8'],
@@ -84,7 +84,7 @@ class SitemapController extends Controller
             // 2026-10-10 the 4PropTrader and Traivend work was withdrawn. Keep this
             // date current whenever the catalogue changes — a listing page that has
             // lost entries needs recrawling as much as one that has gained them.
-            ['path' => '/portfolio', 'changed' => '2026-10-10', 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['path' => '/portfolio', 'changed' => '2026-12-15', 'changefreq' => 'weekly', 'priority' => '0.8'],
             // Programmatic UK service/city landing pages are intentionally omitted
             // during AdSense approval. They remain reachable from internal links,
             // but are noindexed at render time so the sitemap only promotes the
