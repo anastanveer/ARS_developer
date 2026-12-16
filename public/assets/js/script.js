@@ -138,7 +138,7 @@
 
 
   // AOS Animation
-  if ($("[data-aos]").length) {
+  if (typeof AOS !== "undefined" && $("[data-aos]").length) {
     runWhenIdle(function () {
       AOS.init({
         duration: '800',
@@ -2333,7 +2333,7 @@
 
 
 
-  if ($(".wow").length && !lowPowerMode) {
+  if (typeof WOW !== "undefined" && $(".wow").length && !lowPowerMode) {
     runWhenIdle(function () {
       var wow = new WOW({
         boxClass: "wow",

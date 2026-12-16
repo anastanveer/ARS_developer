@@ -56,7 +56,7 @@ class SitemapController extends Controller
         // to today, because a date that never moves is merely unhelpful while a date
         // that always moves is actively disbelieved.
         $staticPages = collect([
-            ['path' => '/', 'changed' => '2026-12-08', 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['path' => '/', 'changed' => '2026-12-16', 'changefreq' => 'weekly', 'priority' => '1.0'],
             ['path' => '/about', 'changed' => '2026-05-14', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => '/services', 'changed' => '2026-12-12', 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['path' => '/software-development', 'changed' => '2026-12-15', 'changefreq' => 'monthly', 'priority' => '0.8'],

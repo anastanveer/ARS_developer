@@ -319,10 +319,10 @@
         $isClientPortalFooterPath = in_array($footerPath, ['/client-portal', '/client-portal.php'], true);
         $isClientReviewFooterPath = in_array($footerPath, ['/client-review', '/client-review.php'], true);
         $isMeetingManageFooterPath = in_array($footerPath, ['/meeting-manage', '/meeting-manage.php'], true);
-        $needsSwiperScript = $isHomeFooterPath;
+        $needsSwiperScript = false; // the homepage no longer has a slider
         $needsPopupScript = $isAboutFooterPath || $isGalleryFooterPath;
         $needsValidationScript = $footerPath === '/services' || $isHomeFooterPath || $isContactFooterPath || $isClientReviewFooterPath || $isMeetingManageFooterPath;
-        $needsNiceSelectScript = $isHomeFooterPath || $isContactFooterPath || $isClientPortalFooterPath || $isClientReviewFooterPath || $isMeetingManageFooterPath;
+        $needsNiceSelectScript = $isContactFooterPath || $isClientPortalFooterPath || $isClientReviewFooterPath || $isMeetingManageFooterPath;
     @endphp
     @if($needsSwiperScript)
         <script defer src="{{ asset('assets/js/swiper.min.js') }}"></script>
@@ -333,12 +333,13 @@
     @if($needsValidationScript)
         <script defer src="{{ asset('assets/js/jquery.validate.min.js') }}"></script>
     @endif
-    <script defer src="{{ asset('assets/js/wow.js') }}"></script>
-    <script defer src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
+    @unless($isHomeFooterPath)
+        {{-- The homepage has no carousel. --}}
+        <script defer src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
+    @endunless
     @if($needsNiceSelectScript)
         <script defer src="{{ asset('assets/js/jquery.nice-select.min.js') }}"></script>
     @endif
-    <script defer src="{{ asset('assets/js/aos.js') }}"></script>
     @if($isGalleryFooterPath)
         <script defer src="{{ asset('assets/js/isotope.js') }}"></script>
     @endif
@@ -347,15 +348,12 @@
     @endif
 
 
-    <script defer src="{{ asset('assets/js/gsap/gsap.js') }}"></script>
-    <script defer src="{{ asset('assets/js/gsap/ScrollTrigger.js') }}"></script>
-    <script defer src="{{ asset('assets/js/gsap/SplitText.js') }}"></script>
 
 
 
 
     <!-- template js -->
-    <script defer src="{{ asset('assets/js/script.js') }}?v=health-20261212-2"></script>
+    <script defer src="{{ asset('assets/js/script.js') }}?v=refresh-20261216-1"></script>
     <script>
         (function () {
             var form = document.getElementById('search-popup-form');
