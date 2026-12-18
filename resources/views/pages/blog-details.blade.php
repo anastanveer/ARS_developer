@@ -962,7 +962,7 @@
     </div>
     <div class="container">
         <div class="page-header__inner">
-            <h1>{{ \Illuminate\Support\Str::limit($post->title, 70) }}</h1><div class="thm-breadcrumb__inner">
+            <h1>{{ $post->title }}</h1><div class="thm-breadcrumb__inner">
                 <ul class="thm-breadcrumb list-unstyled">
                     <li><i class="icon-home"></i><a href="{{ url('/') }}">Home</a></li>
                     <li><span></span></li>

@@ -435,44 +435,20 @@
         $normalizeText = static function (string $text): string {
             return trim((string) preg_replace('/\s+/', ' ', strip_tags($text)));
         };
-        $trimToWordLength = static function (string $text, int $maxLength) use ($normalizeText): string {
-            $text = $normalizeText($text);
-            if ($text === '' || mb_strlen($text) <= $maxLength) {
-                return $text;
-            }
-            $trimmed = mb_substr($text, 0, $maxLength);
-            $trimmed = preg_replace('/\s+\S*$/u', '', $trimmed) ?: $trimmed;
-            return rtrim($trimmed, " \t\n\r\0\x0B.,;:-");
-        };
-
-        $titleMinLength = 50;
-        $titleMaxLength = 60;
-        $descriptionMinLength = 120;
-        $descriptionMaxLength = 155;
-
         $seoTitleBase = $normalizeText((string) ($seo['title'] ?? $defaultSeo['title']));
-        $brandSuffix = ' | ARSDeveloper UK';
-        $seoTitleCandidate = stripos($seoTitleBase, 'arsdeveloper') !== false
-            ? $seoTitleBase
-            : ($seoTitleBase . $brandSuffix);
-        $seoTitle = $trimToWordLength($seoTitleCandidate, $titleMaxLength);
-        if (mb_strlen($seoTitle) < $titleMinLength) {
-            $seoTitle = $trimToWordLength($seoTitle . ' - UK Software Agency', $titleMaxLength);
-        }
-        // Blog posts pass a complete title of 45-60 characters; it is used as written.
-        if (!empty($seo['title_exact']) && mb_strlen($seoTitleBase) <= $titleMaxLength) {
-            $seoTitle = $seoTitleBase;
+        $seoTitle = $seoTitleBase;
+        if (empty($seo['title_exact']) && !preg_match('/ars\s*developer/i', $seoTitle) && !str_contains($seoTitle, '|')) {
+            $seoTitle .= ' | ARSDeveloper UK';
         }
 
-        $seoDescriptionBase = $normalizeText((string) ($seo['description'] ?? $defaultSeo['description']));
-        if (mb_strlen($seoDescriptionBase) < $descriptionMinLength) {
-            $seoDescriptionBase .= ' Trusted UK team for delivery, SEO, CRM, and ongoing support.';
+        $seoDescription = $normalizeText((string) ($seo['description'] ?? $defaultSeo['description']));
+        if ($seoDescription === '') {
+            $seoDescription = $normalizeText((string) $defaultSeo['description']);
         }
-        $seoDescription = $trimToWordLength($seoDescriptionBase, $descriptionMaxLength);
-        $seoOgTitle = $trimToWordLength($normalizeText((string) ($seo['og_title'] ?? $seoTitle)), $titleMaxLength);
-        $seoOgDescription = $trimToWordLength($normalizeText((string) ($seo['og_description'] ?? $seoDescription)), $descriptionMaxLength);
-        $seoTwitterTitle = $trimToWordLength($normalizeText((string) ($seo['twitter_title'] ?? $seoTitle)), $titleMaxLength);
-        $seoTwitterDescription = $trimToWordLength($normalizeText((string) ($seo['twitter_description'] ?? $seoDescription)), $descriptionMaxLength);
+        $seoOgTitle = $normalizeText((string) ($seo['og_title'] ?? $seoTitle));
+        $seoOgDescription = $normalizeText((string) ($seo['og_description'] ?? $seoDescription));
+        $seoTwitterTitle = $normalizeText((string) ($seo['twitter_title'] ?? $seoTitle));
+        $seoTwitterDescription = $normalizeText((string) ($seo['twitter_description'] ?? $seoDescription));
         $normalizeKeywords = static function (string $rawKeywords): string {
             $items = array_values(array_filter(array_map(
                 static fn ($item) => trim((string) preg_replace('/\s+/', ' ', strip_tags((string) $item))),
@@ -2239,6 +2215,7 @@
         }
 
         @supports (content-visibility: auto) {
+            body.is-home .hm > .hm-section,
             body.is-home .portfolio-two,
             body.is-home .meeting-scheduler,
             body.is-home .client-portal-discovery,

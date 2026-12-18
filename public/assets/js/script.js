@@ -2521,6 +2521,9 @@
 
   // Animation gsap 
   function title_animation() {
+    if (lowPowerMode || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined" || typeof SplitText === "undefined") {
+      return;
+    }
     var tg_var = jQuery('.sec-title-animation');
     if (!tg_var.length) {
       return;

@@ -1,3 +1,13 @@
+## 2026-12-18 — Audited contact, metadata and render fixes
+
+- Use the owner's UAE WhatsApp number in both shared chat handoffs; retain the UK telephone contact.
+- Guard optional title animation when GSAP/ScrollTrigger/SplitText are absent. Preserve current deployed form validation and duplicate-submission safeguards.
+- Render the complete article H1 and preserve complete authored title/description metadata instead of adding filler or cutting sentences.
+- Apply the existing content-visibility pattern to below-fold homepage sections; exclude the hero. Invalidate the changed script with seo-20261218-1.
+- Live validation: four Blade compilations/PHP lint, six exact file read-back hashes, public WhatsApp/metadata/H1 checks, no console errors on sampled pages, and 375/768/1280 layout checks. Two-run mobile performance 86/87 versus prior 77/80; median TBT 221 ms versus 430.5 ms, CLS 0. Lab evidence does not establish field CWV or rankings.
+- Applied using the private dated backup and atomic file replacement. This source sync deliberately skips the broad deployment workflow; no database/content cleanup jobs, credentials, form backend or tracking changes are part of this release.
+- Rollback: restore the six private release-originals files and clear compiled views; revert this focused source commit before a later deployment. Reduce the legacy CSS bundle only after a separate page-family coverage review.
+
 ## 2026-12-14 — Showcase FreightMargin as an internal logistics prototype
 
 - Add one original freight invoice reconciliation article and one detailed, indexable internal-product case, with distinct metadata, canonical URLs, factual structured data, contextual service links and separate ARS/product enquiry paths. Existing legacy portfolio indexing stays unchanged.

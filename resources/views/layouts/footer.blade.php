@@ -353,7 +353,7 @@
 
 
     <!-- template js -->
-    <script defer src="{{ asset('assets/js/script.js') }}?v=refresh-20261216-1"></script>
+    <script defer src="{{ asset('assets/js/script.js') }}?v=seo-20261218-1"></script>
     <script>
         (function () {
             var form = document.getElementById('search-popup-form');

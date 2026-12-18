@@ -1,6 +1,6 @@
 @php
     $chatBrandName = config('company.legal_name', 'ARSDeveloper');
-    $chatPhoneDigits = preg_replace('/\D+/', '', (string) config('company.phone', '+447478034328'));
+    $chatPhoneDigits = '971542435418';
     $chatLogo = asset('assets/images/resources/uk.png');
 @endphp
 
