@@ -4,7 +4,7 @@
         'title' => 'Cookie Policy for ARSDeveloper UK Website',
         'description' => 'Learn how ARSDeveloper uses essential and analytics cookies, and how visitors can manage browser-level cookie controls.',
         'keywords' => 'cookie policy uk website, analytics cookies policy uk, arsdeveloper cookie notice',
-        'robots' => 'index, follow',
+        'robots' => 'noindex, follow',
         'type' => 'WebPage',
     ];
     $cookieLastUpdated = '17 February 2026';

@@ -4,7 +4,7 @@
         'title' => 'Privacy Policy for ARSDeveloper UK Services',
         'description' => 'Read how ARSDeveloper UK collects, stores, and protects personal data for enquiries, meetings, projects, billing, and support.',
         'keywords' => 'privacy policy uk software agency, gdpr data handling uk, arsdeveloper privacy notice',
-        'robots' => 'index, follow',
+        'robots' => 'noindex, follow',
         'type' => 'WebPage',
     ];
     $policyLastUpdated = '17 February 2026';

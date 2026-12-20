@@ -4,7 +4,7 @@
         'title' => 'Service Disclaimer for ARSDeveloper UK',
         'description' => 'Important service disclaimer on third-party platforms, expected outcomes, and communication safety for ARSDeveloper clients.',
         'keywords' => 'service disclaimer uk software agency, arsdeveloper disclaimer, website service limitations uk',
-        'robots' => 'index, follow',
+        'robots' => 'noindex, follow',
         'type' => 'WebPage',
     ];
     $disclaimerLastUpdated = '17 February 2026';

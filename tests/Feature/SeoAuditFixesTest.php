@@ -11,6 +11,26 @@ class SeoAuditFixesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_legal_pages_agree_with_their_existing_noindex_response_policy(): void
+    {
+        foreach (['privacy-policy', 'terms-and-conditions', 'cookie-policy', 'refund-policy', 'service-disclaimer'] as $path) {
+            $response = $this->get('https://arsdeveloper.co.uk/' . $path)
+                ->assertOk()
+                ->assertHeader('X-Robots-Tag', 'noindex, follow');
+            $dom = new DOMDocument();
+            @$dom->loadHTML($response->getContent());
+            $directives = [];
+            foreach ($dom->getElementsByTagName('meta') as $meta) {
+                $name = strtolower($meta->getAttribute('name'));
+                if (in_array($name, ['robots', 'googlebot'], true)) {
+                    $directives[$name] = $meta->getAttribute('content');
+                }
+            }
+            $this->assertSame('noindex, follow', $directives['robots'] ?? null, $path . ': robots/header disagreement');
+            $this->assertSame('noindex, follow', $directives['googlebot'] ?? null, $path . ': googlebot/header disagreement');
+        }
+    }
+
     private function nodes(string $html): array
     {
         $dom = new DOMDocument();
