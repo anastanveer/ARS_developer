@@ -1,0 +1,10 @@
+{
+  "brand": "toronto",
+  "files": [
+    {
+      "path": "public/css/site-accessibility.css",
+      "source": ".github/releases/toronto-hero-contrast.css",
+      "before_sha256": "8409e6e16772e3452111a6f7faa9a00aae02b254121b0dd27fdc0aa082732a1a"
+    }
+  ]
+}

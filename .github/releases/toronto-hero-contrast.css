@@ -1,0 +1,19 @@
+/* Readable FAQ/category state without changing the existing site themes. */
+#tbf-tabs .tbf-tab.is-active { background:#9b1c1c; color:#fff; }
+#tbf-tabs .tbf-tab:focus-visible { outline:3px solid #075a9c; outline-offset:3px; }
+/* Website plan explanations and genuine terms links in the existing two themes. */
+.tb-launch-hero .tb-eyebrow,.tb-launch .tb-eyebrow { color:#ff675e; }
+.lightmode .tb-launch-hero .tb-eyebrow,.lightmode .tb-launch .tb-eyebrow { color:#b91c1c; }
+.tb-launch .tb-plan .tb-plan-tag { color:#ff8a80!important; }
+.tb-launch a:not(.tb-launch-button) { color:inherit; }
+/* Shared current-page navigation and service prose links stay readable. */
+.navbar .navbar-nav .nav-item .nav-link[aria-current="page"] { color:#fff!important; text-decoration:underline; text-underline-offset:3px; }
+.lightmode .navbar .navbar-nav .nav-item .nav-link[aria-current="page"] { color:#111827!important; }
+.service-link-footer p > a,.section p > a[href="/canada"] { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+/* Keep the services FAQ's Bootstrap gutters inside its actual container. */
+.hero-container > .row:has(#svcfaqAccordion) { margin-inline:0; }
+#tbf-tabs .tbf-tab:hover { background:#9b1c1c; color:#fff; }
+@media(prefers-reduced-motion:reduce) { #tbf-tabs .tbf-tab { transition:none; } }
+/* Keep small introductory copy readable on the light hero's pale surface. */
+.lightmode .section-banner .banner-content > p { color:#4b5563; }
+.lightmode .section-banner .banner-reviewer .detail span { color:#b91c1c; }
