@@ -416,7 +416,7 @@
 <section class="page-header">
     <div class="page-header__bg" style="background-image: url({{ asset('assets/images/shapes/page-header-bg-shape.png') }});"></div>
     <div class="page-header__shape-1">
-        <img src="{{ asset('assets/images/shapes/page-header-shape-1.png') }}" alt="">
+        <img src="{{ asset('assets/images/shapes/page-header-shape-1.png') }}" alt="" width="1920" height="450">
     </div>
     <div class="container">
         <div class="page-header__inner">

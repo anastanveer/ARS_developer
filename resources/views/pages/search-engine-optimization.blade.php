@@ -251,7 +251,7 @@
             <div class="page-header__bg" style="background-image: url(assets/images/shapes/page-header-bg-shape.png);">
             </div>
             <div class="page-header__shape-1">
-                <img src="assets/images/shapes/page-header-shape-1.png" alt="">
+                <img src="assets/images/shapes/page-header-shape-1.png" alt="" width="1920" height="450">
             </div>
             <div class="container">
                 <div class="page-header__inner">
@@ -276,7 +276,7 @@
                     <div class="col-xl-8 col-lg-7">
                         <div class="services-details__left">
                             <div class="services-details__img">
-                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="Search engine optimisation services for UK businesses">
+                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="Search engine optimisation services for UK businesses" @if(isset($servicePageImage['width'], $servicePageImage['height'])) width="{{ $servicePageImage['width'] }}" height="{{ $servicePageImage['height'] }}" @endif>
                             </div>
                             <div class="services-details__content">
                                 <h2 class="services-details__title-1">Search Engine Optimisation Services for UK Businesses</h2>
@@ -289,7 +289,7 @@
 
                                 <h2 class="services-details__title-2">What Our SEO Services Include</h2>
                                 <p class="services-details__text-2">Every engagement starts with an audit and a prioritised plan. The work then falls into seven areas, done in order of commercial impact.</p>
-                                <div class="seo-scope">
+                                <div class="seo-scope" tabindex="0" role="region" aria-label="SEO service scope comparison">
                                     <table>
                                         <thead>
                                             <tr><th>SEO service</th><th>What we do</th><th>What it fixes</th></tr>
@@ -367,7 +367,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-1.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-1.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Keyword Cluster<br> Strategy</p>
                                             </div>
@@ -375,7 +375,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-2.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-2.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Competitor SEO<br> Gap Analysis </p>
                                             </div>
@@ -383,7 +383,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-3.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-3.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Search Console<br> Optimisation</p>
                                             </div>
@@ -391,7 +391,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-4.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-4.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Schema and Indexing<br> Control</p>
                                             </div>
@@ -518,35 +518,35 @@
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/digital-marketing">Digital Marketing </a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/web-design-development">Web Design & Development</a></p>
                                     </li>
                                     <li class="active">
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/search-engine-optimization">Search Engine Optimisation</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/design-and-branding">Design & Branding</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/app-development">App Development</a></p>
                                     </li>
@@ -577,7 +577,7 @@
             <div class="container">
                 <div class="cta-one__inner">
                     <div class="cta-one__img">
-                        <img src="assets/images/resources/cta-one-img-1.png" alt="">
+                        <img src="assets/images/resources/cta-one-img-1.png" alt="" width="250" height="330">
                     </div>
                     <div class="cta-one__inner-content">
                         <div class="cta-one__shape-bg"

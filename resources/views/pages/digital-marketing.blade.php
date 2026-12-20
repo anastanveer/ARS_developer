@@ -33,7 +33,7 @@
             <div class="page-header__bg" style="background-image: url(assets/images/shapes/page-header-bg-shape.png);">
             </div>
             <div class="page-header__shape-1">
-                <img src="assets/images/shapes/page-header-shape-1.png" alt="">
+                <img src="assets/images/shapes/page-header-shape-1.png" alt="" width="1920" height="450">
             </div>
             <div class="container">
                 <div class="page-header__inner">
@@ -59,7 +59,7 @@
                     <div class="col-xl-8 col-lg-7">
                         <div class="services-details__left">
                             <div class="services-details__img">
-                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}">
+                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}" @if(isset($servicePageImage['width'], $servicePageImage['height'])) width="{{ $servicePageImage['width'] }}" height="{{ $servicePageImage['height'] }}" @endif>
                             </div>
                             <div class="services-details__content">
                                 <h3 class="services-details__title-1">UK Digital Marketing Services for Lead Generation,
@@ -131,7 +131,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-1.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-1.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Keyword Gap<br> Analysis</p>
                                             </div>
@@ -139,7 +139,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-2.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-2.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Competitor<br> Campaign Benchmarks </p>
                                             </div>
@@ -147,7 +147,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-3.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-3.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Audience Intent<br> and Offer Mapping</p>
                                             </div>
@@ -155,7 +155,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-4.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-4.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Multichannel Growth<br> Execution</p>
                                             </div>
@@ -284,7 +284,7 @@
                                         <div class="col-xl-6">
                                             <div class="services-details__points-img">
                                                 <img src="assets/images/services/services-details-points-img-1.jpg"
-                                                    alt="">
+                                                    alt="" width="379" height="323">
                                             </div>
                                         </div>
                                     </div>
@@ -294,7 +294,7 @@
                                     booked calls, qualified enquiries, or online sales, we map a plan that scales with
                                     your delivery capacity.</p>
                                 <div class="services-details__img-two">
-                                    <img src="assets/images/services/services-details-img-2.jpg" alt="">
+                                    <img src="assets/images/services/services-details-img-2.jpg" alt="" width="852" height="300">
                                 </div>
 
                                 <!-- TOPICAL LINKS -->
@@ -336,35 +336,35 @@
                                     <li class="active">
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/digital-marketing">Digital Marketing </a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/web-design-development">Web Design & Development</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/search-engine-optimization">Search Engine Optimisation</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/design-and-branding">Design & Branding</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/app-development">App Development</a></p>
                                     </li>
@@ -395,7 +395,7 @@
             <div class="container">
                 <div class="cta-one__inner">
                     <div class="cta-one__img">
-                        <img src="assets/images/resources/cta-one-img-1.png" alt="">
+                        <img src="assets/images/resources/cta-one-img-1.png" alt="" width="250" height="330">
                     </div>
                     <div class="cta-one__inner-content">
                         <div class="cta-one__shape-bg"

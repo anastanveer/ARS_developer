@@ -125,7 +125,7 @@
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/shapes/page-header-bg-shape.png);"></div>
             <div class="page-header__shape-1">
-                <img src="assets/images/shapes/page-header-shape-1.png" alt="">
+                <img src="assets/images/shapes/page-header-shape-1.png" alt="" width="1920" height="450">
             </div>
             <div class="container">
                 <div class="page-header__inner">
@@ -256,9 +256,9 @@
                                 <span></span>
                                 <ul class="services-details__more-services-list list-unstyled">
 @foreach ($otherSolutions as $slug => $other)
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/{{ $slug }}">{{ $other['nav'] }}</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/{{ $slug }}">{{ $other['nav'] }}</a></p></li>
 @endforeach
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/software-development">Bespoke Software Development</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/software-development">Bespoke Software Development</a></p></li>
                                 </ul>
                             </div>
                             <div class="services-details__contact-box">
@@ -281,7 +281,7 @@
             <div class="container">
                 <div class="cta-one__inner">
                     <div class="cta-one__img">
-                        <img src="assets/images/resources/cta-one-img-1.png" alt="">
+                        <img src="assets/images/resources/cta-one-img-1.png" alt="" width="250" height="330">
                     </div>
                     <div class="cta-one__inner-content">
                         <div class="cta-one__shape-bg" style="background-image: url(assets/images/shapes/cta-one-shape-bg.png);"></div>

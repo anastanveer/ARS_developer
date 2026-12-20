@@ -74,11 +74,21 @@ class ServicePageImages
     {
         $all = static::all();
 
-        return $all[$slug] ?? [
+        $image = $all[$slug] ?? [
             'label' => $slug,
             'image' => 'assets/images/services/service-software-development.svg',
             'alt' => 'Service overview',
         ];
+
+        $defaultPath = static::defaults()[$slug]['image'] ?? 'assets/images/services/service-software-development.svg';
+        // Bundled service illustrations are verified 800x400 SVGs. Do not guess
+        // the dimensions of administrator-selected or externally hosted images.
+        if ($image['image'] === $defaultPath) {
+            $image['width'] = 800;
+            $image['height'] = 400;
+        }
+
+        return $image;
     }
 
     public static function save(array $images): void

@@ -1975,7 +1975,7 @@
     @endphp
     <link rel="preload" href="{{ $bundleCss }}" as="style">
     <link rel="stylesheet" href="{{ $bundleCss }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/ars-2026.css') }}?v=refresh-20261216-1" />
+    <link rel="stylesheet" href="{{ asset('assets/css/ars-2026.css') }}?v=seo-20261220-1" />
     <style>
         /* Fallback so page never stays blank if JS fails before preloader close */
         .js-preloader {

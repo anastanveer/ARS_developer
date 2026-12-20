@@ -106,7 +106,7 @@
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/shapes/page-header-bg-shape.png);"></div>
             <div class="page-header__shape-1">
-                <img src="assets/images/shapes/page-header-shape-1.png" alt="">
+                <img src="assets/images/shapes/page-header-shape-1.png" alt="" width="1920" height="450">
             </div>
             <div class="container">
                 <div class="page-header__inner">
@@ -130,7 +130,7 @@
                     <div class="col-xl-8 col-lg-7">
                         <div class="services-details__left">
                             <div class="services-details__img">
-                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}">
+                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}" @if(isset($servicePageImage['width'], $servicePageImage['height'])) width="{{ $servicePageImage['width'] }}" height="{{ $servicePageImage['height'] }}" @endif>
                             </div>
                             <div class="services-details__content">
                                 <h3 class="services-details__title-1">Custom Software Development UK for Businesses That Need Scalable, Better-Connected Systems</h3>
@@ -176,25 +176,25 @@
                                     <div class="row">
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
-                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-1.png" alt=""></div>
+                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-1.png" alt="" width="41" height="40"></div>
                                                 <p>Discovery<br> & Scope</p>
                                             </div>
                                         </div>
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
-                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-2.png" alt=""></div>
+                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-2.png" alt="" width="41" height="40"></div>
                                                 <p>UX/UI<br> Design</p>
                                             </div>
                                         </div>
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
-                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-3.png" alt=""></div>
+                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-3.png" alt="" width="41" height="40"></div>
                                                 <p>Build &<br> Integrate</p>
                                             </div>
                                         </div>
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
-                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-4.png" alt=""></div>
+                                                <div class="services-details__single-icon"><img src="assets/images/icon/services-details-icon-4.png" alt="" width="41" height="40"></div>
                                                 <p>QA, Launch<br> & Support</p>
                                             </div>
                                         </div>
@@ -273,11 +273,11 @@
                                 <h3>Related Services</h3>
                                 <span></span>
                                 <ul class="services-details__more-services-list list-unstyled">
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/web-design-development">Web App Development</a></p></li>
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/app-development">Mobile App Development</a></p></li>
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/design-and-branding">UX/UI Design</a></p></li>
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/search-engine-optimization">SEO Services</a></p></li>
-                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt=""></div><p><a href="/digital-marketing">Digital Marketing</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/web-design-development">Web App Development</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/app-development">Mobile App Development</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/design-and-branding">UX/UI Design</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/search-engine-optimization">SEO Services</a></p></li>
+                                    <li><div class="icon"><img src="assets/images/icon/services-details-more-services-icon.png" alt="" width="19" height="18"></div><p><a href="/digital-marketing">Digital Marketing</a></p></li>
                                 </ul>
                             </div>
                             <div class="services-details__contact-box">
@@ -300,7 +300,7 @@
             <div class="container">
                 <div class="cta-one__inner">
                     <div class="cta-one__img">
-                        <img src="assets/images/resources/cta-one-img-1.png" alt="">
+                        <img src="assets/images/resources/cta-one-img-1.png" alt="" width="250" height="330">
                     </div>
                     <div class="cta-one__inner-content">
                         <div class="cta-one__shape-bg" style="background-image: url(assets/images/shapes/cta-one-shape-bg.png);"></div>

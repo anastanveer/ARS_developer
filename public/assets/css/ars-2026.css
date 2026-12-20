@@ -121,6 +121,16 @@ textarea:focus-visible {
     }
 }
 
+/* Service prose links remain readable and identifiable without colour alone. */
+.services-details__more-services-list li p a,
+.services-details__more-services-list li.active p a,
+.services-details__content p a:not(.thm-btn),
+.services-details__content li a:not(.thm-btn) {
+    color: #075a9c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* ------------------------------------------------------------------ */
 /* 2. Homepage                                                         */
 /* ------------------------------------------------------------------ */

@@ -33,7 +33,7 @@
             <div class="page-header__bg" style="background-image: url(assets/images/shapes/page-header-bg-shape.png);">
             </div>
             <div class="page-header__shape-1">
-                <img src="assets/images/shapes/page-header-shape-1.png" alt="">
+                <img src="assets/images/shapes/page-header-shape-1.png" alt="" width="1920" height="450">
             </div>
             <div class="container">
                 <div class="page-header__inner">
@@ -59,7 +59,7 @@
                     <div class="col-xl-8 col-lg-7">
                         <div class="services-details__left">
                             <div class="services-details__img">
-                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}">
+                                <img src="{{ \App\Support\ServicePageImages::toUrl($servicePageImage['image']) }}" alt="{{ $servicePageImage['alt'] }}" @if(isset($servicePageImage['width'], $servicePageImage['height'])) width="{{ $servicePageImage['width'] }}" height="{{ $servicePageImage['height'] }}" @endif>
                             </div>
                             <div class="services-details__content">
                                 <h3 class="services-details__title-1">Product Design and Branding Services for Clear Market
@@ -130,7 +130,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-1.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-1.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Customer Persona<br> Definition</p>
                                             </div>
@@ -138,7 +138,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-2.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-2.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Visual Benchmark<br> Analysis </p>
                                             </div>
@@ -146,7 +146,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-3.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-3.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>UI Component<br> System</p>
                                             </div>
@@ -154,7 +154,7 @@
                                         <div class="col-xl-3 col-lg-6 col-md-6">
                                             <div class="services-details__single-service">
                                                 <div class="services-details__single-icon">
-                                                    <img src="assets/images/icon/services-details-icon-4.png" alt="">
+                                                    <img src="assets/images/icon/services-details-icon-4.png" alt="" width="41" height="40">
                                                 </div>
                                                 <p>Brand Playbook<br> Delivery</p>
                                             </div>
@@ -283,7 +283,7 @@
                                         <div class="col-xl-6">
                                             <div class="services-details__points-img">
                                                 <img src="assets/images/services/services-details-points-img-1.jpg"
-                                                    alt="">
+                                                    alt="" width="379" height="323">
                                             </div>
                                         </div>
                                     </div>
@@ -292,7 +292,7 @@
                                     an established brand, we provide a complete design foundation that supports sales,
                                     marketing, and long-term digital growth.</p>
                                 <div class="services-details__img-two">
-                                    <img src="assets/images/services/services-details-img-2.jpg" alt="">
+                                    <img src="assets/images/services/services-details-img-2.jpg" alt="" width="852" height="300">
                                 </div>
 
                                 <!-- TOPICAL LINKS -->
@@ -328,35 +328,35 @@
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/digital-marketing">Digital Marketing </a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/web-design-development">Web Design & Development</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/search-engine-optimization">Search Engine Optimization</a></p>
                                     </li>
                                     <li class="active">
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/design-and-branding">Design & Branding</a></p>
                                     </li>
                                     <li>
                                         <div class="icon">
                                             <img src="assets/images/icon/services-details-more-services-icon.png"
-                                                alt="">
+                                                alt="" width="19" height="18">
                                         </div>
                                         <p><a href="/app-development">App Development</a></p>
                                     </li>
@@ -387,7 +387,7 @@
             <div class="container">
                 <div class="cta-one__inner">
                     <div class="cta-one__img">
-                        <img src="assets/images/resources/cta-one-img-1.png" alt="">
+                        <img src="assets/images/resources/cta-one-img-1.png" alt="" width="250" height="330">
                     </div>
                     <div class="cta-one__inner-content">
                         <div class="cta-one__shape-bg"
