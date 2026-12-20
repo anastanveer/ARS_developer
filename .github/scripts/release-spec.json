@@ -1,0 +1,135 @@
+{
+  "brand": "ars",
+  "files": [
+    {
+      "path": "app/Support/CriticalStylesheet.php",
+      "source": "app/Support/CriticalStylesheet.php",
+      "before_sha256": null
+    },
+    {
+      "path": "app/Support/PortfolioThumbnails.php",
+      "source": "app/Support/PortfolioThumbnails.php",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/css/home-critical.css",
+      "source": "public/assets/css/home-critical.css",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/css/home-critical.manifest.json",
+      "source": "public/assets/css/home-critical.manifest.json",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/css/icon-subsets.css",
+      "source": "public/assets/css/icon-subsets.css",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/fonts/site-subsets/icons-0b294736d162.woff2",
+      "source": "public/assets/fonts/site-subsets/icons-0b294736d162.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/fonts/site-subsets/icons-51e107adcbb7.woff2",
+      "source": "public/assets/fonts/site-subsets/icons-51e107adcbb7.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/fonts/site-subsets/icons-8b9b9e59b491.woff2",
+      "source": "public/assets/fonts/site-subsets/icons-8b9b9e59b491.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/fonts/site-subsets/icons-e41e982b3b49.woff2",
+      "source": "public/assets/fonts/site-subsets/icons-e41e982b3b49.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/fonts/site-subsets/icons-f69c48dedd0f.woff2",
+      "source": "public/assets/fonts/site-subsets/icons-f69c48dedd0f.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/manifest.json",
+      "source": "public/assets/images/portfolio-thumbs/manifest.json",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-1-320.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-1-320.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-1-640.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-1-640.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-2-320.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-2-320.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-2-640.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-2-640.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-3-320.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-3-320.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-3-640.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-3-640.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-4-320.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-4-320.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-4-640.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-4-640.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-5-320.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-5-320.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-5-640.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-5-640.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-6-320.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-6-320.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "public/assets/images/portfolio-thumbs/wordpress-6-640.avif",
+      "source": "public/assets/images/portfolio-thumbs/wordpress-6-640.avif",
+      "before_sha256": null
+    },
+    {
+      "path": "resources/views/layouts/header.blade.php",
+      "source": "resources/views/layouts/header.blade.php",
+      "before_sha256": "018c4fafffcb14d56ad2ea3c00b5f2386758bb4f513130b0f8b59a560b60705b"
+    },
+    {
+      "path": "resources/views/pages/index.blade.php",
+      "source": "resources/views/pages/index.blade.php",
+      "before_sha256": "dd7064c84feb6d12fe7ce799f73e342c42a7af3606f1f2f571920365b6d0d673"
+    },
+    {
+      "path": "resources/views/partials/icon-subsets.blade.php",
+      "source": "resources/views/partials/icon-subsets.blade.php",
+      "before_sha256": null
+    }
+  ]
+}
