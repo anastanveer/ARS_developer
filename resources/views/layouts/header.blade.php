@@ -10,6 +10,7 @@
         </script>
         <script defer src="{{ asset('assets/js/recaptcha-loader.js') }}?v=health-20261212-2"></script>
         <style>
+        .scroll-to-top__text { color:#0b416c; background:#fff; padding:3px 5px; border-radius:3px; }
             .ars-recaptcha-box {
                 margin-top: 18px;
             }
