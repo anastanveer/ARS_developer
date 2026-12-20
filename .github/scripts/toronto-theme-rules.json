@@ -1,0 +1,50 @@
+[
+  {
+    "path": "public/js/src/script.js",
+    "before": "a0ff528c4880e97568941f98486ac26f25ddf2059bb7f16f5b1eaff0f5778d46",
+    "after": "2668305294e2e6709b37b19a2dbe9c90778a5fadad8b475ace3c1247c3b26921",
+    "replacements": [
+      [
+        "  // Check localStorage OR fall back to system preference\n  let isLight = localStorage.getItem(key) === \"active\";",
+        "  // The explicit site preference wins over legacy state and system appearance.\n  const preferred = localStorage.getItem(\"tb_theme_preference\");\n  let isLight = preferred === \"light\" || (preferred !== \"dark\" && (\n    localStorage.getItem(key) === \"active\" ||\n    (localStorage.getItem(key) === null && window.matchMedia && !window.matchMedia(\"(prefers-color-scheme: dark)\").matches)\n  ));"
+      ]
+    ]
+  },
+  {
+    "path": "public/js/min/combined.min.js",
+    "before": "3687e441bf3a6927d7f98e063d956a3e8ac54fd862c6c871e1f1849fca0b341e",
+    "after": "62e5e795f4b8f4b5b739691675c320c9b763228e89141a87f95a6212575144ba",
+    "replacements": [
+      [
+        "function initThemeSwitch(){const e=\"lightmode\";localStorage.removeItem(e);let t=\"active\"===localStorage.getItem(e)||null===localStorage.getItem(e)&&window.matchMedia&&!window.matchMedia(\"(prefers-color-scheme: dark)\").matches;",
+        "function initThemeSwitch(){const e=\"lightmode\",preferred=localStorage.getItem(\"tb_theme_preference\");let t=preferred===\"light\"||preferred!==\"dark\"&&(\"active\"===localStorage.getItem(e)||null===localStorage.getItem(e)&&window.matchMedia&&!window.matchMedia(\"(prefers-color-scheme: dark)\").matches);"
+      ],
+      [
+        "t?localStorage.setItem(e,\"active\"):localStorage.removeItem(e)",
+        "localStorage.setItem(e,t?\"active\":\"inactive\")"
+      ]
+    ]
+  },
+  {
+    "path": "resources/legacy/static/footer.php",
+    "before": "ef6680fd8f09223819d13f4bfc55c331c35cd8423a3f6262dc0a9e43d90a5b08",
+    "after": "daaa2c766cc343aa31ac074e1bf1da5fb780c61b89ca1163273e32f44f922836",
+    "replacements": [
+      [
+        "combined.min.js?v=seo-20261220-c",
+        "combined.min.js?v=seo-20261220-d"
+      ]
+    ]
+  },
+  {
+    "path": "resources/views/layouts/app.blade.php",
+    "before": "9473da78f3250cef883d0f867693d2ce5411988c3d1756eafda7c4f4bdc03da3",
+    "after": "cc60efcd57a752b62e28d3ff28423a39a0213de9bd16a53ec5873f69c895c276",
+    "replacements": [
+      [
+        "combined.min.js?v=seo-20261220-c",
+        "combined.min.js?v=seo-20261220-d"
+      ]
+    ]
+  }
+]
