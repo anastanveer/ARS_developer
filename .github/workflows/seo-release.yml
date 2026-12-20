@@ -1,0 +1,50 @@
+name: Owner approved ARS targeted SEO release
+on:
+  push:
+    branches: [qa/seo-release-20261220]
+    paths: [.github/workflows/seo-release.yml]
+permissions:
+  contents: read
+jobs:
+  targeted-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact reviewed files with drift checks and private rollback
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          for required in SSH_KEY SSH_HOST SSH_USER; do
+            test -n "${!required:-}" || { echo "Missing required connection setting: $required"; exit 1; }
+          done
+          key_file="$RUNNER_TEMP/ars-seo-release-key"
+          known_file="$RUNNER_TEMP/ars-seo-release-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > "$known_file" 2>/dev/null
+          python3 - <<'PYPACK'
+          from pathlib import Path
+          import json,hashlib,zipfile,os
+          before=json.loads(Path('.github/scripts/ars-before-hashes.json').read_text())
+          manifest=[]
+          with zipfile.ZipFile(os.environ['RUNNER_TEMP']+'/release.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+           for i,(rel,sha) in enumerate(before.items()):
+            data=Path(rel).read_bytes();name='payload/'+str(i)
+            z.writestr(name,data);manifest.append({'path':rel,'payload':name,'before_sha256':sha,'after_sha256':hashlib.sha256(data).hexdigest()})
+           z.writestr('manifest.json',json.dumps(manifest))
+          PYPACK
+          ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" 'umask 077; mkdir -p "$HOME/seo-fix-backups/20261220-ars"; chmod 700 "$HOME/seo-fix-backups/20261220-ars"'
+          scp -i "$key_file" -P "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$RUNNER_TEMP/release.zip" .github/scripts/ars-apply.py "$SSH_USER@$SSH_HOST:seo-fix-backups/20261220-ars/"
+          ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" 'python3 "$HOME/seo-fix-backups/20261220-ars/ars-apply.py"'
