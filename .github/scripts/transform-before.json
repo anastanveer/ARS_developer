@@ -1,0 +1,11 @@
+{
+  "public/js/min/combined.min.js": "21bae29ea0e97785283e9f0ae2ceb58860db611a1c2880e49bcf27d3749c3916",
+  "public/js/src/script.js": "4ea6d2b0a3a6e35d74f54002399a876353e70b326ef40b51511271c178d20168",
+  "resources/legacy/static/footer.php": "8744591cf21a414fbf3e856dbd13e127aa716f6e343df5cef9162fea417bfcb1",
+  "resources/legacy/static/head-css.php": "ae848fe09f8518368f7e8f1df5f0a4ba5ff8d56a4b4922fd4e5c5c17c37f15ec",
+  "resources/legacy/static/header.php": "12928ae5d2e0cf77f8834f6e269a2da5f78ad823e37df3ac5b2249a4fa843f12",
+  "resources/legacy/static/index.php": "e016e2338fb6badc3d402851bd4f5355656602b0f1ebb8ab4f875d89ebbedb45",
+  "resources/views/layouts/app.blade.php": "c30c68663df1ac346bf8fa038407c6f95f8af7877b4a746bb2ab3f15c7143382",
+  "resources/views/pages/home.blade.php": "aba5c189bcc3f89ce6301025e277eafebfd8d32f3c159a4cbfcafdf37f9ec390",
+  "resources/views/partials/header.blade.php": "f8e91199c7dae843fb2a7579721dbbd1177582848eba8108b415fac23eeac15f"
+}

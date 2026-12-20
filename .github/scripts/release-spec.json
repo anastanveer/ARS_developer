@@ -1,0 +1,25 @@
+{
+  "brand": "toronto",
+  "files": [
+    {
+      "path": "public/css/site-accessibility.css",
+      "source": ".github/releases/toronto-completion/0.css",
+      "before_sha256": "b3101bf7ccf5d34143e87648585b34b60e65cdf57872ffe6f8f64d6e03fa1fac"
+    },
+    {
+      "path": "public/webfonts/site-subsets/icons-070a9edc82c9.woff2",
+      "source": ".github/releases/toronto-completion/1.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "resources/legacy/static/icon-subsets.php",
+      "source": ".github/releases/toronto-completion/2.php",
+      "before_sha256": "8689a470b4835dfeb3ec4516a429ecc2e6e759396fe5b0dd6f0e4c4d3b3f6c7b"
+    },
+    {
+      "path": "resources/views/partials/icon-subsets.blade.php",
+      "source": ".github/releases/toronto-completion/3.php",
+      "before_sha256": "8689a470b4835dfeb3ec4516a429ecc2e6e759396fe5b0dd6f0e4c4d3b3f6c7b"
+    }
+  ]
+}

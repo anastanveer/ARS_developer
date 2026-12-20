@@ -1,0 +1,22 @@
+/* Readable FAQ/category state without changing the existing site themes. */
+#tbf-tabs .tbf-tab.is-active { background:#9b1c1c; color:#fff; }
+#tbf-tabs .tbf-tab:focus-visible { outline:3px solid #075a9c; outline-offset:3px; }
+/* Website plan explanations and genuine terms links in the existing two themes. */
+.tb-launch-hero .tb-eyebrow,.tb-launch .tb-eyebrow { color:#ff675e; }
+.lightmode .tb-launch-hero .tb-eyebrow,.lightmode .tb-launch .tb-eyebrow { color:#b91c1c; }
+.tb-launch .tb-plan .tb-plan-tag { color:#ff8a80!important; }
+.tb-launch a:not(.tb-launch-button) { color:inherit; }
+/* Shared current-page navigation and service prose links stay readable. */
+.navbar .navbar-nav .nav-item .nav-link[aria-current="page"] { color:#fff!important; text-decoration:underline; text-underline-offset:3px; }
+.lightmode .navbar .navbar-nav .nav-item .nav-link[aria-current="page"] { color:#111827!important; }
+.service-link-footer p > a,.section p > a[href="/canada"] { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+/* Keep the services FAQ's Bootstrap gutters inside its actual container. */
+.hero-container > .row:has(#svcfaqAccordion) { margin-inline:0; }
+#tbf-tabs .tbf-tab:hover { background:#9b1c1c; color:#fff; }
+@media(prefers-reduced-motion:reduce) { #tbf-tabs .tbf-tab { transition:none; } }
+/* Keep small introductory copy readable on the light hero's pale surface. */
+.lightmode .section-banner .banner-content > p { color:#4b5563; }
+.lightmode .section-banner .banner-reviewer .detail span { color:#b91c1c; }
+
+/* Native H3 cards retain their existing H4/H5 typography, including media queries. */
+.tb-heading-like-h4,.tb-heading-like-h5,.tb-heading-like-h6{margin-top:0;margin-bottom:.5rem;font-weight:500;line-height:1.2;color:var(--bs-heading-color)}.tb-heading-like-h4{font-size:calc(1.275rem + .3vw)}@media (min-width:1200px){.tb-heading-like-h4{font-size:1.5rem}}.tb-heading-like-h5{font-size:1.25rem}.tb-heading-like-h6{font-size:1rem}.tb-heading-like-h4,.tb-heading-like-h5,.tb-heading-like-h6{line-height:var(--line-height-loose)}.tb-heading-like-h4{font-size:var(--font-size-5xl)}.tb-heading-like-h5{font-size:var(--font-size-3xl)}.tb-heading-like-h6{font-size:var(--font-size-xl)}.tb-heading-like-h4,.tb-heading-like-h5,.tb-heading-like-h6{font-weight:var(--font-weight-bold);margin:0}.alert .tb-heading-like-h5{margin:0;font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);color:inherit}.alert.success .tb-heading-like-h5{color:#fdfdfd}.alert.error .tb-heading-like-h5{color:#fff7f7}.lightmode .alert.success .tb-heading-like-h5{color:#052e16}.lightmode .alert.error .tb-heading-like-h5{color:#450a0a}.card-portfolio .overlay .tb-heading-like-h5{display:none!important}.navbar-icon-wrapper .tb-heading-like-h6{margin-right:1em}@media screen and (max-width:1024px){.tb-heading-like-h4{font-size:var(--font-size-3xl)}.tb-heading-like-h5{font-size:var(--font-size-2xl)}.tb-heading-like-h6{font-size:var(--font-size-lg)}}@media screen and (max-width:767px){.tb-heading-like-h4{font-size:var(--font-size-2xl)}.tb-heading-like-h5{font-size:var(--font-size-xl)}.tb-heading-like-h6{font-size:var(--font-size-base)}}.card-portfolio .tb-heading-like-h5{margin:0 0 .25rem;color:#fff;font-size:1.05rem;font-weight:700}
