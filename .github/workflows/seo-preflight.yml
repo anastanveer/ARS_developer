@@ -35,47 +35,35 @@ jobs:
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > "$known_file" 2>/dev/null
           ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 <<'PYREMOTE'
           from pathlib import Path
-          import hashlib,json,subprocess,shutil,re
-          home=Path.home();root=home/'arsdeveloper_app';web=home/'arsdeveloper.co.uk'
-          expected={'app/Support/ServicePageImages.php': '08190184b13c8cc76e2a46c1033a93b04ac851e1c08dd12ba20cc8005f4ae051', 'public/assets/css/ars-2026.css': 'c9f02e1d08cc30a1d69549e634c0c6f164abf676cee69ff6df9e68302dc90ba2', 'resources/views/layouts/header.blade.php': '43ae9995c7ae59bea7569de9086493f2343668d60e82f64f385e854838727273', 'resources/views/pages/app-development.blade.php': '50dddd9c6c5be67fe8f22e31f61edcf4e40b58b7c34df4b9833f58476ee933be', 'resources/views/pages/design-and-branding.blade.php': '1f0c6b352bee4175c43c1f1ce085c486815ce43b14f5083d4e3c702888da51ce', 'resources/views/pages/digital-marketing.blade.php': 'd3af50d047e222a398d2e2505ea56303e39282a122598ee6999be106cce631e9', 'resources/views/pages/search-engine-optimization.blade.php': 'b6b26513f5f471f8576f56c218d8e7eeb0893bc5160f788b5e20c6f164349928', 'resources/views/pages/seo-service-page.blade.php': 'e033c42082f22336f6da39706075d9a1a727f6298014cb73e7c590ecdd26413a', 'resources/views/pages/software-development.blade.php': 'acaa23ff4cefc31e0847445fb6c5372ba3d31344e277a0cac6ccc1f0b9d3d696', 'resources/views/pages/solution-page.blade.php': 'd280c5aa123ae33c860ed9864d8aa4fe3bd34b0909ff2ccddee81cc792a7a68c', 'resources/views/pages/web-design-development.blade.php': '4daa73360959e0a420661dfd9bd39eba392531febef7887b44e4aa642214df73'}
-          result={'ars':[],'toronto':{'candidates':[],'apps':[]}}
-          for rel,want in expected.items():
-           p=(web/rel[7:]) if rel.startswith('public/') else root/rel
-           data=p.read_bytes() if p.is_file() else b''
-           result['ars'].append({'path':rel,'exists':p.is_file(),'sha256':hashlib.sha256(data).hexdigest(),'matches_reviewed_base':p.is_file() and hashlib.sha256(data).hexdigest()==want})
-          candidates=[home/x for x in ['torontobytes_app','torontobytes.ca','torontobytes.com','torontobytes','torontobytes.ca/backend','torontobytes.com/backend']]
-          if shutil.which('uapi'):
-           for domain in ['torontobytes.ca','torontobytes.com']:
-            try:
-             raw=subprocess.check_output(['uapi','--output=json','DomainInfo','single_domain_data','domain='+domain],timeout=20,stderr=subprocess.DEVNULL)
-             obj=json.loads(raw)
-             def find(v):
-              if isinstance(v,dict):
-               for k,x in v.items():
-                if k=='documentroot' and isinstance(x,str): yield x
-                else: yield from find(x)
-              elif isinstance(v,list):
-               for x in v: yield from find(x)
-             for path in find(obj):
-              p=Path(path).resolve()
-              if home in p.parents:
-               candidates.extend([p,*list(p.parents)[:2]])
-            except Exception: pass
-          seen=set()
-          for p in candidates:
-           p=p.resolve()
-           if p in seen or not home in p.parents or p==home:continue
-           seen.add(p)
-           if not p.is_dir():continue
-           result['toronto']['candidates'].append({'path':str(p.relative_to(home)),'artisan':(p/'artisan').is_file(),'legacy_templates':(p/'resources/legacy/static').is_dir()})
-           header=p/'resources/legacy/static/header.php'
-           if not header.is_file() or b'torontobytes' not in header.read_bytes().lower():continue
-           info={'root':str(p.relative_to(home)),'files':[]}
-           for rel in ['resources/legacy/static/privacy.php','resources/legacy/static/terms.php','resources/legacy/static/disclaimer.php','resources/legacy/static/accessibility.php','resources/legacy/static/header.php','resources/legacy/static/head-css.php','resources/views/partials/header.blade.php','resources/views/pages/pricing.blade.php','public/js/src/script.js','public/js/min/combined.min.js']:
-            f=p/rel
-            if not f.is_file():continue
-            data=f.read_bytes();s=data.decode('utf-8','replace')
-            info['files'].append({'path':rel,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'h1_count':len(re.findall(r'<h1(?:\s|>)',s)),'h2_count':len(re.findall(r'<h2(?:\s|>)',s)),'inert_count':s.count('inert'),'old_monthly_guard_anchor_count':s.count('},i="monthly";let o=null;'),'guard_present':'if(!n.tabs)return' in s,'new_49_offer_present':'$49' in s or '$49.00' in s})
-           result['toronto']['apps'].append(info)
-          print('OWNER_RELEASE_PREFLIGHT_JSON='+json.dumps(result,separators=(',',':')))
+          import json,re,os,subprocess,shutil
+          home=Path.home();result=[]
+          for domain in ['torontobytes.ca','torontobytes.com']:
+              root=home/domain
+              d={'domain':domain,'exists':root.is_dir(),'resolved':str(root.resolve())}
+              if root.is_dir():
+                  d['top_level']=[p.name for p in root.iterdir() if not p.name.startswith('.') and p.name not in ['storage','uploads','vendor','node_modules']][:40]
+                  d['index_references']=[]
+                  for f in [root/'index.php',root/'public/index.php']:
+                      if f.is_file():
+                          for line in f.read_text(errors='replace').splitlines():
+                              if ('autoload.php' in line or 'bootstrap/app.php' in line) and not re.search(r'password|token|secret',line,re.I):d['index_references'].append(line.strip()[:250])
+                  d['artisan_locations']=[]
+                  for current,dirs,files in os.walk(str(root)):
+                      dirs[:]=[x for x in dirs if not x.startswith('.') and x not in ['storage','uploads','vendor','node_modules','assets','images','css','js']]
+                      if len(Path(current).relative_to(root).parts)>2:dirs[:]=[];continue
+                      if 'artisan' in files:d['artisan_locations'].append(str(Path(current).relative_to(home)))
+              if shutil.which('uapi'):
+                  try:
+                      obj=json.loads(subprocess.check_output(['uapi','--output=json','DomainInfo','single_domain_data','domain='+domain],stderr=subprocess.DEVNULL,timeout=20))
+                      def roots(v):
+                          if isinstance(v,dict):
+                              for k,x in v.items():
+                                  if k=='documentroot' and isinstance(x,str):yield x
+                                  else:yield from roots(x)
+                          elif isinstance(v,list):
+                              for x in v:yield from roots(x)
+                      d['mapped_documentroots']=list(roots(obj))
+                  except Exception:d['mapping_unavailable']=True
+              result.append(d)
+          print('TORONTO_SOURCE_LOCATION_JSON='+json.dumps(result,separators=(',',':')))
           PYREMOTE
