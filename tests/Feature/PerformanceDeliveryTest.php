@@ -91,4 +91,31 @@ class PerformanceDeliveryTest extends TestCase
         $this->assertStringNotContainsString('/assets/js/recaptcha-loader.js', $html);
         $this->assertStringNotContainsString('window.arsRecaptchaEnabled = true', $html);
     }
+    public function test_commercial_journeys_stay_ad_free_while_indexable_blog_retains_ads(): void
+    {
+        Http::preventStrayRequests();
+        config(['indexnow.enabled' => false]);
+        foreach (['/', '/software-development', '/pricing', '/portfolio', '/contact', '/book'] as $path) {
+            $html = $this->get('https://arsdeveloper.co.uk' . $path)->assertOk()->getContent();
+            $this->assertStringNotContainsString('/assets/js/adsense-loader.js', $html);
+            $this->assertStringNotContainsString('href="https://pagead2.googlesyndication.com"', $html);
+        }
+        $this->get('https://arsdeveloper.co.uk/')->assertOk()
+            ->assertSee('name="google-adsense-account" content="ca-pub-9027630763788678"', false);
+        $post = \App\Models\BlogPost::create([
+            'title' => 'Owner ad-policy test', 'slug' => 'owner-ad-policy-test',
+            'category' => 'Owner QA', 'author_name' => 'Owner QA',
+            'excerpt' => 'Offline policy fixture.', 'content' => '<p>Offline policy fixture.</p>',
+            'is_published' => true,
+        ]);
+        foreach (['/blog', '/blog/' . $post->slug] as $path) {
+            $this->get('https://arsdeveloper.co.uk' . $path)->assertOk()
+                ->assertSee('/assets/js/adsense-loader.js', false);
+        }
+        $post->update(['meta_robots' => 'noindex, follow']);
+        $this->get('https://arsdeveloper.co.uk/blog/' . $post->slug)->assertOk()
+            ->assertDontSee('/assets/js/adsense-loader.js', false);
+        Http::assertNothingSent();
+    }
+
 }

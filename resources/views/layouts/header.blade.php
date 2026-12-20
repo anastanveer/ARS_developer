@@ -587,35 +587,9 @@
             $resolvedRobots = 'noindex, follow';
         }
         $currentPathKey = $canonicalPath !== '' ? $canonicalPath : '/';
-        $adsenseAllowedStaticPaths = [
-            '/',
-            '/about',
-            '/services',
-            '/software-development',
-            '/web-design-development',
-            '/search-engine-optimization',
-            '/digital-marketing',
-            '/app-development',
-            '/design-and-branding',
-            '/sectors/healthcare',
-            '/sectors/law-firms',
-            '/sectors/ecommerce',
-            '/sectors/b2b',
-            '/pricing',
-            '/faq',
-            '/portfolio',
-            '/blog',
-            // /uk-growth-hub is deliberately absent. It is a hub of around 380 words
-            // whose job is to send people elsewhere, and AdSense's own guidance is
-            // against placing ads on pages with little content of their own. It earns
-            // almost nothing there and it is the weakest page on a site that has
-            // already been refused twice for low value content.
-        ];
+        // Owner policy: commercial journeys stay ad-free; indexable blog pages retain ads.
         $shouldLoadAdsense = !str_contains(strtolower($resolvedRobots), 'noindex')
-            && (
-                in_array($currentPathKey, $adsenseAllowedStaticPaths, true)
-                || str_starts_with($currentPathKey, '/blog/')
-            );
+            && ($currentPathKey === '/blog' || str_starts_with($currentPathKey, '/blog/'));
         $siteRootUrl = $ukBase;
         $areaServed = 'United Kingdom';
         $schemaLanguage = $currentHreflang;
@@ -2367,10 +2341,11 @@
     [data-aos] { pointer-events: auto !important; }
     </style>
 
-    @if($shouldLoadAdsense)
-        {{-- Google AdSense. Shared publisher account with anastanveer.com; one AdSense
-             account can serve multiple sites, so this is the same ca-pub id. --}}
+    @unless(str_contains(strtolower($resolvedRobots), 'noindex'))
+        {{-- Retain site ownership verification independently of ad placement. --}}
         <meta name="google-adsense-account" content="ca-pub-9027630763788678">
+    @endunless
+    @if($shouldLoadAdsense)
         <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <script defer src="{{ asset('assets/js/adsense-loader.js') }}?v=6ab8fd499397" data-adsense-client="ca-pub-9027630763788678"></script>
     @endif
