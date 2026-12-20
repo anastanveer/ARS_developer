@@ -2370,8 +2370,9 @@
     @if($shouldLoadAdsense)
         {{-- Google AdSense. Shared publisher account with anastanveer.com; one AdSense
              account can serve multiple sites, so this is the same ca-pub id. --}}
+        <meta name="google-adsense-account" content="ca-pub-9027630763788678">
         <link rel="preconnect" href="https://pagead2.googlesyndication.com">
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9027630763788678" crossorigin="anonymous"></script>
+        <script defer src="{{ asset('assets/js/adsense-loader.js') }}?v=6ab8fd499397" data-adsense-client="ca-pub-9027630763788678"></script>
     @endif
 </head>
 
