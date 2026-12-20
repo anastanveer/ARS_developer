@@ -1,4 +1,5 @@
 name: Owner encrypted Toronto source recovery
+# Includes public content definitions and current launch-plan config.
 on:
   push:
     branches: [qa/toronto-source-review-20261220]
