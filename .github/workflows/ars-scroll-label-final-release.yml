@@ -1,0 +1,50 @@
+name: Owner approved ars scroll-label-final release
+on:
+  push:
+    branches: [qa/ars-scroll-label-final-release-20261220]
+    paths: [.github/workflows/ars-scroll-label-final-release.yml]
+permissions:
+  contents: read
+jobs:
+  targeted-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply reviewed changes with source drift checks and rollback
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          for required in SSH_KEY SSH_HOST SSH_USER; do
+            test -n "${!required:-}" || { echo "Missing connection setting: $required"; exit 1; }
+          done
+          key_file="$RUNNER_TEMP/owner-scroll-label-final-key"
+          known_file="$RUNNER_TEMP/owner-scroll-label-final-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          cp .github/scripts/cpanel-pinned-host.pub "$known_file"
+          python3 - <<'PYPACK'
+          from pathlib import Path
+          import json,hashlib,zipfile,os
+          spec=json.loads(Path('.github/scripts/release-spec.json').read_text());manifest=[]
+          with zipfile.ZipFile(os.environ['RUNNER_TEMP']+'/release.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+           for i,item in enumerate(spec['files']):
+            data=Path(item['source']).read_bytes();name='payload/'+str(i);z.writestr(name,data)
+            manifest.append({'path':item['path'],'payload':name,'before_sha256':item['before_sha256'],'after_sha256':hashlib.sha256(data).hexdigest()})
+           z.writestr('manifest.json',json.dumps({'brand':spec['brand'],'files':manifest}))
+          PYPACK
+          opts=(-i "$key_file" -o BatchMode=yes -o ConnectTimeout=20 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlias=owner-cpanel -o UserKnownHostsFile="$known_file")
+          ssh "${opts[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'umask 077; mkdir -p "$HOME/seo-fix-backups/20261220-ars-scroll-label-final"; chmod 700 "$HOME/seo-fix-backups/20261220-ars-scroll-label-final"'
+          scp "${opts[@]}" -P "$SSH_PORT" "$RUNNER_TEMP/release.zip" .github/scripts/targeted_apply.py  "$SSH_USER@$SSH_HOST:seo-fix-backups/20261220-ars-scroll-label-final/"
+          ssh "${opts[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'python3 "$HOME/seo-fix-backups/20261220-ars-scroll-label-final/targeted_apply.py" ars'
