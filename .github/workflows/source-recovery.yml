@@ -1,0 +1,49 @@
+name: Owner encrypted Toronto source recovery
+on:
+  push:
+    branches: [qa/toronto-source-review-20261220]
+    paths: [.github/workflows/source-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  source-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover only authorized source, encrypt before artifact upload
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          for required in SSH_KEY SSH_HOST SSH_USER; do
+            test -n "${!required:-}" || { echo "Missing required connection setting: $required"; exit 1; }
+          done
+          key_file="$RUNNER_TEMP/ars-seo-release-key"
+          known_file="$RUNNER_TEMP/ars-seo-release-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          cp .github/scripts/cpanel-pinned-host.pub "$known_file"
+          ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o HostKeyAlias=owner-cpanel -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 < .github/scripts/capture-toronto-source.py
+          scp -i "$key_file" -P "$SSH_PORT" -o BatchMode=yes -o HostKeyAlias=owner-cpanel -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST:seo-fix-backups/20261220-source-review/toronto-current-source.tar.gz" "$RUNNER_TEMP/toronto-current-source.tar.gz"
+          export GNUPGHOME="$RUNNER_TEMP/recovery-gpg"
+          mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --import .github/scripts/source-recovery-public.asc
+          gpg --batch --yes --trust-model always --recipient E510AB9CD01CE5202001592210D2C5A51C50CFA8 --encrypt --output "$RUNNER_TEMP/toronto-current-source.gpg" "$RUNNER_TEMP/toronto-current-source.tar.gz"
+          rm -f "$RUNNER_TEMP/toronto-current-source.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-encrypted-source
+          path: ${{ runner.temp }}/toronto-current-source.gpg
+          retention-days: 1
+          if-no-files-found: error
