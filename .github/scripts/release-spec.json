@@ -1,0 +1,15 @@
+{
+  "brand": "ars",
+  "files": [
+    {
+      "path": "public/assets/js/adsense-loader.js",
+      "source": "public/assets/js/adsense-loader.js",
+      "before_sha256": null
+    },
+    {
+      "path": "resources/views/layouts/header.blade.php",
+      "source": "resources/views/layouts/header.blade.php",
+      "before_sha256": "af82a911e85387390d5e5ad68190f379a4812fab19e788a062e12241076c1bbe"
+    }
+  ]
+}
