@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Apply exact reviewed files with drift checks and private rollback
+      - name: Apply tested pricing contrast only, preserve all current copy
         env:
           SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -34,4 +34,4 @@ jobs:
           printf '\n' >> "$key_file"
           ssh-keygen -y -f "$key_file" >/dev/null 2>&1
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > "$known_file" 2>/dev/null
-          ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 < .github/scripts/toronto-apply.py
+          ssh -i "$key_file" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 < .github/scripts/toronto-pricing-apply.py
