@@ -1973,9 +1973,19 @@
         // and the preload buys nothing.
         $bundleCss = asset('assets/css/bundle.css') . '?v=health-20261212-3';
     @endphp
-    <link rel="preload" href="{{ $bundleCss }}" as="style">
-    <link rel="stylesheet" href="{{ $bundleCss }}" />
+    @php
+        $criticalHomeCss = $isHomePath && class_exists(\App\Support\CriticalStylesheet::class) ? \App\Support\CriticalStylesheet::asset('assets/css/bundle.css', 'assets/css/home-critical.css') : null;
+    @endphp
+    @if($criticalHomeCss)
+        <link rel="stylesheet" href="{{ asset($criticalHomeCss) }}">
+        <link rel="preload" href="{{ $bundleCss }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="{{ $bundleCss }}"></noscript>
+    @else
+        <link rel="preload" href="{{ $bundleCss }}" as="style">
+        <link rel="stylesheet" href="{{ $bundleCss }}" />
+    @endif
     <link rel="stylesheet" href="{{ asset('assets/css/ars-2026.css') }}?v=seo-20261220-1" />
+    @include('partials.icon-subsets')
     <style>
         /* Fallback so page never stays blank if JS fails before preloader close */
         .js-preloader {

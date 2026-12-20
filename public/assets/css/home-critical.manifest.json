@@ -1,0 +1,17 @@
+{
+  "source": "assets/css/bundle.css",
+  "critical": "assets/css/home-critical.css",
+  "source_sha256": "1831e22868d2c6cc7353701e6eb942b77550b77d6c8e98503f8487382384e931",
+  "critical_sha256": "2948adeb995d301ceccead50f9e627f8aee4f3294d025bf287fd77d0af30306e",
+  "viewports": [
+    375,
+    768,
+    1280,
+    1920
+  ],
+  "source_bytes": 1081340,
+  "critical_bytes": 180434,
+  "rules_kept": 1596,
+  "rules_removed": 8493,
+  "method": "Chrome rule coverage at four widths; preserve interaction states, keyframes and font faces; full stylesheet retained asynchronously and as no-JS fallback"
+}

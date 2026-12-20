@@ -5,10 +5,31 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
+use App\Models\Portfolio;
 
 class PerformanceDeliveryTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_homepage_uses_verified_image_variants_and_preserves_custom_images(): void
+    {
+        Http::preventStrayRequests();
+        config(['indexnow.enabled' => false]);
+        $project = Portfolio::create([
+            'title' => 'Owner portfolio test', 'slug' => 'owner-portfolio-test',
+            'image_path' => 'assets/Portfolio/WordPress/1.avif',
+            'category' => 'WordPress', 'is_published' => true,
+        ]);
+        $this->get('https://arsdeveloper.co.uk/')->assertOk()
+            ->assertSee('portfolio-thumbs/wordpress-1-320.avif 320w', false)
+            ->assertSee('portfolio-thumbs/wordpress-1-640.avif 640w', false);
+        $project->update(['image_path' => 'assets/owner-custom-image.webp']);
+        $this->get('https://arsdeveloper.co.uk/')->assertOk()
+            ->assertSee('assets/owner-custom-image.webp', false)
+            ->assertDontSee('portfolio-thumbs/wordpress-1-320.avif', false);
+        $this->assertSame('assets/owner-custom-image.webp', $project->fresh()->image_path);
+        Http::assertNothingSent();
+    }
 
     public function test_protected_forms_use_one_local_manager_without_eager_google_api(): void
     {

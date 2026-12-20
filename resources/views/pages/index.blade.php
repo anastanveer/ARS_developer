@@ -199,7 +199,11 @@
                         <li>
                             <article class="hm-tile">
                                 <a class="hm-tile__img" href="{{ $portfolioDetailUrl }}" tabindex="-1" aria-hidden="true">
-                                    <img src="{{ $item->image_path ? asset($item->image_path) : asset('assets/images/project/portfolio-two-1-1.jpg') }}" alt="" width="640" height="400" loading="lazy" decoding="async">
+                                    @php
+                                        $portfolioVariants = class_exists(\App\Support\PortfolioThumbnails::class) ? \App\Support\PortfolioThumbnails::forImage($item->image_path) : null;
+                                        $portfolioImage = $portfolioVariants ? asset($portfolioVariants[count($portfolioVariants)-1]['path']) : ($item->image_path ? asset($item->image_path) : asset('assets/images/project/portfolio-two-1-1.jpg'));
+                                    @endphp
+                                    <img src="{{ $portfolioImage }}" @if($portfolioVariants) srcset="{{ collect($portfolioVariants)->map(fn ($image) => asset($image['path']).' '.$image['width'].'w')->implode(', ') }}" sizes="(min-width: 1280px) 377px, (min-width: 992px) calc((100vw - 112px) / 3), calc((100vw - 54px) / 2)" @endif alt="" width="640" height="400" loading="lazy" decoding="async">
                                 </a>
                                 <div class="hm-tile__body">
                                     <span class="hm-tile__kind">{{ \Illuminate\Support\Str::limit($item->category ?: 'Project', 26) }}</span>

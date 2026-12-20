@@ -1,0 +1,92 @@
+{
+  "assets/Portfolio/WordPress/1.avif": {
+    "source_sha256": "b8807e8859c0ea1e516e7c07a2161ea4936e430f015ae6be63ed0fbc23c2d066",
+    "variants": [
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-1-320.avif",
+        "width": 320,
+        "sha256": "2a46e60d2545087a71942420471436161b33c957b5f7e58dff5b5c97c3dff791"
+      },
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-1-640.avif",
+        "width": 640,
+        "sha256": "735d87b95f5d15a92c31fe83d32c3bb0ee31a5ce0e29c9823ff78122ef2af705"
+      }
+    ]
+  },
+  "assets/Portfolio/WordPress/2.avif": {
+    "source_sha256": "739bcc24c4d3c6c7ebc5c26fe01af685ff7df471033804c768d3cb3f86bc2051",
+    "variants": [
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-2-320.avif",
+        "width": 320,
+        "sha256": "c82f147c44488dfe851f4c838fce113832f4e50d676a77c2fedbf108812e406e"
+      },
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-2-640.avif",
+        "width": 640,
+        "sha256": "c39f640a4f21dbd9c8f4aae32789ee33adf4363fb1f0dccbe08df50e1c13c1a2"
+      }
+    ]
+  },
+  "assets/Portfolio/WordPress/3.avif": {
+    "source_sha256": "59492a76d3adaaa354db9ee5b20a001e3be668a5bef487140c1719b232c38718",
+    "variants": [
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-3-320.avif",
+        "width": 320,
+        "sha256": "df5e313c315efe262409b7a9efd58b7726810f7bfcce9a0eaccd3dd2f5159f1a"
+      },
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-3-640.avif",
+        "width": 640,
+        "sha256": "7201ca31ba9ad8e138e132dec87706e2d75aa6eeadfcbc77a805441e7b071730"
+      }
+    ]
+  },
+  "assets/Portfolio/WordPress/4.avif": {
+    "source_sha256": "66c1b10d0e363fb1fdc2e28d780198621edc559aa8ce6b91435fac6d7d27db8c",
+    "variants": [
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-4-320.avif",
+        "width": 320,
+        "sha256": "8b2ff215eefd1217aecb208ea8dff44d816385a6457d652b1d757ce39200c3dd"
+      },
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-4-640.avif",
+        "width": 640,
+        "sha256": "739468f5540b02970c46b78640b136702514a95e0b9f5d122a4d8efce0af535a"
+      }
+    ]
+  },
+  "assets/Portfolio/WordPress/5.avif": {
+    "source_sha256": "f5827ea4bb3a98e5756b54b1fcaf6981e5aaecd10062e4c0af283ed1d6ad7122",
+    "variants": [
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-5-320.avif",
+        "width": 320,
+        "sha256": "f24a41473b147ceb1a554446a1eafd26381a983af2be29d0696da780c108a05e"
+      },
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-5-640.avif",
+        "width": 640,
+        "sha256": "f75186c3ad89f583bfb09f83519bbd97caf03de7c7bd3bad5f22225d5079d72a"
+      }
+    ]
+  },
+  "assets/Portfolio/WordPress/6.avif": {
+    "source_sha256": "2f7172d9962fd5caf62a987f7c7148c2c062b57626270cab5e4d76ab012b2427",
+    "variants": [
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-6-320.avif",
+        "width": 320,
+        "sha256": "26cef03209877d645135414640367cc105eabc95c7b5d68cc2dd37126dde2058"
+      },
+      {
+        "path": "assets/images/portfolio-thumbs/wordpress-6-640.avif",
+        "width": 640,
+        "sha256": "dbb785d08f00c3e3b673c65a42ab796d7503cd5a9fc366b2fbad31f7927df405"
+      }
+    ]
+  }
+}
