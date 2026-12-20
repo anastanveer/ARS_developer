@@ -108,8 +108,10 @@
         border:1px solid #d3def1; background:#fff; color:#173153; border-radius:999px;
         padding:10px 16px; font-weight:700; font-size:14px; line-height:1; transition:all .2s ease;
     }
-    .portfolio-filter-tabs__btn.is-active, .portfolio-filter-tabs__btn:hover { border-color:#1182d8; background:#1182d8; color:#fff; }
+    .portfolio-filter-tabs__btn.is-active, .portfolio-filter-tabs__btn:hover { border-color:#0b5e99; background:#0b5e99; color:#fff; }
     .portfolio-page__item.is-hidden { display:none; }
+    .portfolio-filter-tabs__btn:focus-visible { outline:3px solid #0b5e99; outline-offset:3px; }
+    @media(prefers-reduced-motion:reduce) { .portfolio-filter-tabs__btn { transition:none; } }
     .portfolio-page__img img { width:100%; aspect-ratio:626/352; object-fit:cover; border-radius:10px; }
 
     .portfolio-page--wide .portfolio-page__single { margin-left:0; margin-right:0; margin-bottom:72px; }
@@ -122,8 +124,9 @@
 
     .portfolio-page__summary { margin-top:10px; margin-bottom:14px; color:var(--finris-gray); }
     .portfolio-page__btn-box { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-    .portfolio-page__btn--ghost { background-color:transparent; color:var(--finris-base); border:1px solid rgba(var(--finris-base-rgb), .35); }
-    .portfolio-page__btn--ghost:hover { background-color:var(--finris-base); color:var(--finris-white); }
+    .portfolio-page__sub-title { color:#0b5e99; }
+    .portfolio-page__btn--ghost { background-color:transparent; color:#0b5e99; border:1px solid rgba(var(--finris-base-rgb), .35); }
+    .portfolio-page__btn--ghost:hover { background-color:#0b5e99; color:var(--finris-white); }
 
     .portfolio-page__fiverr-logo-card {
         margin-top:16px; margin-bottom:15px; border-radius:14px; background:linear-gradient(135deg, #ffffff 0%, #f4fff8 100%);
@@ -182,12 +185,12 @@
         </div>
 
         @if($flatItems->isNotEmpty() || !$hasPackSlip)
-            <div class="portfolio-filter-tabs" role="tablist" aria-label="Portfolio categories">
+            <div class="portfolio-filter-tabs" role="group" aria-label="Portfolio categories">
                 @foreach($tabs as $tabKey => $tabLabel)
                     <button type="button"
                             class="portfolio-filter-tabs__btn{{ $tabKey === 'all' ? ' is-active' : '' }}"
                             data-portfolio-filter="{{ $tabKey }}"
-                            aria-selected="{{ $tabKey === 'all' ? 'true' : 'false' }}">
+                            aria-pressed="{{ $tabKey === 'all' ? 'true' : 'false' }}">
                         {{ $tabLabel }}
                     </button>
                 @endforeach
@@ -294,7 +297,7 @@
                 filterButtons.forEach(function (btn) {
                     var active = btn === button;
                     btn.classList.toggle('is-active', active);
-                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
                 });
                 applyFilter(selected);
             });
