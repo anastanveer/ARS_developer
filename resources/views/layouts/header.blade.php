@@ -10,7 +10,6 @@
         </script>
         <script defer src="{{ asset('assets/js/recaptcha-loader.js') }}?v=health-20261212-2"></script>
         <style>
-        .scroll-to-top__text { color:#0b416c; background:#fff; padding:3px 5px; border-radius:3px; }
             .ars-recaptcha-box {
                 margin-top: 18px;
             }
@@ -1988,6 +1987,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/ars-2026.css') }}?v=seo-20261220-1" />
     @include('partials.icon-subsets')
     <style>
+        .scroll-to-top__text { color:#0b416c; background:#fff; padding:3px 5px; border-radius:3px; }
         /* Fallback so page never stays blank if JS fails before preloader close */
         .js-preloader {
             animation: preloader-fallback-hide 0s linear 1.2s forwards;
