@@ -48,3 +48,5 @@ jobs:
           ssh "${opts[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'umask 077; mkdir -p "$HOME/seo-fix-backups/20261220-toronto-performance"; chmod 700 "$HOME/seo-fix-backups/20261220-toronto-performance"'
           scp "${opts[@]}" -P "$SSH_PORT" "$RUNNER_TEMP/release.zip" .github/scripts/targeted_apply.py .github/scripts/toronto_transforms.py .github/scripts/toronto-before.json .github/scripts/filter-enhancement.js "$SSH_USER@$SSH_HOST:seo-fix-backups/20261220-toronto-performance/"
           ssh "${opts[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'python3 "$HOME/seo-fix-backups/20261220-toronto-performance/targeted_apply.py" toronto'
+
+# Explicitly restore public traversal permissions after private staging.
