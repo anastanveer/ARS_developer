@@ -1,0 +1,11 @@
+{
+  "public/js/min/combined.min.js": "bfe5467babce73fa0951872090886d774e0883fb64779e7217aaeb5e9a5c92ef",
+  "public/js/src/script.js": "52e66ccdea3351967168e7f26579795edd4135fb936a1677adb19f88c8ab7f47",
+  "resources/legacy/static/business-system-offers.php": "a86201ee8e95f9930432ae0a9944de37eba4e10793982a342b8c06fb84765bbb",
+  "resources/legacy/static/footer.php": "360f6baa9ca5aff7636bc768c09a6454db9c5200905cb0ca3e1af2eb89d6e4e6",
+  "resources/legacy/static/head-css.php": "6a70356470ed6b17f131ba6f371374d1d605ea8e1871ca5ce35f77055e39974e",
+  "resources/legacy/static/index.php": "1e87fe9105c282fa5b01c83cb788987b4c884ffd55620c7def90848d13fe364e",
+  "resources/views/layouts/app.blade.php": "ce5cf6b66c387aee2910ba8c75f589f9452a9b852477986b222daf6418a8ff96",
+  "resources/views/pages/home.blade.php": "a708e8ea72fb94e2269cc061d49d64d7addca23f2b182a018d234fa3ce221b1f",
+  "resources/views/pages/services.blade.php": "93a539d184b93dddd9d98d0cd971915ff440ab90b7dad5cd2e0979d368b37f42"
+}

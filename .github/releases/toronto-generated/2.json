@@ -1,0 +1,17 @@
+{
+  "source": "css/min/combined.min.css",
+  "critical": "css/min/home-critical.css",
+  "source_sha256": "35b523c33d22058f71d517794b7188012cf51e50dbedb1cb84d4457156c7e43f",
+  "critical_sha256": "0ac5dd7b0a93446850f554eb6c42987f8b58341d9fde543c73dd3af02413210e",
+  "viewports": [
+    375,
+    768,
+    1280,
+    1920
+  ],
+  "source_bytes": 509860,
+  "critical_bytes": 175535,
+  "rules_kept": 1443,
+  "rules_removed": 4846,
+  "method": "Chrome rule coverage at four widths; preserve interaction states, keyframes and font faces; full stylesheet retained asynchronously and as no-JS fallback"
+}

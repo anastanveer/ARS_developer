@@ -1,0 +1,50 @@
+{
+  "brand": "toronto",
+  "files": [
+    {
+      "path": "app/Support/CriticalStylesheet.php",
+      "source": ".github/releases/toronto-generated/0.php",
+      "before_sha256": null
+    },
+    {
+      "path": "public/css/min/home-critical.css",
+      "source": ".github/releases/toronto-generated/1.css",
+      "before_sha256": null
+    },
+    {
+      "path": "public/css/min/home-critical.manifest.json",
+      "source": ".github/releases/toronto-generated/2.json",
+      "before_sha256": null
+    },
+    {
+      "path": "public/css/site-accessibility.css",
+      "source": ".github/releases/toronto-generated/3.css",
+      "before_sha256": null
+    },
+    {
+      "path": "resources/legacy/static/icon-subsets.php",
+      "source": ".github/releases/toronto-generated/4.php",
+      "before_sha256": null
+    },
+    {
+      "path": "resources/views/partials/icon-subsets.blade.php",
+      "source": ".github/releases/toronto-generated/5.php",
+      "before_sha256": null
+    },
+    {
+      "path": "public/webfonts/site-subsets/icons-1ccdad585775.woff2",
+      "source": ".github/releases/toronto-generated/6.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/webfonts/site-subsets/icons-2b10c7f62865.woff2",
+      "source": ".github/releases/toronto-generated/7.woff2",
+      "before_sha256": null
+    },
+    {
+      "path": "public/webfonts/site-subsets/icons-4ca175bb67eb.woff2",
+      "source": ".github/releases/toronto-generated/8.woff2",
+      "before_sha256": null
+    }
+  ]
+}
