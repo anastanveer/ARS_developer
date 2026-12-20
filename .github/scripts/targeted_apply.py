@@ -14,12 +14,12 @@ if state.exists():
  assert prior['status']=='applied','Prior unfinished release needs review'
  assert all(Path(m['destination']).is_file() and sha(Path(m['destination']).read_bytes())==m['after_sha256'] for m in prior['files']),'Applied release drift'
  print(brand.upper()+'_PERFORMANCE_ALREADY_APPLIED');sys.exit(0)
-stage=base/'stage';stage.mkdir(mode=0o700,exist_ok=False)
+stage=base/'stage';stage.mkdir(mode=0o700,exist_ok=True)
 manifest=[]
 def destination(rel):
  assert not rel.startswith('/') and '..' not in Path(rel).parts
  p=(web/rel[7:] if rel.startswith('public/') else app/rel).resolve()
- assert p.is_relative_to(web if rel.startswith('public/') else app)
+ assert os.path.commonpath([str(p),str(web if rel.startswith('public/') else app)])==str(web if rel.startswith('public/') else app)
  return p
 def add(rel,data,expected):
  p=destination(rel)

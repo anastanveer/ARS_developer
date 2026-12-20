@@ -48,3 +48,5 @@ jobs:
           ssh "${opts[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'umask 077; mkdir -p "$HOME/seo-fix-backups/20261220-ars-performance"; chmod 700 "$HOME/seo-fix-backups/20261220-ars-performance"'
           scp "${opts[@]}" -P "$SSH_PORT" "$RUNNER_TEMP/release.zip" .github/scripts/targeted_apply.py  "$SSH_USER@$SSH_HOST:seo-fix-backups/20261220-ars-performance/"
           ssh "${opts[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'python3 "$HOME/seo-fix-backups/20261220-ars-performance/targeted_apply.py" ars'
+
+# Support the hosting account's Python 3.8 runtime.
