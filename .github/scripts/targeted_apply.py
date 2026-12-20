@@ -13,7 +13,17 @@ if state.exists():
  prior=json.loads(state.read_text())
  assert prior['status']=='applied','Prior unfinished release needs review'
  assert all(Path(m['destination']).is_file() and sha(Path(m['destination']).read_bytes())==m['after_sha256'] for m in prior['files']),'Applied release drift'
- print(brand.upper()+'_PERFORMANCE_ALREADY_APPLIED');sys.exit(0)
+ repaired=[]
+ for m in prior['files']:
+  if m['before_sha256'] is None and m['path'].startswith('public/'):
+   parent=Path(m['destination']).parent
+   while parent!=web:
+    assert os.path.commonpath([str(parent),str(web)])==str(web)
+    mode=stat.S_IMODE(parent.stat().st_mode)
+    if mode==0o700:
+     os.chmod(parent,0o755);repaired.append(str(parent.relative_to(web)))
+    parent=parent.parent
+ print(brand.upper()+'_PERFORMANCE_ALREADY_APPLIED_JSON='+json.dumps({'hashes_verified':True,'public_directories_repaired':sorted(set(repaired))}));sys.exit(0)
 stage=base/'stage';stage.mkdir(mode=0o700,exist_ok=True)
 manifest=[]
 def destination(rel):
@@ -65,7 +75,8 @@ try:
   p=Path(m['destination']);want=m['before_sha256'];assert (not p.exists() if want is None else sha(p.read_bytes())==want),'Concurrent source change'
   missing=[];parent=p.parent
   while not parent.exists():missing.append(parent);parent=parent.parent
-  for directory in reversed(missing):directory.mkdir(mode=0o755)
+  for directory in reversed(missing):
+   directory.mkdir(mode=0o755);os.chmod(directory,0o755)
   tmp=p.with_name('.'+p.name+'.owner-performance');tmp.write_bytes(Path(m['candidate']).read_bytes());os.chmod(tmp,m['mode']);os.replace(tmp,p);changed.append(m)
  subprocess.run(['php','artisan','view:clear'],cwd=app,check=True)
  check=stage/'check.php';check.write_text('''<?php
