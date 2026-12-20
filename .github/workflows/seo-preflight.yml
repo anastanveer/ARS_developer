@@ -58,13 +58,13 @@ jobs:
                for x in v: yield from find(x)
              for path in find(obj):
               p=Path(path).resolve()
-              if p.is_relative_to(home):
+              if home in p.parents:
                candidates.extend([p,*list(p.parents)[:2]])
             except Exception: pass
           seen=set()
           for p in candidates:
            p=p.resolve()
-           if p in seen or not p.is_relative_to(home) or p==home:continue
+           if p in seen or not home in p.parents or p==home:continue
            seen.add(p)
            if not p.is_dir():continue
            result['toronto']['candidates'].append({'path':str(p.relative_to(home)),'artisan':(p/'artisan').is_file(),'legacy_templates':(p/'resources/legacy/static').is_dir()})
