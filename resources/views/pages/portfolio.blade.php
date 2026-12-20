@@ -134,7 +134,7 @@
     }
     .portfolio-page__fiverr-logo-inner { text-align:center; }
     .portfolio-page__fiverr-badge {
-        width:70px; height:70px; border-radius:50%; background:#1dbf73; color:#fff; display:inline-flex;
+        width:70px; height:70px; border-radius:50%; background:#0b7540; color:#fff; display:inline-flex;
         align-items:center; justify-content:center; font-size:26px; font-weight:800; letter-spacing:.5px; margin-bottom:12px;
     }
     .portfolio-page__fiverr-title { font-size:22px; font-weight:700; color:#0f172a; margin-bottom:4px; }
