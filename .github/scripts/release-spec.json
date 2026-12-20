@@ -1,0 +1,10 @@
+{
+  "brand": "ars",
+  "files": [
+    {
+      "path": "resources/views/pages/portfolio.blade.php",
+      "source": "resources/views/pages/portfolio.blade.php",
+      "before_sha256": "0f1269490f0d7a2332d1a38435142c3175de6045e3f23597b7bb60536928a33c"
+    }
+  ]
+}
