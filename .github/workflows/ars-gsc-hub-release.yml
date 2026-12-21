@@ -1,3 +1,4 @@
+# Compatibility: cPanel Python 3.6 subprocess API.
 name: Owner approved ars gsc-hub release
 on:
   push:

@@ -63,7 +63,7 @@ for m in manifest:
 allowed={'app/Http/Middleware/ForcePrimaryDomain.php','routes/web.php','resources/views/pages/app-development.blade.php','resources/views/pages/software-development.blade.php','resources/views/pages/design-and-branding.blade.php'}
 assert {m['path'] for m in manifest} == allowed, 'Unexpected production file list'
 cache_probe="require 'vendor/autoload.php';$app=require 'bootstrap/app.php';echo $app->routesAreCached() ? 'yes' : 'no';"
-routes_were_cached=subprocess.check_output(['php','-r',cache_probe],cwd=app,text=True).strip()=='yes'
+routes_were_cached=subprocess.check_output(['php','-r',cache_probe],cwd=app,universal_newlines=True).strip()=='yes'
 route_cache_command=['php','artisan','route:cache' if routes_were_cached else 'route:clear']
 backup=base/'originals';backup.mkdir(mode=0o700,exist_ok=False)
 for i,m in enumerate(manifest):
