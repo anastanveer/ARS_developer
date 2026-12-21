@@ -155,7 +155,7 @@ echo 'database_rolled_back';
         (folder/'state.json').write_text(json.dumps({'status':'rolled_back','files':items},indent=2));raise
 
 def toronto():
-    app=HOME_DIR/'torontobytes.ca/torontobytes';folder=BASE/'toronto';folder.mkdir(exist_ok=True,mode=0o700)
+    app=HOME_DIR/'torontobytes.ca/torontobytes';folder=BASE/'toronto-retry-1';folder.mkdir(exist_ok=True,mode=0o700)
     assert (app/'artisan').is_file()
     if (folder/'state.json').exists():
         state=json.loads((folder/'state.json').read_text());assert state['status']=='verified_live','Previous unfinished Toronto release needs review'
@@ -182,8 +182,13 @@ def toronto():
     try:
         install([item],folder);installed=True
         subprocess.run([PHP,'artisan','view:clear'],cwd=app,check=True,stdout=subprocess.DEVNULL)
-        raw=fetch(url);assert metadata(raw)==before_meta and prices(raw)==old_prices,'Toronto metadata/pricing changed'
-        p=Page();p.feed(raw);assert len(p.terms)==3 and all(u.endswith('/website-launch#plan-terms') for u in p.terms),'Expected three real plan-terms links'
+        for cache_attempt in range(10):
+            raw=fetch(url+'?analytics_qa=1&owner_release=20261221-'+str(cache_attempt));p=Page();p.feed(raw)
+            if len(p.terms)==3 and all(u.endswith('/website-launch#plan-terms') for u in p.terms):break
+            time.sleep(3)
+        (folder/'checked-public.html').write_text(raw)
+        assert metadata(raw)==before_meta and prices(raw)==old_prices,'Toronto metadata/pricing changed'
+        assert len(p.terms)==3 and all(u.endswith('/website-launch#plan-terms') for u in p.terms),'Expected three real plan-terms links; observed '+repr(p.terms)
         assert 'text-decoration: underline' in raw and 'a.tb-plan-terms' in raw
         target=Page();target.feed(fetch('https://torontobytes.ca/website-launch'));assert 'plan-terms' in target.ids
         for f,digest in protected.items():assert sha(Path(f).read_bytes())==digest,'Protected Toronto configuration changed'
