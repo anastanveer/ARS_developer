@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Resolve the retired growth hub before scheme/host canonicalisation.
+    RewriteRule ^seo-hub/?$ https://arsdeveloper.co.uk/uk-growth-hub [R=301,L]
+
     # Resolve retired articles directly, including scheme/host variants.
     RewriteRule ^blog/custom-erp-development-uk/?$ https://arsdeveloper.co.uk/erp-software-development [R=301,L]
     RewriteRule ^blog/api-development-services-uk/?$ https://arsdeveloper.co.uk/system-integration-services [R=301,L]
