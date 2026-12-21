@@ -597,6 +597,7 @@ class BlogPageController extends Controller
 
         // Posts on a subject that has its own service page link to it first.
         $servicePageBySlug = [
+            'laravel-performance-7-bottlenecks-costing-orders' => ['label' => 'Laravel and Custom Software Development', 'url' => '/software-development'],
             'business-process-automation-uk-ai-saves-money' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
             'manual-processes-uk-smes-automate-first' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
             'ai-receptionist-lead-triage-uk-service-businesses' => ['label' => 'WhatsApp Business Automation', 'url' => '/whatsapp-business-automation'],
@@ -611,6 +612,7 @@ class BlogPageController extends Controller
             'how-to-print-packing-slips-shopify-free-app' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
             'free-shopify-order-tracking-app-branded' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
             'shopify-bulk-order-fulfillment-free-app' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
+            'shopify-order-notifications-reduce-wismo-tickets' => ['label' => 'Shopify App Development', 'url' => '/shopify-app-development'],
             'ai-search-optimisation-uk-businesses-2026' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
             'ai-search-trust-signals-uk-businesses-2026' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
             'technical-seo-checklist-for-uk-websites-before-launch' => ['label' => 'Search Engine Optimisation Services', 'url' => '/search-engine-optimization'],
