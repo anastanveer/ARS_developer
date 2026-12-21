@@ -1,0 +1,30 @@
+[
+  {
+    "path": "app/Console/Commands/ReviewBlogEvidence.php",
+    "payload": "payload/0",
+    "source": ".github/seo-growth-20261221/ars-source/0",
+    "before": null,
+    "after": "fb96192f1599cd23f3ff112fa064c3ffaaa9a13bb1e59bc944d33bcccc2f0e0c"
+  },
+  {
+    "path": "app/Support/BlogEvidenceReview.php",
+    "payload": "payload/1",
+    "source": ".github/seo-growth-20261221/ars-source/1",
+    "before": null,
+    "after": "1de4ff5620a023461ec5f567602f5a0f056bcaf4cb9562c6aa070b01915bc16e"
+  },
+  {
+    "path": "database/content/blog-evidence-review.php",
+    "payload": "payload/2",
+    "source": ".github/seo-growth-20261221/ars-source/2",
+    "before": null,
+    "after": "e2523027859250376f071467db4235e0ece19cea27c53e1754df9946dc943763"
+  },
+  {
+    "path": "database/seeders/Blog2026AugustPlanSeeder.php",
+    "payload": "payload/3",
+    "source": ".github/seo-growth-20261221/ars-source/3",
+    "before": "4cc235c918e17b69a2f559cac1e883bd6ff65c04d975d37b218f8f81338a88bf",
+    "after": "3c20a684d4114132a8c6cc146340507889c8267ea8e8c793184e91676844872c"
+  }
+]

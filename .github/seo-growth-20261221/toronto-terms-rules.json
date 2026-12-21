@@ -1,0 +1,24 @@
+[
+  {
+    "path": "resources/views/pages/pricing.blade.php",
+    "before": "22f17f751f9074aa855c4ec31c9c6ab8a8e05febf0092c46f1b6897732ac74a5",
+    "after": "3e2b156ce680d9e9a44e6cde35cf0160b7ad66c8322f5dfee1f2cb17c6672266",
+    "replacements": [
+      [
+        "<li>{{ $feature }}</li>",
+        "<li>@if($feature === 'Full terms at /website-launch#plan-terms')<a class=\"tb-plan-terms\" href=\"{{ url('/website-launch') }}#plan-terms\">Full plan terms</a>@else{{ $feature }}@endif</li>",
+        3
+      ],
+      [
+        "wrapper.innerHTML = (items || []).map((item) => `<li>${item}</li>`).join('');",
+        "wrapper.innerHTML = (items || []).map((item) => item === 'Full terms at /website-launch#plan-terms' ? '<li><a class=\"tb-plan-terms\" href=\"/website-launch#plan-terms\">Full plan terms</a></li>' : `<li>${item}</li>`).join('');",
+        1
+      ],
+      [
+        "/* Readable pricing controls and plan terms in both existing themes. */",
+        "/* Readable pricing controls and plan terms in both existing themes. */\n#pricing-services .check-list a.tb-plan-terms { color: inherit; text-decoration: underline; text-underline-offset: 3px; }",
+        1
+      ]
+    ]
+  }
+]
