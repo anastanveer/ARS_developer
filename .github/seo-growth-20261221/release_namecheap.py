@@ -39,7 +39,7 @@ def php_file(app,folder,name,body,*args):
     p=folder/name
     bootstrap="<?php\n$root=$argv[1];$loader=require $root.'/vendor/autoload.php';\n$app=require $root.'/bootstrap/app.php';$app->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();\n"
     p.write_text(bootstrap+body)
-    result=subprocess.run([PHP,str(p),str(app),*[str(a) for a in args]],cwd=app,text=True,capture_output=True)
+    result=subprocess.run([PHP,str(p),str(app),*[str(a) for a in args]],cwd=app,universal_newlines=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     if result.returncode:raise RuntimeError(name+' failed: '+result.stderr[-500:])
     return result.stdout
 
@@ -117,10 +117,10 @@ echo json_encode(['matched_articles'=>count($rows),'matched_paragraphs'=>$matche
     db_attempted=False;installed=False
     try:
         install(items,folder);installed=True
-        dry=subprocess.run([PHP,'artisan','blog:review-evidence','--dry-run'],cwd=app,text=True,capture_output=True,check=True)
+        dry=subprocess.run([PHP,'artisan','blog:review-evidence','--dry-run'],cwd=app,universal_newlines=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
         assert 'Matching articles: 8' in dry.stdout,'Unexpected dry-run result'
         db_attempted=True
-        result=subprocess.run([PHP,'artisan','blog:review-evidence'],cwd=app,text=True,capture_output=True,check=True)
+        result=subprocess.run([PHP,'artisan','blog:review-evidence'],cwd=app,universal_newlines=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
         assert 'Reviewed articles: 8.' in result.stdout,'Expected eight reviewed articles'
         subprocess.run([PHP,'artisan','view:clear'],cwd=app,check=True,stdout=subprocess.DEVNULL)
         verify=r'''
