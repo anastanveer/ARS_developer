@@ -11,6 +11,32 @@ class SeoAuditFixesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_legacy_growth_hub_redirects_to_its_real_replacement(): void
+    {
+        foreach (['arsdeveloper.co.uk', 'www.arsdeveloper.co.uk'] as $host) {
+            $this->get('https://' . $host . '/seo-hub')
+                ->assertStatus(301)
+                ->assertRedirect('https://arsdeveloper.co.uk/uk-growth-hub');
+        }
+        $this->get('https://arsdeveloper.co.uk/uk-growth-hub')
+            ->assertOk()
+            ->assertSee('href="https://arsdeveloper.co.uk/uk-growth-hub"', false);
+        $this->get('https://arsdeveloper.co.uk/owner-nonexistent-seo-page')->assertNotFound();
+    }
+
+    public function test_service_structured_links_use_the_current_growth_hub(): void
+    {
+        foreach (['app-development', 'software-development', 'design-and-branding'] as $path) {
+            $nodes = $this->nodes($this->get('https://arsdeveloper.co.uk/' . $path)->assertOk()->getContent());
+            $links = [];
+            foreach ($nodes as $node) {
+                $links = array_merge($links, $node['significantLink'] ?? []);
+            }
+            $this->assertContains('https://arsdeveloper.co.uk/uk-growth-hub', $links, $path);
+            $this->assertNotContains('https://arsdeveloper.co.uk/seo-hub', $links, $path);
+        }
+    }
+
     public function test_legal_pages_agree_with_their_existing_noindex_response_policy(): void
     {
         foreach (['privacy-policy', 'terms-and-conditions', 'cookie-policy', 'refund-policy', 'service-disclaimer'] as $path) {

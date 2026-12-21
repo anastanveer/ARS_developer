@@ -8,7 +8,7 @@
         'related_links' => [
             '/pricing',
             '/portfolio',
-            '/seo-hub',
+            '/uk-growth-hub',
             '/contact',
             '/blog/custom-software-vs-off-the-shelf-uk-cost-reality-check',
             '/blog/custom-crm-development-uk-features-cost-roi',

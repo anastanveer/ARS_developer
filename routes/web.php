@@ -297,6 +297,7 @@ Route::get('/blog-details', [BlogPageController::class, 'detailsLegacy']);
 Route::get('/blog/{slug}', [BlogPageController::class, 'show'])->name('blog.show');
 Route::post('/blog/{slug}/comments', [BlogCommentController::class, 'store'])->name('blog.comments.store');
 Route::get('/uk-growth-hub', [SeoHubController::class, 'index'])->name('seo.hub');
+Route::redirect('/seo-hub', '/uk-growth-hub', 301);
 Route::get('/search/suggest', [SearchController::class, 'suggest'])->name('search.suggest');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 

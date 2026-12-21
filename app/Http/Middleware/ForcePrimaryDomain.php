@@ -303,6 +303,7 @@ class ForcePrimaryDomain
         }
 
         $legacyToClean = [
+            '/seo-hub' => '/uk-growth-hub',
             '/index.php' => '/',
             '/about.php' => '/about',
             '/services.php' => '/services',

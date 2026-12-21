@@ -8,7 +8,7 @@
         'related_links' => [
             '/web-design-development',
             '/services',
-            '/seo-hub',
+            '/uk-growth-hub',
             '/pricing',
             '/contact',
         ],
