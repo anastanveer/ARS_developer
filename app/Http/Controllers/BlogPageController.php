@@ -600,7 +600,7 @@ class BlogPageController extends Controller
             'laravel-performance-7-bottlenecks-costing-orders' => ['label' => 'Laravel and Custom Software Development', 'url' => '/software-development'],
             'business-process-automation-uk-ai-saves-money' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
             'manual-processes-uk-smes-automate-first' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
-            'ai-receptionist-lead-triage-uk-service-businesses' => ['label' => 'WhatsApp Business Automation', 'url' => '/whatsapp-business-automation'],
+            'ai-receptionist-lead-triage-uk-service-businesses' => ['label' => 'AI Automation Services UK', 'url' => '/ai-automation-uk'],
             'quoting-invoicing-automation-uk-trades' => ['label' => 'Quoting and Invoicing Automation Software', 'url' => '/invoicing-automation-software'],
             'making-tax-digital-ai-bookkeeping-software-uk-2026' => ['label' => 'Invoicing Automation Software', 'url' => '/invoicing-automation-software'],
             'uk-payment-providers-stripe-gocardless-paypal-direct-debit' => ['label' => 'System Integration Services', 'url' => '/system-integration-services'],
