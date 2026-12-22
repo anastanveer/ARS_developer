@@ -1967,6 +1967,10 @@
             animation: preloader-fallback-hide 0s linear 1.2s forwards;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .js-preloader { display: none; }
+        }
+
         .ars-media-loading {
             filter: blur(12px);
             transform: scale(1.02);
@@ -1988,6 +1992,7 @@
             }
         }
     </style>
+    <noscript><style>.js-preloader { display: none !important; }</style></noscript>
     <style>
         .main-menu-two__logo img,
         .stricky-header .main-menu-two__logo img {

@@ -153,6 +153,21 @@
 @foreach ($solution['intro'] as $paragraph)
                                 <p class="services-details__text-1">{{ $paragraph }}</p>
 @endforeach
+@if ($solution['slug'] === 'custom-crm-development')
+                                <section id="crm-workflow-worksheet" aria-labelledby="crm-workflow-title" class="seo-process-block">
+                                    <h3 id="crm-workflow-title" class="seo-process-block__title">Map One Enquiry Before Choosing Your CRM</h3>
+                                    <p>Trace a fictional enquiry from first contact to payment. For each handover, name the owner, the system that holds the authoritative record and the check that proves the step is complete. This can reveal whether your existing CRM needs configuration, a focused integration or a custom build.</p>
+                                    <ol>
+                                        <li><strong>Enquiry to qualification:</strong> Record the source, responsible person and next action. Check that another authorised team member can identify the owner.</li>
+                                        <li><strong>Quote to delivery:</strong> Identify the accepted quote version, approval and job owner. Test that a scope change reaches the people doing the work.</li>
+                                        <li><strong>Invoice to follow-up:</strong> Agree which system owns the financial record, how payment status returns and who handles a failed update.</li>
+                                    </ol>
+                                    <p><a href="/resources/crm-workflow-worksheet.csv" download>Download the CRM workflow worksheet (CSV)</a> — six editable steps, with suggested acceptance checks. No email required. Use fictional or approved anonymised examples; keep customer data and credentials out of a shared planning file.</p>
+                                    <p>Before migration, agree duplicate-handling rules, a representative test import, record-count reconciliation, role checks and a rollback owner. A custom application still has hosting, integration and maintenance costs: include those when comparing it with an existing platform.</p>
+                                    <p>For independent background, the <a href="https://www.business.gov.uk/support/digital-technology-cyber-security/getting-started-digital-tools/?lang=en-gb">UK government's digital tools guide</a> covers reviewing current workflows, evaluating existing tools and assessing adoption costs. Then compare our <a href="/blog/custom-crm-development-uk-features-cost-roi">CRM features and cost guide</a>, <a href="/system-integration-services">system integration services</a> and <a href="/pricing">project pricing</a>.</p>
+                                    <p><a href="/contact">Discuss the workflow you want to improve</a>. Start with the failing handover, your current tools and the result the first release must achieve.</p>
+                                </section>
+@endif
 @if ($solution['slug'] === 'erp-software-development')
                                 <div class="services-details__contact-btn-box">
                                     <a href="/contact" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Discuss Your ERP Project</a>

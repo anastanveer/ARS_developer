@@ -1,0 +1,7 @@
+step,record_to_trace,owner_to_agree,source_of_truth_to_agree,handover_to_check,acceptance_check_to_agree,current_gap,first_release_in_scope
+Enquiry,Source and next action,,,Assign a responsible person,Another authorised user can identify the owner and next action,,
+Qualification,Required service and missing information,,,Proceed or decline decision,The decision and its reason are visible to the responsible team,,
+Quote,Quote version and customer decision,,,Accepted scope to delivery,Staff can identify the accepted version and approval,,
+Delivery,Job date and dependencies,,,Scope or schedule change,A change reaches the authorised people doing the work,,
+Invoice,Accepted scope and accounting reference,,,Payment status back to operations,Financial record ownership is clear and failed updates are visible,,
+Follow-up,Outstanding action and due date,,,Exception to responsible person,An overdue action has a named owner without searching several inboxes,,

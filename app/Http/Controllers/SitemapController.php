@@ -66,7 +66,7 @@ class SitemapController extends Controller
             ['path' => '/app-development', 'changed' => '2026-05-13', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => '/design-and-branding', 'changed' => '2026-05-13', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => '/ai-automation-uk', 'changed' => '2026-12-08', 'changefreq' => 'monthly', 'priority' => '0.9'],
-            ['path' => '/custom-crm-development', 'changed' => '2026-12-08', 'changefreq' => 'monthly', 'priority' => '0.9'],
+            ['path' => '/custom-crm-development', 'changed' => '2026-12-23', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['path' => '/erp-software-development', 'changed' => '2026-12-12', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['path' => '/system-integration-services', 'changed' => '2026-12-08', 'changefreq' => 'monthly', 'priority' => '0.9'],
             ['path' => '/invoicing-automation-software', 'changed' => '2026-12-08', 'changefreq' => 'monthly', 'priority' => '0.9'],
