@@ -11,7 +11,8 @@
         var flashEvent = @json($ga4FlashEvent);
 
         if (!['arsdeveloper.co.uk', 'www.arsdeveloper.co.uk', 'arsdeveloper.com', 'www.arsdeveloper.com'].includes(window.location.hostname)
-            || new URLSearchParams(window.location.search).has('analytics_qa')) {
+            || new URLSearchParams(window.location.search).has('analytics_qa')
+            || new URLSearchParams(window.location.search).get('utm_source') === 'analytics_qa') {
             window.arsTrackGa4Event = function () {};
             return;
         }

@@ -57,7 +57,7 @@ check('malformed or foreign canonicals do not leak context', () => {
   }
 });
 check('localhost, lookalike hosts and explicit QA sessions do not initialise production measurement', () => {
-  for (const url of ['http://127.0.0.1:8353/contact', 'https://arsdeveloper.co.uk.evil.test/contact', 'https://arsdeveloper.co.uk/contact?analytics_qa=1']) {
+  for (const url of ['http://127.0.0.1:8353/contact', 'https://arsdeveloper.co.uk.evil.test/contact', 'https://arsdeveloper.co.uk/contact?analytics_qa=1', 'https://arsdeveloper.co.uk/contact?utm_source=analytics_qa']) {
     const t = tracking(url); t.window.arsTrackGa4Event('generate_lead', {}); assert.equal(t.events().length, 0); assert.equal(t.window.dataLayer, undefined);
   }
 });

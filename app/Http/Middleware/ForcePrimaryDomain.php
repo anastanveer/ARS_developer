@@ -8,6 +8,21 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ForcePrimaryDomain
 {
+    private const CAMPAIGN_QUERY_PARAMS = [
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+        'utm_id', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic',
+    ];
+
+    private function campaignQuery(Request $request): array
+    {
+        // Campaign labels are short public codes, never customer data or URLs.
+        return array_filter(
+            array_intersect_key($request->query(), array_flip(self::CAMPAIGN_QUERY_PARAMS)),
+            static fn ($value) => is_string($value)
+                && preg_match('/\A[A-Za-z0-9][A-Za-z0-9_.-]{0,79}\z/D', $value) === 1
+        );
+    }
+
     public function handle(Request $request, Closure $next): Response
     {
         if ($queryCleanupRedirect = $this->redirectLowValueQueryUrls($request)) {
@@ -162,14 +177,22 @@ class ForcePrimaryDomain
             'token',
         ];
 
+        $campaignQuery = $this->campaignQuery($request);
         $cleanedQuery = $query;
         foreach ($blockedQueryParams as $param) {
+            if (array_key_exists($param, $campaignQuery)) {
+                continue;
+            }
             unset($cleanedQuery[$param]);
         }
 
         // Search/category filters remain usable but are noindex; pagination stays crawlable.
         if ($request->is('blog')) {
-            $allowed = [];
+            $allowed = $campaignQuery;
+            // Keep the explicit QA marker so testing cannot become a real session.
+            if (($query['analytics_qa'] ?? null) === '1') {
+                $allowed['analytics_qa'] = '1';
+            }
             $search = trim((string) ($cleanedQuery['q'] ?? ''));
             if ($search !== '') {
                 $allowed['q'] = $search;
@@ -179,7 +202,7 @@ class ForcePrimaryDomain
                 // Keep the query value stable so pagination URLs do not loop on string/int redirects.
                 $allowed['page'] = (string) $page;
             }
-            $cleanedQuery = $allowed;
+            $cleanedQuery = array_replace(array_intersect_key($cleanedQuery, $allowed), $allowed);
         }
 
         if ($cleanedQuery === $query) {
@@ -277,7 +300,11 @@ class ForcePrimaryDomain
 
     private function shouldNoindexForDuplicateQuery(Request $request): bool
     {
-        $query = $request->query();
+        if ($request->query('utm_source') === 'analytics_qa') {
+            return true;
+        }
+        // Campaign-only variants consolidate through the clean canonical, not noindex.
+        $query = array_diff_key($request->query(), $this->campaignQuery($request));
         if (count($query) === 0) {
             return false;
         }
