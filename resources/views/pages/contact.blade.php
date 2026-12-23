@@ -337,6 +337,7 @@
                             <div class="contact-page__left-head">
                                 <h3 class="contact-page__left-title">Speak with ARSDeveloper</h3>
                                 <p class="contact-page__left-text">Use the enquiry form or contact details below to discuss websites, CRM builds, ecommerce projects, SEO support, or delivery planning.</p>
+                                <p class="contact-page__left-text"><strong>UK-registered company. UAE phone and WhatsApp contact.</strong> Our Dubai-based founder works remotely with UK businesses. Share your availability in UK local time if you would like to arrange a call.</p>
                             </div>
                             <div class="row">
                                 <!--Contact Page Contact Single Start-->
@@ -346,7 +347,7 @@
                                             <span class="icon-pin"></span>
                                             <div class="contact-page__contact-icon-shape"></div>
                                         </div>
-                                        <h3 class="contact-page__contact-single-title">Our Address</h3>
+                                        <h3 class="contact-page__contact-single-title">UK Registered Office</h3>
                                         <p>38 Elm Street, ST6 2HN, Stoke-on-Trent, United Kingdom</p>
                                     </div>
                                 </div>
