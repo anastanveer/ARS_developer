@@ -167,6 +167,7 @@
                                     <p>For independent background, the <a href="https://www.business.gov.uk/support/digital-technology-cyber-security/getting-started-digital-tools/?lang=en-gb">UK government's digital tools guide</a> covers reviewing current workflows, evaluating existing tools and assessing adoption costs. Then compare our <a href="/blog/custom-crm-development-uk-features-cost-roi">CRM features and cost guide</a>, <a href="/system-integration-services">system integration services</a> and <a href="/pricing">project pricing</a>.</p>
                                     <p><a href="/contact">Discuss the workflow you want to improve</a>. Start with the failing handover, your current tools and the result the first release must achieve.</p>
                                 </section>
+                                @include('pages.partials.crm-handover-demo')
 @endif
 @if ($solution['slug'] === 'erp-software-development')
                                 <div class="services-details__contact-btn-box">
