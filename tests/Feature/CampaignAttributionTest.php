@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\ForcePrimaryDomain;
+use App\Models\BlogPost;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -49,6 +50,33 @@ class CampaignAttributionTest extends TestCase
                 ->assertHeader('Link', '<https://arsdeveloper.co.uk/' . $path . '>; rel="canonical"');
         }
         $this->get('https://arsdeveloper.co.uk/contact?utm_campaign=' . str_repeat('a', 80))->assertOk();
+    }
+
+    public function test_internal_pagination_does_not_reapply_external_campaign_labels(): void
+    {
+        for ($i = 0; $i < 13; $i++) {
+            BlogPost::query()->create([
+                'title' => 'Workflow example ' . $i, 'slug' => 'workflow-example-' . $i,
+                'excerpt' => 'Fictional offline workflow.', 'content' => '<p>Offline example.</p>',
+                'is_published' => true, 'published_at' => now()->subDay(),
+            ]);
+        }
+        foreach (['utm_source=partner_demo&utm_medium=referral', 'q=Workflow&utm_source=partner_demo', 'utm_source=analytics_qa'] as $query) {
+            $html = $this->get('https://arsdeveloper.co.uk/blog?' . $query)->assertOk()->getContent();
+            $dom = new \DOMDocument;
+            @$dom->loadHTML($html);
+            $pagination = [];
+            foreach ($dom->getElementsByTagName('a') as $link) {
+                $href = $link->getAttribute('href');
+                if (!str_contains($href, 'page=2')) continue;
+                $pagination[] = $href;
+                $this->assertStringNotContainsString('utm_', $href);
+                if (str_contains($query, 'q=Workflow')) $this->assertStringContainsString('q=Workflow', $href);
+                if (str_contains($query, 'analytics_qa')) $this->assertStringContainsString('analytics_qa=1', $href);
+            }
+            $this->assertNotEmpty($pagination);
+        }
+        Http::assertNothingSent();
     }
 
     public function test_campaigns_survive_filtering_and_real_pagination_stays_canonical(): void

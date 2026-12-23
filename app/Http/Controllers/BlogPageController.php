@@ -36,7 +36,10 @@ class BlogPageController extends Controller
             ->orderBy('sort_order')
             ->orderByDesc('id')
             ->paginate(12)
-            ->withQueryString();
+            ->appends(array_filter([
+                'q' => $query !== '' ? $query : null,
+                'analytics_qa' => $request->has('analytics_qa') || $request->query('utm_source') === 'analytics_qa' ? '1' : null,
+            ], static fn ($value) => $value !== null));
 
         $seoOverride = [
             'title' => $query !== '' ? ('Search: ' . $querySeo . ' - Blog') : 'AI SEO Blog | UK Software Development, AEO, GEO and Growth Insights',
