@@ -597,7 +597,7 @@
         $companyName = (string) config('company.legal_name', 'ARS Developer Ltd');
         $companyBrand = (string) config('company.brand_name', 'ARSDeveloper');
         $companyEmail = (string) config('company.email', 'info@arsdeveloper.co.uk');
-        $companyPhone = (string) config('company.phone', '+447478034328');
+        $companyPhone = (string) config('company.phone', '+971542435418');
         $companyStreetAddress = (string) config('company.street_address', '38 Elm Street');
         $companyPostalCode = (string) config('company.postal_code', 'ST6 2HN');
         $companyLocality = (string) config('company.address_locality', 'Stoke-on-Trent');
@@ -2387,7 +2387,7 @@
                                 <i class="icon-phone"></i>
                             </div>
                             <div class="text">
-                                <p><a class="main-menu-two__phone-link" href="tel:+447478034328">+44 7478034328</a></p>
+                                <p><a class="main-menu-two__phone-link" href="tel:{{ config('company.phone') }}">UAE {{ config('company.phone') }}</a></p>
                             </div>
                         </li>
                         <li>
@@ -2451,7 +2451,7 @@
                                 </div>
                                 <div class="main-menu-two__call-content">
                                     <p class="main-menu-two__call-sub-title">{{ __('ui.call_anytime') }}</p>
-                                    <p class="main-menu-two__call-number"><a href="tel:+447478034328">+44 7478034328</a></p>
+                                    <p class="main-menu-two__call-number"><a href="tel:{{ config('company.phone') }}">UAE {{ config('company.phone') }}</a></p>
                                 </div>
                             </div>
                             <div class="main-menu-two__search-cart-box">

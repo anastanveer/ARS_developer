@@ -653,7 +653,7 @@
     '@id'         => $pageUrl . '#localbusiness-city',
     'name'        => 'ARS Developer Ltd — ' . $placename,
     'url'         => $pageUrl,
-    'telephone'   => config('company.phone', '+447478034328'),
+    'telephone'   => config('company.phone', '+971542435418'),
     'email'       => config('company.email', 'info@arsdeveloper.co.uk'),
     'image'       => url('/assets/images/resources/ars-logo-dark.png'),
     'priceRange'  => 'GBP',

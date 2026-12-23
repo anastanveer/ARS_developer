@@ -78,7 +78,7 @@ class SitemapController extends Controller
             ['path' => '/sectors/b2b', 'changed' => '2026-09-08', 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => '/pricing', 'changed' => '2026-07-02', 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['path' => '/faq', 'changed' => '2026-05-13', 'changefreq' => 'monthly', 'priority' => '0.7'],
-            ['path' => '/contact', 'changed' => '2026-07-02', 'changefreq' => 'monthly', 'priority' => '0.9'],
+            ['path' => '/contact', 'changed' => '2026-12-23', 'changefreq' => 'monthly', 'priority' => '0.9'],
             // The portfolio catalogue changed twice: on 2026-09-30 entries naming
             // companies the business had not worked for were removed, and on
             // 2026-10-10 the 4PropTrader and Traivend work was withdrawn. Keep this

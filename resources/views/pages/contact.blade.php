@@ -359,7 +359,8 @@
                                             <div class="contact-page__contact-icon-shape"></div>
                                         </div>
                                         <h3 class="contact-page__contact-single-title">Contact Info</h3>
-                                        <p><a href="tel:+447478034328">+44 7478034328</a></p>
+                                        <p><a href="tel:{{ config('company.phone') }}">UAE {{ config('company.phone') }}</a></p>
+                                        <p><a href="https://wa.me/971542435418" target="_blank" rel="noopener noreferrer">WhatsApp · UAE +971 54 243 5418</a></p>
                                         <p><a href="mailto:info@arsdeveloper.co.uk">info@arsdeveloper.co.uk</a></p>
                                     </div>
                                 </div>

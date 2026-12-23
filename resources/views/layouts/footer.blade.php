@@ -41,7 +41,7 @@
                                                     <span class="icon-phone"></span>
                                                 </div>
                                                 <div class="text">
-                                                    <p><a href="tel:+447478034328">+44 7478034328</a></p>
+                                                    <p><a href="tel:{{ config('company.phone') }}">UAE {{ config('company.phone') }}</a></p>
                                                 </div>
                                             </li>
                                         </ul>
@@ -158,7 +158,7 @@
                 </li>
                 <li>
                     <i class="fas fa-phone"></i>
-                    <a href="tel:+447478034328">+44 7478034328</a>
+                    <a href="tel:{{ config('company.phone') }}">UAE {{ config('company.phone') }}</a>
                 </li>
             </ul><!-- /.mobile-nav__contact -->
             <div class="mobile-nav__top">
