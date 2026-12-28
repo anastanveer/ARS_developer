@@ -96,6 +96,7 @@ class FreightMarginShowcaseTest extends TestCase
         $this->artisan('content:publish-freightmargin')->assertSuccessful();
         Portfolio::create(['title' => 'Legacy project', 'slug' => 'legacy-case', 'is_published' => true]);
         $case = $this->get('https://arsdeveloper.co.uk/portfolio-details/freightmargin-ai-revenue-assurance-prototype')->assertOk();
+        $case->assertHeader('X-Robots-Tag', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
         $case->assertSee('Internal product', false)->assertSee('Python')->assertSee('FastAPI')->assertSee('synthetic documents');
         $dom = new \DOMDocument();
         @$dom->loadHTML($case->getContent());

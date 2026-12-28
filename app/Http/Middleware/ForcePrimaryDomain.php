@@ -388,6 +388,10 @@ class ForcePrimaryDomain
 
     private function finalizeHtmlResponse(Request $request, Response $response, string $robots): Response
     {
+        // Respect a controller's stricter policy instead of replacing it with index.
+        if (preg_match('/\bnoindex\b/i', (string) $response->headers->get('X-Robots-Tag', '')) === 1) {
+            $robots = (string) $response->headers->get('X-Robots-Tag');
+        }
         $response->headers->set('X-Robots-Tag', $robots, true);
         $this->applyCanonicalHeader($request, $response);
         $this->applySecurityHeaders($request, $response);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Portfolio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -39,7 +40,7 @@ class PortfolioPageController extends Controller
         return view('pages.portfolio', compact('portfolios', 'seoOverride'));
     }
 
-    public function details(Request $request, ?string $slug = null): View|RedirectResponse
+    public function details(Request $request, ?string $slug = null): View|RedirectResponse|Response
     {
         $canonicalBase = rtrim((string) (app()->environment('local')
             ? url('/')
@@ -130,7 +131,8 @@ class PortfolioPageController extends Controller
 
         $caseNarrative = $this->buildCaseNarrative($portfolio);
 
-        return view('pages.portfolio-details', compact('portfolio', 'previousPortfolio', 'nextPortfolio', 'relatedPortfolios', 'caseNarrative', 'seoOverride'));
+        return response()->view('pages.portfolio-details', compact('portfolio', 'previousPortfolio', 'nextPortfolio', 'relatedPortfolios', 'caseNarrative', 'seoOverride'))
+            ->header('X-Robots-Tag', $seoOverride['robots']);
     }
 
     private function buildCaseNarrative(object $portfolio): array

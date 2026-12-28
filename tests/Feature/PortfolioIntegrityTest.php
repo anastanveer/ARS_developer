@@ -103,7 +103,20 @@ class PortfolioIntegrityTest extends TestCase
 
         $this->get('/portfolio-details/' . $portfolio->slug)
             ->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex, follow')
             ->assertSee('name="robots" content="noindex, follow"', false);
+    }
+
+    public function test_middleware_keeps_a_controllers_stricter_nofollow_policy(): void
+    {
+        $request = \Illuminate\Http\Request::create('http://localhost/controlled-page');
+        $response = (new \App\Http\Middleware\ForcePrimaryDomain())->handle(
+            $request,
+            fn () => response('<html><head></head><body>Controlled page</body></html>')
+                ->header('X-Robots-Tag', 'noindex, nofollow')
+        );
+
+        $this->assertSame('noindex, nofollow', $response->headers->get('X-Robots-Tag'));
     }
 
     public function test_detail_pages_do_not_load_adsense(): void
@@ -160,7 +173,7 @@ class PortfolioIntegrityTest extends TestCase
         $body = $this->get('/sitemaps/pages.xml')->assertOk()->getContent();
 
         $this->assertMatchesRegularExpression(
-            '~<loc>[^<]*/portfolio</loc>\s*<lastmod>2026-10-10~',
+            '~<loc>[^<]*/portfolio</loc>\s*<lastmod>2026-12-15~',
             preg_replace('/\s+/', ' ', $body)
         );
     }
