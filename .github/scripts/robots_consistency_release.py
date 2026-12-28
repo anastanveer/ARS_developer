@@ -50,7 +50,7 @@ def atom(destination, data, mode):
     temp.write_bytes(data); os.chmod(temp, mode); os.replace(temp, destination)
 
 def clear_views():
-    result = subprocess.run([PHP, 'artisan', 'view:clear'], cwd=APP, capture_output=True, text=True)
+    result = subprocess.run([PHP, 'artisan', 'view:clear'], cwd=APP, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     assert result.returncode == 0, 'View-cache clear failed; private output withheld'
 
 assert str(HOME_DIR) == '/home/arsdojcg' and (APP / 'artisan').is_file() and Path(PHP).is_file()
@@ -60,7 +60,17 @@ if (BACKUP / 'result.json').is_file():
     assert result['status'] == 'verified_live'
     for x in FILES: assert sha(APP / x['path']) == x['after']
     print(json.dumps(result)); raise SystemExit(0)
-assert not BACKUP.exists(), 'Existing unfinished release requires inspection'
+if BACKUP.exists():
+    # The first attempt stopped during candidate lint on Python 3.6, before preparation or writes.
+    assert not (BACKUP / 'prepared.json').exists() and not (BACKUP / 'result.json').exists()
+    assert {p.name for p in BACKUP.iterdir()} <= {'original-0.php', 'candidate-0.php'}
+    for x in FILES: assert sha(APP / x['path']) == x['before']
+    if (BACKUP / 'original-0.php').exists(): assert sha(BACKUP / 'original-0.php') == FILES[0]['before']
+    if (BACKUP / 'candidate-0.php').exists(): assert sha(BACKUP / 'candidate-0.php') == FILES[0]['after']
+    retained = BACKUP.with_name(BACKUP.name + '-initial-preparation')
+    assert not retained.exists()
+    os.rename(BACKUP, retained)
+
 for x in FILES: assert sha(APP / x['path']) == x['before'], 'Live source drift: ' + x['path']
 before = {path: inspect(path) for path in PORTFOLIO + CONTROLS}
 for path in PORTFOLIO: assert 'noindex' in before[path]['meta'].get('robots', '')
@@ -72,7 +82,7 @@ for i, x in enumerate(FILES):
     shutil.copy2(p, BACKUP / ('original-' + str(i) + '.php'))
     data = zlib.decompress(base64.b64decode(x['payload'])); assert hashlib.sha256(data).hexdigest() == x['after']
     candidate = BACKUP / ('candidate-' + str(i) + '.php'); candidate.write_bytes(data)
-    lint = subprocess.run([PHP, '-l', str(candidate)], capture_output=True, text=True)
+    lint = subprocess.run([PHP, '-l', str(candidate)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     assert lint.returncode == 0, 'PHP candidate lint failed'
 state = {'protected': protected(), 'modes': modes, 'before': before}
 (BACKUP / 'prepared.json').write_text(json.dumps(state, indent=2))
