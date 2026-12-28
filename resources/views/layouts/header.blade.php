@@ -1857,8 +1857,16 @@
     <meta property="og:description" content="{{ $seoOgDescription }}" />
     <meta property="og:url" content="{{ $canonicalUrl }}" />
     <meta property="og:site_name" content="ARSDeveloper" />
+    @if(in_array(request()->path(), ['/', 'portfolio', 'web-design-development'], true))
+        <meta property="og:image" content="https://arsdeveloper.co.uk/assets/images/social/ars-share-v1.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="ARS Developer — custom software for UK teams, PackSlip Shopify app and FreightMargin internal prototype" />
+    @else
     <meta property="og:image" content="{{ $seo['og_image'] ?? url('/assets/images/resources/ars-logo-dark.png') }}" />
     <meta property="og:image:alt" content="{{ $seo['og_image_alt'] ?? 'ARSDeveloper UK Software Agency' }}" />
+    @endif
     @if(!empty($articleSchemaData['datePublished']))
         <meta property="article:published_time" content="{{ $articleSchemaData['datePublished'] }}" />
     @endif
@@ -1874,7 +1882,12 @@
     <meta name="twitter:card" content="{{ $seo['twitter_card'] ?? 'summary_large_image' }}" />
     <meta name="twitter:title" content="{{ $seoTwitterTitle }}" />
     <meta name="twitter:description" content="{{ $seoTwitterDescription }}" />
+    @if(in_array(request()->path(), ['/', 'portfolio', 'web-design-development'], true))
+        <meta name="twitter:image" content="https://arsdeveloper.co.uk/assets/images/social/ars-share-v1.jpg" />
+        <meta name="twitter:image:alt" content="ARS Developer — custom software for UK teams, PackSlip Shopify app and FreightMargin internal prototype" />
+    @else
     <meta name="twitter:image" content="{{ $seo['twitter_image'] ?? ($seo['og_image'] ?? url('/assets/images/resources/ars-logo-dark.png')) }}" />
+    @endif
     <meta name="theme-color" content="#102A4D" />
     @include('partials.ga4-tracking')
     <script type="text/javascript">
