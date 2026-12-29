@@ -436,7 +436,7 @@
                                                 <div class="contact-page__input-icon">
                                                     <span class="icon-user"></span>
                                                 </div>
-                                                <input type="text" name="name" placeholder="Your Name" value="{{ old('name') }}" required="">
+                                                <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" autocomplete="name" value="{{ old('name') }}" required="">
                                             </div>
                                         </div>
                                         <div class="col-xl-12">
@@ -444,7 +444,7 @@
                                                 <div class="contact-page__input-icon">
                                                     <span class="icon-envelope"></span>
                                                 </div>
-                                                <input type="email" name="email" placeholder="Business Email" value="{{ old('email', request()->query('email')) }}" required="">
+                                                <input type="email" name="email" placeholder="Business Email" aria-label="Business Email" autocomplete="email" value="{{ old('email', request()->query('email')) }}" required="">
                                             </div>
                                         </div>
                                         <div class="col-xl-12">
@@ -467,7 +467,7 @@
                                                 <div class="contact-page__input-icon">
                                                     <span class="icon-resume"></span>
                                                 </div>
-                                                <input type="text" name="subject" placeholder="Project Type / Subject" value="{{ $prefillSubject }}" required="">
+                                                <input type="text" name="subject" placeholder="Project Type / Subject" aria-label="Project Type / Subject" value="{{ $prefillSubject }}" required="">
                                             </div>
                                         </div>
                                         <div class="col-xl-12">
@@ -475,7 +475,7 @@
                                                 <div class="contact-page__input-icon">
                                                     <span class="icon-write"></span>
                                                 </div>
-                                                <textarea name="message" placeholder="Share your website URL, target audience, and goal">{{ $prefillMessage }}</textarea>
+                                                <textarea name="message" placeholder="Share your website URL, target audience, and goal" aria-label="Share your website URL, target audience, and goal">{{ $prefillMessage }}</textarea>
                                             </div>
                                             <div class="contact-page__btn-box">
                                                 <button type="submit" class="thm-btn contact-page__btn" data-primary-submit><span
