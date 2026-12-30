@@ -1,25 +1,31 @@
 from pathlib import Path
-import json,os,subprocess,re,collections,urllib.parse
-PHP='/usr/local/bin/php'
-def run(cwd,env=None):
- r=subprocess.run([PHP,'artisan','route:list','--json'],cwd=str(cwd),env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True);assert r.returncode==0,'Private route diagnostic failed';return json.loads(r.stdout)
-rows=[]
-for site,app,cand,origin in [('ars','/home/arsdojcg/arsdeveloper_app','/home/arsdojcg/seo-fix-backups/20261230-ars-php-security-v2/candidate','https://arsdeveloper.co.uk'),('anas','/home/arsdojcg/anastanveer.com/backend','/home/arsdojcg/seo-fix-backups/20261230-anas-php-security/candidate','https://anastanveer.com')]:
- env=dict(os.environ);env.update({'APP_ENV':'testing','APP_DEBUG':'false','APP_KEY':'base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=','DB_CONNECTION':'sqlite','DB_DATABASE':':memory:','CACHE_STORE':'array','SESSION_DRIVER':'array','MAIL_MAILER':'array','LOG_CHANNEL':'null','APP_URL':origin})
- def norm(v):return {k:v.get(k) for k in ['method','domain','uri','name','action','middleware']}
- a=[norm(v) for v in run(Path(app))];b=[norm(v) for v in run(Path(cand),env)]
- rows.append({'site':site,'live_count':len(a),'candidate_count':len(b),'removed':[v for v in a if v not in b],'added':[v for v in b if v not in a]})
-logs=[]
-for name in ['anastanveer.com-ssl_log','anastanveer.com']:
- p=Path('/home/arsdojcg/access-logs')/name
- if not p.is_file():logs.append({'name':name,'available':False});continue
- size=p.stat().st_size;max_bytes=33554432;counts=collections.Counter();lines=0
- with p.open('rb') as f:
-  if size>max_bytes:f.seek(size-max_bytes);f.readline()
-  for raw in f:
-   line=raw.decode('utf-8','replace');lines+=1;m=re.search(r'"(GET|HEAD) ([^ ]+) HTTP/[^" ]+" ([0-9]{3}) ([0-9-]+)',line)
-   if not m:continue
-   path=urllib.parse.unquote(urllib.parse.urlsplit(m.group(2)).path).lower()
-   if path=='/backend/database/database.sqlite':counts[(m.group(1),m.group(3),'positive' if m.group(4).isdigit() and int(m.group(4))>0 else 'zero_or_unknown')]+=1
- logs.append({'name':name,'available':True,'coverage':'current file tail only' if size>max_bytes else 'current file only','lines_scanned':lines,'sqlite_path_requests':[{'method':k[0],'status':int(k[1]),'response_bytes':k[2],'count':v} for k,v in counts.items()]})
-print(json.dumps({'status':'read_only_normalized_route_and_access_summary','routes':rows,'current_access_logs':logs,'historical_archives_checked':False,'log_identifiers_exported':False,'database_reads':0,'live_mutations':0}))
+import hashlib,json,shutil,subprocess
+BASE=Path('/home/arsdojcg/seo-fix-backups')
+APPS={'ars':Path('/home/arsdojcg/arsdeveloper_app'),'anas':Path('/home/arsdojcg/anastanveer.com/backend')}
+EXPECTED={'ars': 'c82a3b435e32ece78b423b0f4c074537f9e49b33c3f30e770d49446ed3fee4dc', 'anas': '5b08bf07695f3c0f81561e79ff6939baf95a4eb6252b9094260fbdedbcf1bf98'}
+assert Path.home()==Path('/home/arsdojcg')
+for site,app in APPS.items():
+ assert app.resolve()==app and (app/'vendor').resolve()==app/'vendor'
+ assert hashlib.sha256((app/'composer.lock').read_bytes()).hexdigest()==EXPECTED[site],'Live dependency drift; stop cleanup'
+paths=['20261230-ars-php-security','20261230-ars-php-security-v2','20261230-ars-php-security-v3','20261230-anas-php-security','20261230-anas-php-security-v2']
+cleaned=[];freed=0
+for name in paths:
+ p=BASE/name
+ if not p.exists():continue
+ assert p.parent==BASE and p.is_dir() and not p.is_symlink()
+ assert not any((p/x).exists() for x in ['receipt.json','prepared.json','original-composer.lock','rollback.py']),'Recovery/live-swap evidence present; preserve directory'
+ cand=p/'candidate'
+ if cand.exists():
+  assert cand.is_dir() and not cand.is_symlink();freed+=sum(x.lstat().st_size for x in cand.rglob('*') if x.is_file() and not x.is_symlink());shutil.rmtree(str(cand));cleaned.append(name+'/candidate')
+ for archive in [BASE/(name+'.tar.gz')]:
+  if archive.is_file():freed+=archive.stat().st_size;archive.unlink();cleaned.append(archive.name)
+ (p/'failed-before-swap-cleaned.json').write_text(json.dumps({'generated_staging_removed':True,'no_live_swap_performed':True,'source_and_original_backups_preserved':True}))
+quotas=[]
+for command in [['quota','-s'],['/usr/local/cpanel/bin/uapi','--output=json','Quota','get_quota_info']]:
+ try:
+  r=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True,timeout=15)
+  if command[0]=='quota':quotas.append({'tool':'quota','available':r.returncode==0,'stdout_private':True})
+  elif r.returncode==0:
+   d=json.loads(r.stdout).get('result',{});data=d.get('data');quotas.append({'tool':'uapi_quota','status':d.get('status'),'selected':{k:v for k,v in (data or {}).items() if any(x in k.lower() for x in ['limit','used','remain','percent'])} if isinstance(data,dict) else None})
+ except Exception:pass
+print(json.dumps({'status':'failed_staging_cleaned','removed':cleaned,'regenerable_bytes_released':freed,'live_dependencies_unchanged':True,'original_release_backups_preserved':True,'quota':quotas}))
