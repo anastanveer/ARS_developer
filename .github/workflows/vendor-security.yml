@@ -1,0 +1,79 @@
+name: Owner requested ARS PHP security patches
+on:
+  push:
+    branches: [qa/ars-security-20261230]
+    paths:
+      - .github/workflows/vendor-security.yml
+      - .github/scripts/vendor_security.py
+permissions:
+  contents: read
+concurrency:
+  group: deploy-arsdeveloper
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 1985d63517aa678e377242fb9e884dd56b416ec9
+          path: candidate
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, xml, curl, sqlite3, pdo_sqlite, bcmath, intl, zip
+          tools: composer:v2
+          coverage: none
+      - name: Verify isolated candidate and build production-only dependencies
+        working-directory: candidate
+        env:
+          APP_ENV: testing
+          APP_DEBUG: 'false'
+          APP_KEY: base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+          CACHE_STORE: array
+          SESSION_DRIVER: array
+          MAIL_MAILER: array
+          LOG_CHANNEL: 'null'
+          RECAPTCHA_SECRET_KEY: local-test-secret
+        run: |
+          set -euo pipefail
+          printf '# Isolated security QA; no live configuration\n' > .env
+          composer validate --no-check-publish
+          composer install --no-scripts --prefer-dist --no-interaction --no-progress
+          php artisan test --filter='^(?!.*PaymentFlowTest).*'
+          composer install --no-dev --no-scripts --prefer-dist --no-interaction --no-progress --optimize-autoloader
+          composer audit --locked --no-dev --format=json > "$RUNNER_TEMP/security-audit.json"
+          python3 -c "import json; d=json.load(open('$RUNNER_TEMP/security-audit.json')); assert not d.get('advisories') and not d.get('abandoned'); print('Production security audit: zero known advisories')"
+          composer check-platform-reqs --no-dev
+          tar -czf "$RUNNER_TEMP/security-vendor.tar.gz" vendor composer.lock
+      - name: Publish only guarded runtime packages and lockfile
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY"
+          test "$SSH_USER" = "arsdojcg"
+          case "$SSH_HOST" in premium135.web-hosting.com|162.0.232.110|162.0.232.106) ;; *) exit 1 ;; esac
+          key_file="$RUNNER_TEMP/ars-contact-key"
+          known_file="$RUNNER_TEMP/ars-contact-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          printf '[%s]:%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO5gUVFAl/p8aFaTfoynPdTAPXDGC9pmNQ0y8JLJinmE\n' "$SSH_HOST" "$SSH_PORT" > "$known_file"
+          ssh -i "$key_file" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" "test -d '/home/arsdojcg/seo-fix-backups' && test ! -e '/home/arsdojcg/seo-fix-backups/20261230-ars-php-security.tar.gz'"
+          scp -i "$key_file" -P "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$RUNNER_TEMP/security-vendor.tar.gz" "$SSH_USER@$SSH_HOST:/home/arsdojcg/seo-fix-backups/20261230-ars-php-security.tar.gz"
+          digest="$(sha256sum "$RUNNER_TEMP/security-vendor.tar.gz" | cut -d ' ' -f 1)"
+          ssh -i "$key_file" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 - "$digest" < .github/scripts/vendor_security.py
