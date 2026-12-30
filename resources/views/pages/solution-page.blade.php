@@ -258,7 +258,13 @@
                                 <div class="seo-audit-cta">
                                     <span class="seo-audit-cta__eyebrow">Free Scoping Call — No Obligation</span>
                                     <h3>{{ $solution['cta'] }}</h3>
+@if ($solution['slug'] === 'custom-crm-development')
+                                    <p>Share the current enquiry source, the CRM or spreadsheet you use, who needs to receive it and the handover that fails. We can assess a focused connection, configuration change or custom build, then agree a fixed quote for the first milestone and its acceptance checks. Leave out customer records and passwords.</p>
+@elseif ($solution['slug'] === 'erp-software-development')
+                                    <p>Describe one order, stock or invoicing handover that needs attention, the systems involved and the records you use to check it. We will assess configuration, integration or a custom first phase, then agree a fixed quote, acceptance checks and rollout plan. Keep private financial records out of the initial enquiry.</p>
+@else
                                     <p>Tell us what you are trying to fix and which systems you use today. We will come back with a plain recommendation: what to build, what to connect, what to leave alone, and a fixed quote for the first stage.</p>
+@endif
                                     <a href="/contact" class="seo-audit-cta__btn">{{ $solution['cta'] }}</a>
                                     <span class="seo-audit-cta__note">Response within 1 business day. No commitment required.</span>
                                 </div>

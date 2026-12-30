@@ -1,3 +1,10 @@
+## 2026-12-30 — Service-specific CRM and ERP enquiry briefs
+
+- Replace the final generic scoping paragraph only on CRM and ERP with concrete information to include in an enquiry; retain original paragraph on every other solution page. Existing forms, contact URLs, worksheet/demo, metadata, schema and legacy ERP consolidation preserved.
+- Record actual CRM/ERP modification dates in the existing sitemap controller; no URL inventory or canonical change.
+- Validation: 13 relevant PHP tests / 324 assertions, Vite build, PHP syntax, 11 rendered routes, 12 isolated phone/tablet/desktop JS-on/off service-to-contact scenarios. No production form, customer data or real tracking event.
+- Release: guarded two-file publication with exact source hashes, private originals/rollback and compiled-view clear only; broad deploy/database commands are outside this scope. Rollback the same files only after checking source drift. Owner audit evidence: outputs/buyer-intent-release-2026-12-30.
+
 ## 2026-12-18 — Audited contact, metadata and render fixes
 
 - Use the owner's UAE WhatsApp number in both shared chat handoffs; retain the UK telephone contact.
