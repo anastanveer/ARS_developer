@@ -1,3 +1,9 @@
+## 2026-12-30 — Bound admin login attempts and renew authenticated sessions
+
+- Per-client/identity failed-login budget plus a separate IP budget using the existing persistent Laravel limiter. Clear the identity failure budget after successful login; preserve role redirects and renew the session ID.
+- Remove implicit legacy credential defaults, preserve explicitly configured legacy plaintext/hash compatibility, return generic errors, and prevent an inactive matching database account from falling through to legacy login. No stored password, account, role, database or UI change.
+- Validation: 12 new fictional-user security tests and 13 existing regressions pass (25 / 424 assertions); staged PHP syntax and passive live routes/source guard. No real owner sign-in or password rotation. Private scoped backup and rollback retained.
+
 ## 2026-12-30 — Service-specific CRM and ERP enquiry briefs
 
 - Replace the final generic scoping paragraph only on CRM and ERP with concrete information to include in an enquiry; retain original paragraph on every other solution page. Existing forms, contact URLs, worksheet/demo, metadata, schema and legacy ERP consolidation preserved.
