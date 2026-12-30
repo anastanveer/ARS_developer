@@ -1,3 +1,9 @@
+## 2026-12-30 — Compatible PHP dependency security updates
+
+- Update locked PHP packages within the existing composer.json constraints, including Laravel 12.78.0, EmailValidator 4.0.7 and Guzzle 7.19.2. Root requirements, business logic, secrets, data and frontend assets are unchanged.
+- Validation: updated locked production audit reports zero known advisories; 90 non-payment tests / 2449 assertions pass. The same two PaymentFlowTest failures also occur on the unchanged baseline (six payment tests pass); no actual checkout, payment, email or customer write is performed.
+- Publication uses an exact-lock production-only vendor archive, private isolated staging, route/bootstrap/platform checks, atomic directory exchange and guarded rollback. No migrations, seeds, key generation, broad deployment or application-cache clear. The release receipt must confirm actual installed versions before marking this live. Evidence: owner audit outputs/security-hardening-2026-12-30.
+
 ## 2026-12-30 — Authenticate incoming WhatsApp API events
 
 - Reject incoming webhook events before payload logging or database processing unless the raw body has a valid Meta SHA-256 signature. Missing signing configuration fails closed; an empty verification token cannot pass the handshake.
