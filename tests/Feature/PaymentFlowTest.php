@@ -6,6 +6,7 @@ use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\Project;
+use App\Services\RecaptchaService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Http;
@@ -22,6 +23,7 @@ class PaymentFlowTest extends TestCase
 
         $this->withoutMiddleware(VerifyCsrfToken::class);
         Mail::fake();
+        Http::preventStrayRequests();
 
         config()->set('services.stripe.key', 'pk_test_ars');
         config()->set('services.stripe.secret', 'sk_test_ars');
@@ -30,6 +32,13 @@ class PaymentFlowTest extends TestCase
 
     public function test_direct_order_contact_submit_returns_checkout_url_and_sanitizes_project_type(): void
     {
+        // The payment contract starts after a successful CAPTCHA check.
+        $this->mock(RecaptchaService::class, function ($mock): void {
+            $mock->shouldReceive('verify')->once()
+                ->with('fictional-payment-test-token', \Mockery::type('string'))
+                ->andReturn(['success' => true]);
+        });
+
         Http::fake([
             'https://api.stripe.com/v1/checkout/sessions' => Http::response([
                 'id' => 'cs_direct_1',
@@ -39,6 +48,7 @@ class PaymentFlowTest extends TestCase
 
         $response = $this->postJson(route('contact.submit'), [
             'form_type' => 'pricing_order',
+            'g-recaptcha-response' => 'fictional-payment-test-token',
             'name' => 'Anas Tanveer',
             'email' => 'anas@example.com',
             'phone' => '+447478034328',
@@ -70,6 +80,13 @@ class PaymentFlowTest extends TestCase
 
     public function test_direct_order_returns_503_when_stripe_checkout_cannot_be_created(): void
     {
+        // The payment contract starts after a successful CAPTCHA check.
+        $this->mock(RecaptchaService::class, function ($mock): void {
+            $mock->shouldReceive('verify')->once()
+                ->with('fictional-payment-test-token', \Mockery::type('string'))
+                ->andReturn(['success' => true]);
+        });
+
         Http::fake([
             'https://api.stripe.com/v1/checkout/sessions' => Http::response([
                 'error' => 'stripe unavailable',
@@ -78,6 +95,7 @@ class PaymentFlowTest extends TestCase
 
         $response = $this->postJson(route('contact.submit'), [
             'form_type' => 'pricing_order',
+            'g-recaptcha-response' => 'fictional-payment-test-token',
             'name' => 'Client One',
             'email' => 'client1@example.com',
             'project_type' => 'Website Care Plan - GBP 236 | Coupon FIRST5 Applied',

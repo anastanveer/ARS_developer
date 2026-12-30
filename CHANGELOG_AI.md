@@ -1,3 +1,9 @@
+## 2026-12-30 — Correct payment test CAPTCHA fixtures
+
+- The two existing direct-order tests were returning 422 at CAPTCHA before reaching their checkout assertions. Supply a fictional verification token and an explicit successful RecaptchaService dependency mock in those two payment tests; leave the production security and payment implementations unchanged.
+- Prevent stray HTTP requests for the payment suite. All Stripe requests remain mocked; mail is faked and the database is SQLite in memory.
+- Validation: eight payment tests / 46 assertions and the full 98-test suite / 2495 assertions pass. No production deployment, real CAPTCHA, payment, email or customer-data operation is part of this source-only correction. Evidence: owner audit outputs/conversion-friction-2026-12-30.
+
 ## 2026-12-30 — Direct project CTAs to the existing enquiry form
 
 - Keep the established design and business/SEO content; remove measured contact-entry scrolling by targeting the existing/new native project-enquiry fragment. Preserve general contact navigation and alternate booking/hiring journeys.
