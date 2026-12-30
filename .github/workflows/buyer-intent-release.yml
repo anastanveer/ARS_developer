@@ -1,0 +1,42 @@
+name: Owner approved ARS buyer intent release
+on:
+  push:
+    branches: [qa/ars-buyer-intent-release-20261230]
+    paths:
+      - .github/workflows/buyer-intent-release.yml
+      - .github/scripts/buyer_intent_release.py
+permissions:
+  contents: read
+concurrency:
+  group: deploy-arsdeveloper
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish only the reviewed CRM ERP copy and sitemap dates
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: "21098"
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY"
+          test "$SSH_USER" = "arsdojcg"
+          case "$SSH_HOST" in premium135.web-hosting.com|162.0.232.110|162.0.232.106) ;; *) exit 1 ;; esac
+          key_file="$RUNNER_TEMP/ars-contact-key"
+          known_file="$RUNNER_TEMP/ars-contact-hosts"
+          trap 'rm -f "$key_file" "$known_file"' EXIT
+          umask 077
+          if printf '%s' "$SSH_KEY" | grep -q 'BEGIN .*PRIVATE KEY'; then
+            printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$key_file"
+          else
+            printf '%s' "$SSH_KEY" | tr -d '[:space:]' | base64 -d > "$key_file"
+          fi
+          printf '\n' >> "$key_file"
+          ssh-keygen -y -f "$key_file" >/dev/null 2>&1
+          printf '[%s]:%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO5gUVFAl/p8aFaTfoynPdTAPXDGC9pmNQ0y8JLJinmE\n' "$SSH_HOST" "$SSH_PORT" > "$known_file"
+          ssh -i "$key_file" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 < .github/scripts/buyer_intent_release.py
