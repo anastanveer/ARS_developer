@@ -23,6 +23,9 @@ echo json_encode([
  'explicit_legacy_email_configured'=>$legacyEmail!=='',
  'explicit_legacy_password_configured'=>$legacyPassword!=='',
  'legacy_password_uses_password_hash'=>$legacyPassword!=='' && (password_get_info($legacyPassword)['algoName']??'unknown')!=='unknown',
+ 'whatsapp_enabled'=>(bool)config('whatsapp.enabled'),
+ 'whatsapp_access_token_configured'=>trim((string)config('whatsapp.access_token'))!=='',
+ 'whatsapp_app_secret_configured'=>trim((string)env('WHATSAPP_APP_SECRET',''))!=='',
  'application_root_is_private'=>!str_starts_with(base_path(),'/home/arsdojcg/arsdeveloper.co.uk/'),
 ],JSON_UNESCAPED_SLASHES);
 '''
@@ -31,5 +34,12 @@ assert r.returncode==0,'Read-only runtime check failed; private output withheld'
 result=json.loads(r.stdout)
 for relative in ['app/Http/Controllers/Admin/AdminAuthController.php','routes/web.php','config/session.php']:
  result.setdefault('source_sha256',{})[relative]=hashlib.sha256((APP/relative).read_bytes()).hexdigest()
+result['php_package_versions']={}
+for root_name,root_dir in [('ars',APP),('anas',Path('/home/arsdojcg/anastanveer.com/backend'))]:
+ code2="require "+repr(str(root_dir/'vendor/autoload.php'))+"; echo json_encode(array_intersect_key(Composer\InstalledVersions::getInstalledVersions()['versions'],array_flip(['laravel/framework','egulias/email-validator','guzzlehttp/guzzle','symfony/http-foundation'])));"
+ q=subprocess.run(['/usr/local/bin/php','-r',code2],cwd=str(root_dir),stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True)
+ if q.returncode==0:
+  raw=json.loads(q.stdout);result['php_package_versions'][root_name]={k:v.get('pretty_version') for k,v in raw.items()}
+ else:result['php_package_versions'][root_name]={'status':'unverified'}
 result['status']='read_only_preflight';result['user_records_exported']=0;result['login_attempts']=0
 print(json.dumps(result))
