@@ -124,7 +124,7 @@
                 <h1 class="hm-hero__title">Custom <span>Software Development</span> Company in <span>Stoke-on-Trent</span></h1>
                 <p class="hm-hero__lead">We help UK businesses launch conversion-focused websites, custom CRM systems, ecommerce builds, workflow automation, and technical SEO improvements with practical project planning and direct support.</p>
                 <div class="hm-hero__cta">
-                    <a href="#free-audit" class="hm-btn hm-btn--primary">Get your free growth audit</a>
+                    <a href="/contact#project-enquiry" class="hm-btn hm-btn--primary">Discuss your project</a>
                     <a href="/book" class="hm-btn hm-btn--ghost">Book a free 30-min call</a>
                 </div>
                 <ul class="hm-facts">

@@ -165,13 +165,13 @@
                                     <p><a href="/resources/crm-workflow-worksheet.csv" download>Download the CRM workflow worksheet (CSV)</a> — six editable steps, with suggested acceptance checks. No email required. Use fictional or approved anonymised examples; keep customer data and credentials out of a shared planning file.</p>
                                     <p>Before migration, agree duplicate-handling rules, a representative test import, record-count reconciliation, role checks and a rollback owner. A custom application still has hosting, integration and maintenance costs: include those when comparing it with an existing platform.</p>
                                     <p>For independent background, the <a href="https://www.business.gov.uk/support/digital-technology-cyber-security/getting-started-digital-tools/?lang=en-gb">UK government's digital tools guide</a> covers reviewing current workflows, evaluating existing tools and assessing adoption costs. Then compare our <a href="/blog/custom-crm-development-uk-features-cost-roi">CRM features and cost guide</a>, <a href="/system-integration-services">system integration services</a> and <a href="/pricing">project pricing</a>.</p>
-                                    <p><a href="/contact">Discuss the workflow you want to improve</a>. Start with the failing handover, your current tools and the result the first release must achieve.</p>
+                                    <p><a href="/contact#project-enquiry">Discuss the workflow you want to improve</a>. Start with the failing handover, your current tools and the result the first release must achieve.</p>
                                 </section>
                                 @include('pages.partials.crm-handover-demo')
 @endif
 @if ($solution['slug'] === 'erp-software-development')
                                 <div class="services-details__contact-btn-box">
-                                    <a href="/contact" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Discuss Your ERP Project</a>
+                                    <a href="/contact#project-enquiry" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Discuss Your ERP Project</a>
                                 </div>
 @endif
 
@@ -265,7 +265,7 @@
 @else
                                     <p>Tell us what you are trying to fix and which systems you use today. We will come back with a plain recommendation: what to build, what to connect, what to leave alone, and a fixed quote for the first stage.</p>
 @endif
-                                    <a href="/contact" class="seo-audit-cta__btn">{{ $solution['cta'] }}</a>
+                                    <a href="/contact#project-enquiry" class="seo-audit-cta__btn">{{ $solution['cta'] }}</a>
                                     <span class="seo-audit-cta__note">Response within 1 business day. No commitment required.</span>
                                 </div>
                             </div>
@@ -290,7 +290,7 @@
                                     Describe the process that is costing you the most time. We will tell you honestly whether it needs software, an integration, or just a better setup of what you already have.
                                 </p>
                                 <div class="services-details__contact-btn-box">
-                                    <a href="/contact" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Talk to Us</a>
+                                    <a href="/contact#project-enquiry" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Talk to Us</a>
                                 </div>
                             </div>
                         </div>
@@ -309,7 +309,7 @@
                         <div class="cta-one__shape-bg" style="background-image: url(assets/images/shapes/cta-one-shape-bg.png);"></div>
                         <h3 class="cta-one__title">One accountable team for the systems <br> your business runs on.</h3>
                         <div class="cta-one__btn">
-                            <a href="/contact">Book a Project Planning Call <span class="icon-right-arrow-1"></span></a>
+                            <a href="/contact#project-enquiry">Book a Project Planning Call <span class="icon-right-arrow-1"></span></a>
                         </div>
                     </div>
                 </div>

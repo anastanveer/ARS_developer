@@ -240,6 +240,7 @@
     }
 
     .contact-page__form-shell {
+        scroll-margin-top: 7rem;
         padding: 24px;
         border: 1px solid rgba(215, 231, 251, 0.86);
         border-radius: 24px;
@@ -420,7 +421,7 @@
                             <div class="contact-page__trust-strip">
                                 <h4>Clear response, practical scope guidance, and dependable delivery support from the start.</h4>
                             </div>
-                            <div class="contact-page__form-shell">
+                            <div class="contact-page__form-shell" id="project-enquiry">
                                 <form class="contact-form-validated contact-page__form" action="{{ route('contact.submit') }}"
                                     method="post" novalidate="novalidate" data-ga4-form-name="contact_page">
                                     @csrf

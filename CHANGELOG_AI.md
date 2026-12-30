@@ -1,3 +1,10 @@
+## 2026-12-30 — Direct project CTAs to the existing enquiry form
+
+- Keep the established design and business/SEO content; remove measured contact-entry scrolling by targeting the existing/new native project-enquiry fragment. Preserve general contact navigation and alternate booking/hiring journeys.
+- Anas changes only the homepage and shared-header project CTA hrefs. ARS changes only the homepage primary CTA label/href, existing solution enquiry href fragments, and the contact shell id/scroll margin. Existing audit form, fields, actions, recipients, security fixes and patched dependencies are preserved.
+- Validate baseline/candidate/public entry points at responsive sizes with JavaScript on/off, keyboard access, rendered SEO/form preservation and no real submissions or tracking events. Release completion requires independent live proof; local/source changes alone are not live evidence. Private scoped originals and hash-guarded rollback are required.
+- Hypothesis: visitors can reach the first enquiry input in one click. Browser usability results do not prove organic CTR, client or revenue improvement. Owner audit: outputs/conversion-friction-2026-12-30.
+
 ## 2026-12-30 — Compatible PHP dependency security updates
 
 - Update locked PHP packages within the existing composer.json constraints, including Laravel 12.78.0, EmailValidator 4.0.7 and Guzzle 7.19.2. Root requirements, business logic, secrets, data and frontend assets are unchanged.
