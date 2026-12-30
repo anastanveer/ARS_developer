@@ -171,7 +171,7 @@
 @endif
 @if ($solution['slug'] === 'erp-software-development')
                                 <div class="services-details__contact-btn-box">
-                                    <a href="/contact#project-enquiry" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Discuss Your ERP Project</a>
+                                    <a href="/contact#project-enquiry" class="services-details__contact-btn thm-btn"><i class="icon-right" aria-hidden="true"></i>Discuss Your ERP Project</a>
                                 </div>
 @endif
 
@@ -290,7 +290,7 @@
                                     Describe the process that is costing you the most time. We will tell you honestly whether it needs software, an integration, or just a better setup of what you already have.
                                 </p>
                                 <div class="services-details__contact-btn-box">
-                                    <a href="/contact#project-enquiry" class="services-details__contact-btn thm-btn"><i class="icon-right"></i>Talk to Us</a>
+                                    <a href="/contact#project-enquiry" class="services-details__contact-btn thm-btn"><i class="icon-right" aria-hidden="true"></i>Talk to Us</a>
                                 </div>
                             </div>
                         </div>
