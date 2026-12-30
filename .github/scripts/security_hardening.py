@@ -36,10 +36,13 @@ for relative in ['app/Http/Controllers/Admin/AdminAuthController.php','routes/we
  result.setdefault('source_sha256',{})[relative]=hashlib.sha256((APP/relative).read_bytes()).hexdigest()
 result['php_package_versions']={}
 for root_name,root_dir in [('ars',APP),('anas',Path('/home/arsdojcg/anastanveer.com/backend'))]:
- code2="require "+repr(str(root_dir/'vendor/autoload.php'))+"; echo json_encode(array_intersect_key(Composer\InstalledVersions::getInstalledVersions()['versions'],array_flip(['laravel/framework','egulias/email-validator','guzzlehttp/guzzle','symfony/http-foundation'])));"
+ code2="require "+repr(str(root_dir/'vendor/autoload.php'))+"; $r=[]; foreach (['laravel/framework','egulias/email-validator','guzzlehttp/guzzle','symfony/http-foundation'] as $p) {$r[$p]=Composer\\InstalledVersions::isInstalled($p)?Composer\\InstalledVersions::getPrettyVersion($p):null;} echo json_encode($r);"
  q=subprocess.run(['/usr/local/bin/php','-r',code2],cwd=str(root_dir),stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True)
- if q.returncode==0:
-  raw=json.loads(q.stdout);result['php_package_versions'][root_name]={k:v.get('pretty_version') for k,v in raw.items()}
- else:result['php_package_versions'][root_name]={'status':'unverified'}
+ result['php_package_versions'][root_name]=json.loads(q.stdout) if q.returncode==0 else {'status':'unverified'}
+result['anas_apache_files']={}
+for rel in ['.htaccess','backend/.htaccess','backend/public/.htaccess']:
+ path=Path('/home/arsdojcg/anastanveer.com')/rel
+ data=path.read_bytes() if path.is_file() else None
+ result['anas_apache_files'][rel]={'exists':data is not None,'sha256':hashlib.sha256(data).hexdigest() if data is not None else None,'authz_directives':[line.strip() for line in data.decode().splitlines() if line.strip().lower().startswith(('require ','allow ','deny ','order ','authmerging '))] if data is not None else [],'rewrite_directives':sum(line.strip().lower().startswith(('rewriterule ','rewritecond ','rewriteoptions ')) for line in data.decode().splitlines()) if data is not None else 0}
 result['status']='read_only_preflight';result['user_records_exported']=0;result['login_attempts']=0
 print(json.dumps(result))
