@@ -73,7 +73,7 @@ jobs:
           printf '\n' >> "$key_file"
           ssh-keygen -y -f "$key_file" >/dev/null 2>&1
           printf '[%s]:%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO5gUVFAl/p8aFaTfoynPdTAPXDGC9pmNQ0y8JLJinmE\n' "$SSH_HOST" "$SSH_PORT" > "$known_file"
-          ssh -i "$key_file" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" "test -d '/home/arsdojcg/seo-fix-backups' && test ! -e '/home/arsdojcg/seo-fix-backups/20261230-ars-php-security-v2.tar.gz'"
-          scp -i "$key_file" -P "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$RUNNER_TEMP/security-vendor.tar.gz" "$SSH_USER@$SSH_HOST:/home/arsdojcg/seo-fix-backups/20261230-ars-php-security-v2.tar.gz"
+          ssh -i "$key_file" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" "test -d '/home/arsdojcg/seo-fix-backups' && test ! -e '/home/arsdojcg/seo-fix-backups/20261230-ars-php-security-v3.tar.gz'"
+          scp -i "$key_file" -P "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$RUNNER_TEMP/security-vendor.tar.gz" "$SSH_USER@$SSH_HOST:/home/arsdojcg/seo-fix-backups/20261230-ars-php-security-v3.tar.gz"
           digest="$(sha256sum "$RUNNER_TEMP/security-vendor.tar.gz" | cut -d ' ' -f 1)"
           ssh -i "$key_file" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_file" "$SSH_USER@$SSH_HOST" python3 - "$digest" < .github/scripts/vendor_security.py
