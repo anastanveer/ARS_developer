@@ -9,6 +9,8 @@ class WhatsAppWebhookLog extends Model
 {
     use HasFactory;
 
+    protected $table = 'whatsapp_webhook_logs';
+
     protected $fillable = [
         'event_type',
         'payload',

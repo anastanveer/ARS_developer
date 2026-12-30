@@ -1,3 +1,10 @@
+## 2026-12-30 — Authenticate incoming WhatsApp API events
+
+- Reject incoming webhook events before payload logging or database processing unless the raw body has a valid Meta SHA-256 signature. Missing signing configuration fails closed; an empty verification token cannot pass the handshake.
+- Owner confirms only WhatsApp button/phone is used. Existing wa.me links, recipients and outbound behavior are preserved; no secret or external account setting is changed. Future API activation requires a configured signing secret.
+- Explicitly map the webhook-log model to its existing migration table; no migration or data rewrite.
+- Validation: six isolated webhook tests / 21 assertions; full non-payment suite with compatible security patches passes 90 tests / 2449 assertions. No real messages. Guarded live publication verifies source hashes, missing-secret 503 through a private direct controller check, five public routes and unchanged phone links. Private originals/rollback retained.
+
 ## 2026-12-30 — Bound admin login attempts and renew authenticated sessions
 
 - Per-client/identity failed-login budget plus a separate IP budget using the existing persistent Laravel limiter. Clear the identity failure budget after successful login; preserve role redirects and renew the session ID.

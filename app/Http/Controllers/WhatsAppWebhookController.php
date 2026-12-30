@@ -24,7 +24,8 @@ class WhatsAppWebhookController extends Controller
         $token = (string) $request->query('hub_verify_token', $request->query('hub.verify_token', ''));
         $challenge = (string) $request->query('hub_challenge', $request->query('hub.challenge', ''));
 
-        if ($mode === 'subscribe' && hash_equals((string) config('whatsapp.verify_token'), $token)) {
+        $verifyToken = (string) config('whatsapp.verify_token');
+        if ($verifyToken !== '' && $mode === 'subscribe' && hash_equals($verifyToken, $token)) {
             return response($challenge, 200);
         }
 
@@ -37,6 +38,17 @@ class WhatsAppWebhookController extends Controller
 
     public function receive(Request $request): JsonResponse
     {
+        $secret = (string) config('whatsapp.app_secret');
+        if ($secret === '') {
+            return response()->json(['success' => false, 'message' => 'Webhook verification is not configured.'], 503);
+        }
+
+        $signature = (string) $request->header('X-Hub-Signature-256', '');
+        $expected = 'sha256=' . hash_hmac('sha256', $request->getContent(), $secret);
+        if (!hash_equals($expected, $signature)) {
+            return response()->json(['success' => false, 'message' => 'Invalid webhook signature.'], 403);
+        }
+
         $payload = $request->all();
 
         Log::info('WhatsApp webhook received.', ['payload' => $payload]);
